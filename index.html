@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 서울교육 주요업무 | 초등 교육과정·업무계획 스마트 포털</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F4F0E8;
+      --text-primary: #1A2B49;
+      --text-secondary: #52607A;
+      --border-subtle: #EAE4D8;
+      --accent-navy: #1A2B49;
+      --accent-blue: #3B6FB6;
+      --p1: #E87D44;
+      --p2: #5C8D4A;
+      --p3: #4A7BB7;
+      --p4: #C65884;
+      --p5: #734F8A;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, button, .keep-all { word-break: keep-all; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .nav-btn.active {
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(26, 43, 73, 0.16);
+    }
+    .pill-btn.active {
+      background-color: var(--accent-navy);
+      color: #FFFFFF;
+      border-color: var(--accent-navy);
+    }
+    .badge-new { background-color: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .badge-focus { background-color: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+    .badge-expand { background-color: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .card-friendly {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-friendly:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(26, 43, 73, 0.07);
+    }
+    mark.hl {
+      background-color: #FEF08A;
+      color: #1A2B49;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #3B6FB6;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-friendly { transition: none; }
+      .card-friendly:hover { transform: none; }
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-break { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#EAE4D8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center justify-between">
+          <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group">
+            <div class="w-10 h-10 rounded-2xl bg-[#1A2B49] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-sm group-hover:bg-[#263C63] transition">
+              2027
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-[#3B6FB6]">서울특별시교육청 주요업무(안)</span>
+                <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#52607A] font-medium">우선시행본 · 128쪽</span>
+              </div>
+              <h1 class="text-base sm:text-lg font-extrabold text-[#1A2B49] leading-tight">서울교육 스마트 노트북 &amp; 업무 포털</h1>
+            </div>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl border border-[#EAE4D8] text-[#1A2B49]" aria-label="메뉴 열기">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav id="mainNav" class="hidden md:flex flex-wrap items-center gap-1.5" aria-label="주 메뉴">
+          <button data-tab="home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> 질문·검색
+          </button>
+          <button data-tab="curriculum" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i> 초등 교육과정
+          </button>
+          <button data-tab="explorer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
+            <i data-lucide="compass" class="w-4 h-4"></i> 71대 과제
+          </button>
+          <button data-tab="planner" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i> 업무계획서
+            <span id="plannerCountBadge" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#E87D44] text-white tabular-nums">0</span>
+          </button>
+          <button data-tab="glossary" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
+            <i data-lucide="building-2" class="w-4 h-4"></i> 용어·조직도
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div class="h-1 w-full grid grid-cols-5">
+      <div class="bg-[#E87D44]"></div>
+      <div class="bg-[#5C8D4A]"></div>
+      <div class="bg-[#4A7BB7]"></div>
+      <div class="bg-[#C65884]"></div>
+      <div class="bg-[#734F8A]"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== TAB 1: HOME (UNIFIED SEARCH & NOTEBOOK Q&A) ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Friendly Hero Search & NotebookLM Q&A Hub -->
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">
+            <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+            문서 128쪽 내장형 스마트 노트북 · 초등 업무·교육과정 중심
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1A2B49] leading-snug">
+            2027 서울교육 주요업무, 무엇이든 물어보세요
+          </h2>
+          <p class="text-sm sm:text-base text-[#52607A] leading-relaxed">
+            복잡한 128쪽 PDF를 뒤지지 않아도 됩니다. 궁금한 내용을 질문하면 문서 속 정확한 근거와 쪽번호를 찾아 바로 정리해 드립니다.
+          </p>
+        </div>
+
+        <!-- Unified Search / Question Input -->
+        <form id="qaForm" class="max-w-3xl mx-auto">
+          <div class="flex flex-col sm:flex-row gap-2.5 p-2 rounded-2xl bg-[#FBF9F5] border-2 border-[#DFD8CA] focus-within:border-[#3B6FB6] transition shadow-sm">
+            <div class="flex items-center gap-2.5 flex-1 px-2">
+              <i data-lucide="search" class="w-5 h-5 text-[#3B6FB6] shrink-0"></i>
+              <input id="qaInput" type="text" autocomplete="off"
+                placeholder="예: 초등 학교자율시간 편성 기준은? / 사회정서교육 몇 차시인가요? / 2027 신설 부서는?"
+                class="w-full py-2.5 bg-transparent text-sm sm:text-base text-[#1A2B49] placeholder-[#8C97AB] focus:outline-none" />
+              <button type="button" id="qaClearBtn" class="hidden p-1.5 rounded-lg text-[#8C97AB] hover:text-[#1A2B49] hover:bg-[#EAE4D8]/60" aria-label="입력 지우기">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="submit" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center justify-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 답변 보기
+              </button>
+              <button type="button" id="quickSearchBtn" class="px-4 py-2.5 rounded-xl bg-white border border-[#EAE4D8] text-[#1A2B49] text-sm font-semibold hover:bg-[#F4F0E8] transition">
+                과제 검색
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Friendly Starter Questions -->
+        <div class="max-w-3xl mx-auto mt-4">
+          <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#52607A] mb-2.5">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-[#E87D44]"></i> 자주 묻는 질문으로 바로 시작해 보세요
+          </div>
+          <div class="flex flex-wrap justify-center gap-2" id="starterQuestions">
+            <button type="button" data-q="초등 학교자율시간 편성 기준과 인성차차는 어떻게 되나요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              초등 학교자율시간·인성차차 기준
+            </button>
+            <button type="button" data-q="필수·권장 교육과정 시수(사회정서, 보건, 독도, 생태, 통일) 정리해줘" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              필수·권장 교육과정 시수 총정리
+            </button>
+            <button type="button" data-q="2027년 초등학교 신규 및 중점 사업에는 무엇이 있나요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              2027 초등 신규·중점 사업
+            </button>
+            <button type="button" data-q="초1·2 학급당 학생 수 감축과 기초학력 지원 내용은?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              초1·2 학급당 인원·기초학력 지원
+            </button>
+            <button type="button" data-q="교권보호 SEM119와 학교업무 경감 지원 내용은 무엇인가요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              교권보호 SEM119·업무 경감
+            </button>
+            <button type="button" data-q="2027년 1월 조직개편으로 신설된 부서는 어디인가요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+              2027.1.1. 조직개편 신설 부서
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NotebookLM-style Answer Thread Area -->
+      <div id="qaThreadContainer" class="hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#3B6FB6]"></span>
+            <h3 class="text-base font-extrabold text-[#1A2B49]">문서 기반 스마트 답변</h3>
+            <span class="text-xs text-[#52607A]">인용 배지를 누르면 해당 과제 상세 내용을 바로 확인합니다</span>
+          </div>
+          <button id="clearQaThreadBtn" class="text-xs font-semibold text-[#52607A] hover:text-[#DC2626] px-2.5 py-1 rounded-lg hover:bg-white transition">
+            대화 지우기
+          </button>
+        </div>
+        <div id="qaThreadList" class="space-y-5"></div>
+      </div>
+
+      <!-- Friendly 4 Quick Paths (Uncluttered Landing Grid) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold text-[#1A2B49]">초등학교 업무·교육과정 빠른 길잡이</h3>
+          <span class="text-xs text-[#52607A]">모두를 위한 기본교육 · 행복한 협력교육</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="switchTab('curriculum')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-[#EEF6EC] text-[#5C8D4A] flex items-center justify-center mb-3">
+                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base text-[#1A2B49]">초등 시수·교육과정</h4>
+              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">사회정서 17차시, 보건 16차시 등 필수 시수 체크리스트와 학교자율시간·전환기 기준</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#5C8D4A] flex items-center gap-1">바로 확인하기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </button>
+
+          <button onclick="openElemNewFocus()" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-[#FFF3EB] text-[#E87D44] flex items-center justify-center mb-3">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base text-[#1A2B49]">2027 신규·중점 과제</h4>
+              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">내년에 새로 도입되거나 확대되는 초등 연계 핵심 사업만 모아서 보기</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#E87D44] flex items-center gap-1">과제 모아보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </button>
+
+          <button onclick="switchTab('planner')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#4A7BB7] flex items-center justify-center mb-3">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base text-[#1A2B49]">내 업무계획서 빌더</h4>
+              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">우리 학교·학년 필요 과제를 담아 담당 부서·시기를 정리하고 CSV·인쇄로 출력</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#4A7BB7] flex items-center gap-1">계획서 열기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </button>
+
+          <button onclick="switchTab('glossary')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-[#F5EFF8] text-[#734F8A] flex items-center justify-center mb-3">
+                <i data-lucide="book-a" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-base text-[#1A2B49]">정책 용어 57선 · 조직도</h4>
+              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">인성차차·개념탐독·SEM119 등 낯선 용어 풀이와 2027.1.1. 신설 3과 안내</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-[#734F8A] flex items-center gap-1">사전·조직도 보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Vision & Stats Strip (Clean, Low-Clutter) -->
+      <div class="bg-white rounded-2xl border border-[#EAE4D8] p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#EAE4D8]">
+          <div>
+            <span class="text-xs font-bold text-[#3B6FB6]">2027 서울교육 비전 및 3대 지표 (p.12~13)</span>
+            <h3 class="text-xl font-extrabold text-[#1A2B49] mt-0.5">모두를 위한 기본교육 · 행복한 협력교육</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-[#FFF7ED] text-[#C2410C] text-xs font-bold">01 시작은 촘촘하게</span>
+            <span class="px-3 py-1.5 rounded-xl bg-[#EEF6EC] text-[#3F6B31] text-xs font-bold">02 기본은 탄탄하게</span>
+            <span class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">03 성장은 다양하게</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5">
+          <div>
+            <div class="text-xs text-[#52607A] font-medium">서울 전체 학교 (초등학교)</div>
+            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">2,092<span class="text-xs font-semibold ml-0.5">교</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 609교)</span></div>
+          </div>
+          <div>
+            <div class="text-xs text-[#52607A] font-medium">전체 학생 (초등학생)</div>
+            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">780,466<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 322,736명)</span></div>
+          </div>
+          <div>
+            <div class="text-xs text-[#52607A] font-medium">전체 교원 (초등 교원)</div>
+            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">70,816<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 26,112명)</span></div>
+          </div>
+          <div>
+            <div class="text-xs text-[#52607A] font-medium">2027.1.1. 개편 본청 조직</div>
+            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">1실 3국 18과 <span class="text-xs font-semibold text-[#DC2626]">(신설 3과)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ELEMENTARY CURRICULUM & HOURS ==================== -->
+    <section id="view-curriculum" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-[#5C8D4A]">학교급별 맞춤형 교육과정 설계</span>
+            <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">교육과정 편성·운영 및 필수 시수 도우미</h2>
+            <p class="text-sm text-[#52607A] mt-1">기본은 <strong class="text-[#1A2B49]">초등학교</strong> 기준으로 열리며, 다른 학교급도 언제든 전환해 볼 수 있습니다.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="levelFilterGroup">
+            <button data-level="elem" class="pill-btn active px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">초등학교</button>
+            <button data-level="all" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">전체</button>
+            <button data-level="kinder" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">유치원</button>
+            <button data-level="mid" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">중학교</button>
+            <button data-level="high" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">고등학교</button>
+            <button data-level="special" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">특수학교</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elementary Key Checkpoints (shown when elem or all is active) -->
+      <div id="elemCheckpointsBox" class="bg-[#F2F7F0] rounded-3xl border border-[#D4E6CE] p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-[#5C8D4A]"></i>
+            <h3 class="text-lg font-extrabold text-[#1A2B49]">2027 초등학교 교육과정·학년 운영 핵심 포인트</h3>
+          </div>
+          <span class="text-xs font-semibold text-[#5C8D4A]">2-2-2 · 1-2-3 · 1-3-2 · 4-2-4 등</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
+            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#5C8D4A]"></span> 학교자율시간 · 인성차차
+            </div>
+            <p class="text-xs text-[#52607A] leading-relaxed">
+              초 <strong>3~6학년군별 최소 1학기 이상</strong> 학기 단위로 반드시 편성·운영합니다(49쪽). 인성교육 도움자료 <strong>「인성차차4」(4학년 29차시)</strong>, <strong>「인성차차6」(6학년 32차시)</strong>을 활용할 수 있습니다(34쪽).
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
+            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#E87D44]"></span> 초1·2 전환기 &amp; 건강한 생활
+            </div>
+            <p class="text-xs text-[#52607A] leading-relaxed">
+              초1·2 학급당 학생 수 <strong>20명 이하 편성 51%</strong> 확대(86쪽), 기초학력 <strong>협력강사 우선 배치</strong>(44쪽), 2028년 초1·2 신설 교과 <strong>「건강한 생활」(144차시)</strong> 대비 교원 연수가 추진됩니다(36·49쪽).
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
+            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#4A7BB7]"></span> 초3~4 방과후 · 초5 체험 · 초6 전환기
+            </div>
+            <p class="text-xs text-[#52607A] leading-relaxed">
+              초1~2 매일 2시간 프로그램, <strong>초3~4 방과후 1인당 연 50만 원 이내 수강료 지원</strong>(90쪽), 초5 비숙박형 현장체험학습 지원(83쪽), <strong>초6 전환기 교육과정</strong> 자료·연수(49쪽)가 제공됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mandatory/Recommended Hours Checklist -->
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-[#1A2B49]">필수·권장 교육과정 시수 및 의무교육 체크리스트</h3>
+            <p class="text-xs text-[#52607A] mt-0.5">교육과정 편성 시 체크박스로 반영 여부를 관리해 보세요. (브라우저에 자동 저장)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="hoursCheckProgress" class="px-3 py-1 rounded-full bg-[#EEF6EC] text-[#3F6B31] text-xs font-bold tabular-nums">반영 0 / 0</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-[#EAE4D8] text-xs font-bold text-[#52607A] bg-[#FBF9F5]">
+                <th class="py-3 px-3 w-12 text-center">반영</th>
+                <th class="py-3 px-3">교육 영역</th>
+                <th class="py-3 px-3">적용 대상</th>
+                <th class="py-3 px-3">시수 · 횟수 기준</th>
+                <th class="py-3 px-3">세부 운영 안내</th>
+                <th class="py-3 px-3 text-right">과제</th>
+              </tr>
+            </thead>
+            <tbody id="hoursTableBody" class="divide-y divide-[#EAE4D8]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- School-level Matching Tasks -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold text-[#1A2B49]" id="curriculumTasksHeading">초등학교 관련 주요업무 과제</h3>
+          <span id="curriculumTasksCount" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4F0E8] text-[#1A2B49] tabular-nums">0건</span>
+        </div>
+        <div id="curriculumCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 71 TASKS EXPLORER ==================== -->
+    <section id="view-explorer" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#1A2B49]">71대 세부실천과제 탐색</h2>
+            <p class="text-sm text-[#52607A] mt-0.5">5대 정책방향 · 15개 실천과제 · 71개 세부실천과제 전체를 조건별로 쉽고 빠르게 찾아봅니다.</p>
+          </div>
+          <button id="resetExplorerBtn" class="self-start md:self-auto px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition">
+            필터 초기화
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-[#52607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="키워드, 과제번호(예: 2-2-2), 부서명 검색..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm focus:bg-white transition" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="deptFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm font-medium text-[#1A2B49]" aria-label="담당부서 필터">
+              <option value="all">담당부서: 전체</option>
+            </select>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap gap-1.5 items-center" id="badgeFilterGroup">
+            <button data-badge="all" class="pill-btn active px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체</button>
+            <button data-badge="elem" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#5C8D4A]">초등 연계</button>
+            <button data-badge="신규" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#DC2626]">신규</button>
+            <button data-badge="중점" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#C2410C]">중점</button>
+            <button data-badge="확대" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#1D4ED8]">확대</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1" id="directionFilterGroup">
+          <button data-dir="all" class="pill-btn active px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체 (71)</button>
+          <button data-dir="01" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">01 미래형 전인교육 (14)</button>
+          <button data-dir="02" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">02 책임교육 (14)</button>
+          <button data-dir="03" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">03 민주시민교육 (13)</button>
+          <button data-dir="04" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">04 교육복지 (14)</button>
+          <button data-dir="05" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">05 안전·평화 공동체 (16)</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span id="explorerResultCount" class="text-sm font-bold text-[#1A2B49] tabular-nums">검색 결과 71건</span>
+        <span class="text-xs text-[#52607A]">카드를 클릭하면 목표·세부내용·용어풀이를 볼 수 있습니다</span>
+      </div>
+
+      <div id="explorerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: WORK-PLAN BUILDER ==================== -->
+    <section id="view-planner" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+        <div>
+          <span class="text-xs font-bold text-[#4A7BB7]">내년도 학교·학년 업무계획 수립</span>
+          <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">나만의 2027 업무계획서 빌더</h2>
+          <p class="text-sm text-[#52607A] mt-1">질문 답변이나 과제 탐색에서 담은 사업을 우리 학교 부서·시기에 맞춰 정리하고 내보내세요.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="addCustomPlanBtn" class="px-4 py-2.5 rounded-xl bg-[#F4F0E8] text-[#1A2B49] text-sm font-bold hover:bg-[#EAE4D8] transition flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> 직접 항목 추가
+          </button>
+          <button id="exportCsvBtn" class="px-4 py-2.5 rounded-xl bg-[#5C8D4A] text-white text-sm font-bold hover:bg-[#4B773B] transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> CSV 내보내기
+          </button>
+          <button id="printPlanBtn" class="px-4 py-2.5 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> 인쇄 · PDF 저장
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
+        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
+          <div class="text-xs text-[#52607A] font-medium">담긴 과제</div>
+          <div id="planStatTotal" class="text-2xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">0건</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
+          <div class="text-xs text-[#52607A] font-medium">신학기 준비 (1~2월)</div>
+          <div id="planStatPrep" class="text-2xl font-extrabold text-[#E87D44] tabular-nums mt-0.5">0건</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
+          <div class="text-xs text-[#52607A] font-medium">추진중</div>
+          <div id="planStatDoing" class="text-2xl font-extrabold text-[#4A7BB7] tabular-nums mt-0.5">0건</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
+          <div class="text-xs text-[#52607A] font-medium">완료</div>
+          <div id="planStatDone" class="text-2xl font-extrabold text-[#5C8D4A] tabular-nums mt-0.5">0건</div>
+        </div>
+      </div>
+
+      <div id="plannerList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: GLOSSARY, STATS & ORG CHART ==================== -->
+    <section id="view-glossary" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold text-[#734F8A]">2027. 1. 1. 조직개편 기준 (p.124~125)</span>
+            <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">서울특별시교육청 본청 조직도</h2>
+            <p class="text-sm text-[#52607A] mt-1">1실 3국 8담당관 1추진단 1지원단 18과 · <strong>신설 3과(교권정책과·시민교육과·세계청년대회지원단)</strong></p>
+          </div>
+          <div class="text-xs px-3.5 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] font-bold">
+            신설 과는 주황색 배지로 표시됩니다
+          </div>
+        </div>
+        <div id="orgChartGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Charts Section (Moved neatly here so landing stays calm) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#1A2B49]">학교급별 학생 수 분포 (p.8)</h3>
+              <p class="text-xs text-[#52607A]">'26. 4. 1. 교육통계 기준 총 780,466명</p>
+            </div>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="studentChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-[#1A2B49]">5대 정책방향별 세부실천과제 수</h3>
+              <p class="text-xs text-[#52607A]">총 71개 세부실천과제 구성</p>
+            </div>
+          </div>
+          <div class="h-72 relative">
+            <canvas id="policyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Glossary 57 -->
+      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold text-[#1A2B49]">2027 서울교육 정책 용어 사전 (57선, p.121~123)</h3>
+            <p class="text-xs text-[#52607A] mt-0.5">문서에 등장하는 주요 정책·시스템 용어를 쉽게 찾아보세요.</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-[#52607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="glossarySearch" type="text" placeholder="용어 또는 뜻 검색..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="glossaryGroupFilter">
+          <button data-g="all" class="pill-btn active px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체 (57)</button>
+          <button data-g="A-Z" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">A–Z</button>
+          <button data-g="ㄱ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄱ</button>
+          <button data-g="ㄴ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄴ</button>
+          <button data-g="ㄷ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄷ</button>
+          <button data-g="ㅁ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅁ</button>
+          <button data-g="ㅅ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅅ</button>
+          <button data-g="ㅇ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅇ</button>
+          <button data-g="ㅈ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅈ</button>
+          <button data-g="ㅊ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅊ</button>
+          <button data-g="ㅋ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅋ</button>
+          <button data-g="ㅌ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅌ</button>
+          <button data-g="ㅎ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅎ</button>
+        </div>
+        <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#EAE4D8] bg-white py-5 mt-10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#52607A]">
+      <div>근거 자료: 서울특별시교육청 『2027 서울교육 주요업무(안) 우선시행본』 (발간등록번호 서울교육 2027-1)</div>
+      <div>모든 수치·과제·용어는 첨부 PDF 원문 128쪽 기준입니다.</div>
+    </div>
+  </footer>
+
+  <!-- Task Detail Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="taskModalDialog" class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-[#EAE4D8] overflow-hidden">
+      <div id="taskModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#EAE4D8] flex items-start justify-between gap-4 bg-[#FBF9F5] cursor-move select-none">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1" id="modalMeta"></div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-[#1A2B49]"></h3>
+        </div>
+        <button id="closeModalBtn" class="p-2 rounded-xl hover:bg-[#EAE4D8] text-[#52607A]" aria-label="창 닫기">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
+      <div class="px-6 py-4 border-t border-[#EAE4D8] bg-[#FBF9F5] flex flex-wrap items-center justify-between gap-3">
+        <span id="modalDept" class="text-xs font-semibold text-[#52607A]"></span>
+        <button id="modalAddPlanBtn" class="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> 내 업무계획서에 담기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Plan Item Modal -->
+  <div id="customPlanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div id="customModalDialog" class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-[#EAE4D8] overflow-hidden">
+      <div id="customModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#EAE4D8] flex items-center justify-between bg-[#FBF9F5] cursor-move select-none">
+        <h3 id="customModalTitle" class="text-lg font-extrabold text-[#1A2B49]">새 업무계획 항목 추가</h3>
+        <button id="closeCustomModalBtn" class="p-1.5 rounded-xl hover:bg-[#EAE4D8] text-[#52607A]" aria-label="창 닫기">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="customPlanForm" class="p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-[#1A2B49] mb-1">과제 · 사업명</label>
+          <input id="customTitle" type="text" required placeholder="예: 초4 학교자율시간 인성차차 29차시 운영" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#1A2B49] mb-1">학교 내 담당부서</label>
+            <input id="customDept" type="text" value="교육과정부" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#1A2B49] mb-1">추진 시기</label>
+            <select id="customPeriod" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]">
+              <option value="신학기 준비(1~2월)">신학기 준비(1~2월)</option>
+              <option value="1학기(3~7월)">1학기(3~7월)</option>
+              <option value="2학기(8~12월)">2학기(8~12월)</option>
+              <option value="연중 상시">연중 상시</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#1A2B49] mb-1">세부 실행 메모</label>
+          <textarea id="customMemo" rows="2" placeholder="학년 협의회, 예산, 학사일정 반영 사항 등" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelCustomBtn" class="px-4 py-2 rounded-xl border border-[#EAE4D8] text-sm font-semibold text-[#52607A]">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#1A2B49] text-white text-sm font-bold">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#1A2B49] text-white text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    const POLICY_DIRECTIONS = [
+      { id: '01', name: '창의와 공감의 미래형 전인교육', color: '#E87D44', count: 14, desc: 'AI·디지털을 배움의 도구로 활용하되 생각하는 힘과 감수성을 키우고, 독서·예술·체육으로 전인적 성장 지원' },
+      { id: '02', name: '모두의 배움을 보장하는 책임교육', color: '#5C8D4A', count: 14, desc: '기초학력 보장부터 미래 역량 함양까지 서울 공교육이 책임지고 맞춤형 학습안전망 제공' },
+      { id: '03', name: '지속 가능한 민주시민교육', color: '#4A7BB7', count: 13, desc: '학생 참여·자치와 헌법·역사·평화교육, 생태전환교육, 시민 거버넌스로 지속 가능한 공동체 실현' },
+      { id: '04', name: '함께 누리는 교육복지', color: '#C65884', count: 14, desc: '유아부터 평생까지 기본교육 권리 보장, 방과후·돌봄 지원 및 낙인 없는 교육복지 구현' },
+      { id: '05', name: '안전하고 평화로운 교육공동체', color: '#734F8A', count: 16, desc: '학생 마음건강 지원과 교육활동 보호, 특수·통합교육으로 안전하고 평화로운 학교 조성' }
+    ];
+
+    const CORE_TASKS = [
+      { num: '01', group: '모두를 위한 기본교육', title: '기초학력 증진', color: '#5C8D4A', items: ['1자치구 1학습진단성장센터 구축·운영 15개소', '기초학력 전문교원 배치(초등 34교)', '초1·2학년 협력강사 우선 배치'], linkCode: '2-1-1' },
+      { num: '02', group: '모두를 위한 기본교육', title: 'AI 시대 독서·예술·체육 확대', color: '#E87D44', items: ['AI·디지털 리터러시 진단 확대 7만 명', '독서·토론·인문학 교육 내실화', '예술·체육활동 일상화(1학생 1스포츠)'], linkCode: '1-1-1' },
+      { num: '03', group: '모두를 위한 기본교육', title: '유아·평생교육 보장', color: '#C65884', items: ['유아 기본교육비 단계적 지원(’27 만5세)', '학생맞춤통합지원(이주배경·학교밖 포함)', '학교 기반 평생교육(가칭시니어캠퍼스)'], linkCode: '4-1-1' },
+      { num: '04', group: '모두를 위한 기본교육', title: '포용적 미래학교 공간 구축', color: '#E87D44', items: ['노후학교 공간 재구조화 추진(대상 98교)', 'AI·실감기술 기반 창의·융합 공간(20교)', '생태·유니버설디자인 학교 공간 조성'], linkCode: '1-3-4' },
+      { num: '05', group: '행복한 협력교육', title: '수업·평가 혁신', color: '#5C8D4A', items: ['질문·탐구·쓰기 중심 수업 확대', '서·논술형 평가지원시스템 채움AI(180교)', 'AI 기반 미래 직업교육(AX 특성화고 10교)'], linkCode: '2-1-2' },
+      { num: '06', group: '행복한 협력교육', title: '마음건강 지원', color: '#734F8A', items: ['마음회복학교 설립 추진', '서울학생 긴급대응체계(GRIP) 운영', '사회정서교육(17차시) 및 전문상담인력 확대'], linkCode: '5-2-2' },
+      { num: '07', group: '행복한 협력교육', title: '교권보호 강화', color: '#734F8A', items: ['교육활동보호 긴급지원팀 SEM119 운영', '교원 치유·회복 지원(선생동행)', '교원보호공제 보장 범위 확대'], linkCode: '5-1-1' },
+      { num: '08', group: '행복한 협력교육', title: '민주시민 역량 함양', color: '#4A7BB7', items: ['헌법 가치 기반 참여·실천형 학생시민교육', '학교자치협의회 등 민주적 의사결정', '학부모 및 시민 참여 확대(서울교육+플러스)'], linkCode: '3-1-1' }
+    ];
+
+    const TASKS = [
+      { code: '1-1-1', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: 'AI·디지털 리터러시 진단 및 기초소양 교육 강화', page: 26, pledge: '1-1-1', dept: '창의미래교육과', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high'],
+        goals: ['「교육-진단-피드백」 체제로 모든 학생의 AI·디지털 기초소양 함양', 'AI 윤리·디지털 미디어 문해력 신장을 통한 건강하고 안전한 AI 활용 문화 조성'],
+        subs: [
+          { tag: '중점', title: '01 학생 맞춤형 AI·디지털 기초소양 교육체계 강화', detail: '진단검사 확대 시행(초5·중2·고1, 7만 명), 진단 결과 연계 학교급별 맞춤형 교수·학습자료 개발·활용' },
+          { tag: '중점', title: '02 교육과정 연계 AI·디지털 기초소양 교육 내실화', detail: '학기 초 「AI·디지털 기초소양 교육 주간」 운영(연 2회) 및 교육과정 연계 교육자료 지원' },
+          { tag: '신규', title: '03 AI 윤리·디지털 시민성 함양 교육 체계화 및 강화', detail: '학교급별 프로그램 개발, AI 윤리 전문가 양성 및 학교로 찾아가는 전문 강사 인력풀 운영' },
+          { tag: '', title: '04 가정과 함께하는 건강한 AI 활용 문화 조성', detail: '보호자용 AI 활용 가이드라인 보급 및 「함께 여는 AI 교육 브리핑」 발행(월 1회)' }
+        ]
+      },
+      { code: '1-1-2', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: '사고를 확장하는 AI·디지털 기반 학습체제 전환', page: 27, pledge: '1-1-1', dept: '창의미래교육과', badges: ['신규'], levels: ['elem', 'mid', 'high'],
+        goals: ['깊이 있는 사고를 촉진하는 AI 수업·평가 지원 및 현장 지원 체제 강화', 'AI 시대 인재양성을 위한 학교급별 교육과정 연계 AI 교육 내실화 및 확산'],
+        subs: [
+          { tag: '신규', title: '01 배움의 깊이를 더하는 인간 중심 AI 기반 수업·평가 혁신', detail: '「AI 도입·활용 가이드」 개정·보급, 「인간-AI 협력적 수업·평가 가이드라인」 마련, 연구·선도학교 확산' },
+          { tag: '', title: '02 모두의 AI 교육을 위한 교육과정 연계 AI·정보교육 강화', detail: 'AI·정보 교육과정 시수 확대, 「디지털새싹」 연계 체험, AI 중점학교(218교) 운영' },
+          { tag: '신규', title: '03 학교 H·AI 전환(H·AX) 지원체계 강화', detail: '서울미래학교(10교) 모델화, 「학교 H·AI 전환 추진단」 운영, 교육청 인증 「누구나 개발자」 양성' }
+        ]
+      },
+      { code: '1-1-3', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: 'AI·디지털 기반 교육을 위한 교원 역량 강화', page: 28, pledge: '1-1-1', dept: '창의미래교육과, 교육연구정보원, 융합과학교육원, 교육연수원, 교육지원청', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['현장 맞춤형 연수 및 연구 지원을 통해 교원의 인간 중심 AI·디지털 교육 역량 강화', '디지털 배지를 활용한 데이터 기반 정책 수립 및 질 관리 체제 강화'],
+        subs: [
+          { tag: '중점', title: '01 교원 수준·필요에 맞춘 AI·디지털 교육 역량 강화 연수 내실화', detail: '교원 맞춤형 직무연수 150여 과정 운영(지원청 기본 → 직속기관 심화 → 본청 전문가)' },
+          { tag: '중점', title: '02 협력적 연구·실천을 통한 학교 AI·디지털 교육 활성화', detail: '1교 1명 「(가칭)AI미래교육선도교사」 양성(1,300여명), 학교 안 학습공동체 800여팀, AI 융합교육대학원 지원(120명)' },
+          { tag: '', title: '03 전문가 교사 양성을 통한 인간 중심 AI·디지털 교육 확산', detail: '「AI·디지털 러닝 콘페스타」 운영 및 서울 리드교사단 글로벌 확산' },
+          { tag: '', title: '04 디지털 배지 기반 교원 성장 지원 및 환류', detail: '성장 인증 배지 플랫폼 시범 운영 및 맞춤형 성장 로드맵·연수 추천 제공' }
+        ]
+      },
+      { code: '1-1-4', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: '서울교수학습플랫폼(SEN스쿨) 운영 및 기능 개선', page: 29, pledge: '1-1-2', dept: '교육연구정보원', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['디지털 기반 학습 지원을 통한 미래교육 기반 마련', '공공 및 민간 교육서비스 연계를 통한 현장 맞춤형 교육 지원'],
+        subs: [
+          { tag: '중점', title: '01 SEN스쿨(서울교수학습플랫폼) 운영', detail: '생성형 AI ‘SenGPT’ 제공, SEN인사이트·똑똑SEN·학생미래역량진단시스템 통합 로그인 지원' },
+          { tag: '중점', title: '02 SEN스쿨 2차 개발 및 기능 개선', detail: '현장 의견 반영 UI/UX 개선 및 에듀테크 생태계 구축을 위한 (가칭)에듀허브 시범 운영' }
+        ]
+      },
+      { code: '1-1-5', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: 'AI·디지털 학습환경 조성 및 스마트 행정 혁신', page: 30, pledge: '1-1-3', dept: '창의미래교육과, 교육연구정보원', badges: ['신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['안정적인 AI 기반 학습 환경 조성을 위한 디지털 교수·학습 인프라 구축·관리', 'AI·클라우드 기반 스마트 행정 혁신 및 안전한 디지털 교육행정 서비스 구현'],
+        subs: [
+          { tag: '', title: '01 AI·디지털 교수·학습 환경 조성 및 학교 인프라 강화', detail: '1학생 1스마트기기(디벗)·전자칠판 보급 및 MDM 기반 통합관리, 테크센터 중심 현장 밀착 지원' },
+          { tag: '신규', title: '02 AI 기반 스마트 행정 및 클라우드 네이티브 전환', detail: '센클라우드 내 AI 기능 도입으로 교직원 행정업무 부담 경감, N²SF 기반 보안체계 설계' },
+          { tag: '', title: '03 안전한 정보보호 체계 구축 및 운영 안정성 강화', detail: 'K-에듀파인 운영환경 개선 및 재해복구체계 구축' },
+          { tag: '', title: '04 디지털 교육행정 및 웹서비스 개선', detail: '나이스 기능 개선 및 맞춤형 연수, 일자리포털 고도화' }
+        ]
+      },
+      { code: '1-1-6', dir: '01', unit: '1-1 생각하는 힘을 키우는 AI·디지털 교육 혁신', title: '자기조절력을 키우는 중독·과의존 예방교육', page: 31, pledge: '5-2-2', dept: '체육건강예술교육과, 민주시민교육과, 창의미래교육과', badges: [], levels: ['elem', 'mid', 'high'],
+        goals: ['학생의 자기관리를 통한 건강한 삶의 실천 역량 함양'],
+        subs: [
+          { tag: '', title: '01 학교 마약류 및 약물 오·남용 예방교육 강화', detail: '초·중·고 전문강사 지원(2,000학급), 맞춤형 예방교육자료 보급 및 유관기관 협력' },
+          { tag: '', title: '02 학생 도박문제 예방 활동 및 지원 체계 강화', detail: '학생 연 2회·학부모 및 교직원 연 1회 의무교육, ‘스쿨벨’ 및 찾아가는 예방교육(연 150교)' },
+          { tag: '', title: '03 지능정보서비스(인터넷·스마트폰) 과의존 예방교육', detail: '단위학교 학기별 1회 이상 의무교육, 미디어 이용습관 진단조사(초1 보호자, 초4·중1·고1)' }
+        ]
+      },
+      { code: '1-2-1', dir: '01', unit: '1-2 삶을 가꾸는 독서·인성교육', title: '수업과 연계한 독서·토론·인문학 교육 활성화', page: 32, pledge: '1-2-1, 1-2-2', dept: '학생역량·혁신교육과', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['수업과 연계한 독서·토론 교육으로 깊이 있는 학습 경험과 미래 핵심역량 함양', '삶과 만나는 인문학 교육으로 성찰·공감 능력 신장'],
+        subs: [
+          { tag: '중점', title: '01 책 읽는 학교 문화 조성 및 확산', detail: '독서 시간 확보, 독서 중점학교(초·중) 확대 및 학교-가정 연계 독서동아리 활성화' },
+          { tag: '중점', title: '02 깊이 있는 학습을 위한 수업 연계 독서교육 강화', detail: '‘개념기반탐구독서(개념탐독)’ 수업 자료 보급, 서울형 독서·토론 프로젝트(초·중) 및 심층 쟁점 프로그램(고)' },
+          { tag: '', title: '03 삶과 연계한 인문학 교육 강화', detail: '사실 확인·출처 검증 활동 강화 및 ‘인문학 실천학교(고)’ 내실화' },
+          { tag: '', title: '04 함께하는 독서·인문학 네트워크 활성화', detail: '독서교육교사단 컨설팅, 지역도서관·대학 연계 독서 생태계 확산' }
+        ]
+      },
+      { code: '1-2-2', dir: '01', unit: '1-2 삶을 가꾸는 독서·인성교육', title: '서울 온 가족 북웨이브로 독서 일상화', page: 33, pledge: '1-2-3', dept: '평생교육과', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['가정·학교·마을을 잇는 온 가족 독서 실천으로 생활 속 독서문화 확산', '자료·정보 서비스 확충과 미래형 공간 조성'],
+        subs: [
+          { tag: '중점', title: '01 가정에서 시작하는 온 가족 북웨이브 확산', detail: '도서관 DAY, 100일 챌린지 초·중·고 확대(23개관), 가족 독서기록 프로젝트(신규)' },
+          { tag: '', title: '02 학교와 마을을 잇는 생애주기별 독서·평생학습 강화', detail: '평생학습관 지정·운영(60개관) 및 협력기관 연계(304개관)' },
+          { tag: '', title: '03 언제 어디서나 누리는 자료·정보 서비스 확충', detail: '전자책 확충(19만 종), AI 기반 도서관·평생학습관 차세대 통합시스템 구축(23개관, 신규)' },
+          { tag: '', title: '04 독서와 배움이 어우러지는 미래형 도서관·평생학습관 조성', detail: '개포·서대문 개축, 구로 복합화, 강서·정독 재구조화, 노원 증축' }
+        ]
+      },
+      { code: '1-2-3', dir: '01', unit: '1-2 삶을 가꾸는 독서·인성교육', title: '실천 중심의 공동체형 인성교육', page: 34, pledge: '2-2-2', dept: '초등교육과, 유아교육과, 중등교육과, 민주시민교육과, 체육건강예술교육과, 학생맞춤지원담당관, 교육협력담당관', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['존엄·포용·공존의 핵심 가치를 담은 공동체형 인성교육 내실화', '자신의 삶을 가꾸어 함께 미래를 여는 서울학생 인성 역량 함양'],
+        subs: [
+          { tag: '', title: '01 삶을 가꾸는 실천중심 인성교육', detail: '「서울교육공동체 약속」 실천, 「매일 만·나·다 습관」 캠페인, (초)실천중심 인성교육 운영학교(28교)' },
+          { tag: '중점', title: '02 학교 교육과정과 연계한 공동체형 인성교육', detail: '초등 「열두달 만나다」, 「초1 인성교육 집중학년제」, 학교자율시간 자료 「인성차차4/6」(29/32차시), 교원 연수(연 1시간 이상)' },
+          { tag: '', title: '03 학생이 주체가 되어 미래로 나아가는 인성교육', detail: '학생 자치 연계 특색 인성 프로그램 및 세계시민 성장 지원' },
+          { tag: '', title: '04 가정과 지역사회가 함께하는 인성교육', detail: '학부모(보호자) 자녀 인성 지도 및 마음건강 지키기 교육 운영' }
+        ]
+      },
+      { code: '1-3-1', dir: '01', unit: '1-3 몸과 마음을 함께 키우는 예술·스포츠 교육과 학교 환경', title: '모든 학생이 누리는 학교예술교육 확대', page: 35, pledge: '1-3-1', dept: '체육건강예술교육과', badges: ['중점', '신규', '확대'], levels: ['elem', 'mid', 'high'],
+        goals: ['예술이 일상이 되는 창의와 공감의 학교예술교육 구현'],
+        subs: [
+          { tag: '확대', title: '01 배움은 깊게, 예술은 가깝게: 교육과정 연계 학교예술교육 내실화', detail: '공립초 초등예술하나(567교), 중학교 협력종합예술활동(388교)·고교 진로연계(30교) 확대, 고교 예술동아리(292교)' },
+          { tag: '신규', title: '02 마음은 따뜻하게, 경험은 폭넓게: 다채로운 예술교육 확대', detail: '「예술로 숨 쉬는 학교」(중점), 학교로 찾아가는 국가무형유산 「이음:다음」 전통예술교육(신규), 예술몽땅 페스티벌' },
+          { tag: '신규', title: '03 체험은 생생하게, 예술은 풍성하게: 서울창의예술교육센터 운영', detail: '은평·성동·구로·메타버스 운영, 서울학생페인터즈(신규), 미래형 예술교육센터 건립 추진' },
+          { tag: '', title: '04 악기·화방공유마당 활성화', detail: '학교 간 유휴 악기 및 미술교구 대여·수리·공유 지원' },
+          { tag: '확대', title: '05 상생하는 예술생태계 조성', detail: '학교예술강사 지원사업 및 국립국악원·서울시 등 유관기관 연계 확대' }
+        ]
+      },
+      { code: '1-3-2', dir: '01', unit: '1-3 몸과 마음을 함께 키우는 예술·스포츠 교육과 학교 환경', title: '학교체육교육 다변화 및 인프라 확충', page: 36, pledge: '1-3-2', dept: '체육건강예술교육과', badges: ['신규', '중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['학교급별 체육수업 내실화와 1학생 1스포츠로 학생 건강권 보장', '존중의 스포츠 문화 속에서 공부하며 성장하는 학생선수 육성'],
+        subs: [
+          { tag: '신규', title: '01 학교급별 체육수업 내실화', detail: '초1·2 신설 교과 「건강한 생활」(144차시, ’28년 전면 적용) 대비 교원연수·자료 개발(신규), 서울미래체육인재한마당 확대(초·고등, 신규)' },
+          { tag: '중점', title: '02 1학생 1스포츠 활성화 및 학교체육 인프라 확충', detail: '학교스포츠클럽·아침운동 확대, 초등 간이체육실·틈새체육 공간 조성(중점), 제2학생체육관 추진(신규)' },
+          { tag: '중점', title: '03 존중하고 공부하는 학생선수 육성', detail: '‘응원의 품격’ 교육 정례화(연 1회 이상, 중점), 클린 응원 서약(신규), ‘훈련 없는 날’ 운영' },
+          { tag: '중점', title: '04 안전하고 투명한 학교운동부 운영', detail: '‘청대문’ 자문단 운영(중점), 지도자·학부모 청렴 교육(연 1회 이상)' }
+        ]
+      },
+      { code: '1-3-3', dir: '01', unit: '1-3 몸과 마음을 함께 키우는 예술·스포츠 교육과 학교 환경', title: '학생의 건강한 성장 환경 구축', page: 37, pledge: '-', dept: '체육건강예술교육과, 보건안전진흥원', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학교공동체의 보건관리 역량 함양을 통한 학생의 건강한 성장 발달 지원'],
+        subs: [
+          { tag: '', title: '01 학교 보건교육 활성화', detail: '초·중·고 1개 학년 16차시 보건교육, 학교보건지원강사 지원 및 「더 건강 보건 협의회」 운영' },
+          { tag: '', title: '02 학생 질병 예방 및 건강관리 지원', detail: '학생건강검진 건보공단 위탁, 생활습관질환진단비 지원, 흡연예방 실천학교(1,357교), 유아 건강관리 교실' },
+          { tag: '', title: '03 응급관리 역량 향상 보건의료서비스 지원 강화', detail: '응급처치·심폐소생술 교육, 희귀·난치성질환 의료비 지원, 당뇨병 학생 관리 연수' },
+          { tag: '', title: '04 학교 감염병 예방 및 대응 역량 강화', detail: '실전형 모의훈련, 감염병 예·경보제 및 주간 소식지(카카오톡 채널) 운영' },
+          { tag: '', title: '05~06 실내 공기질 및 주변 교육환경 보호', detail: '공기질 점검·공기청정기 지원, 학교 주변 유해업소 합동단속(월 1회 이상)' }
+        ]
+      },
+      { code: '1-3-4', dir: '01', unit: '1-3 몸과 마음을 함께 키우는 예술·스포츠 교육과 학교 환경', title: '노후학교 공간 재구조화로 미래지향적 학교 조성', page: 39, pledge: '3-3-6', dept: '미래학교추진단, 진로직업교육과, 교육재정과, 학교지원과, 교육시설안전과', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high', 'special'],
+        goals: ['40년 이상 노후 학교 개축·리모델링 추진', 'AI·AR·VR 등 미래기술 창의융합 공간 및 학교복합시설 확대'],
+        subs: [
+          { tag: '중점', title: '01 노후학교 공간 재구조화(그린스마트미래학교) 활성화', detail: '사전기획 맞춤형 특화 적용(사업 대상 98교), 현장 컨설팅 지속 지원' },
+          { tag: '중점', title: '02~03 학교 체육시설 개방 활성화 및 상생형 협력체계', detail: '미개방학교 맞춤형 지원책, ‘스쿨매니저’ 확대·집중 배치로 주말 개방 유도' },
+          { tag: '신규', title: '04~05 유니버설디자인 및 모듈형 공간 가이드라인', detail: '설계공모 과업지시서 내 유니버설디자인 적용, 5년 후 학생 수 변화 예측 모듈형 공간 체크리스트 개발' },
+          { tag: '신규', title: '06 AI·실감기술 기반 창의·융합 공간 구축', detail: '학교급·특성 반영 AI·실감기술 체험 공간 구축(중·고 20교)' },
+          { tag: '중점', title: '07 학교복합시설 확충 및 운영 개선', detail: '전담기관(교육시설관리본부)으로 학교 수영장 업무 순차 이관 추진' }
+        ]
+      },
+      { code: '1-3-5', dir: '01', unit: '1-3 몸과 마음을 함께 키우는 예술·스포츠 교육과 학교 환경', title: '안전한 학교시설환경 구축', page: 41, pledge: '3-3-6', dept: '교육시설안전과, 교육시설관리본부', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학교 시설물 위험요소 사전점검 및 제거를 통한 안전한 교육환경 조성'],
+        subs: [
+          { tag: '', title: '01 학교 시설물 안전관리', detail: '계절별 안전점검(연 3회), 정기점검(연 2회), 노후 건축물(18교 3기관) IoT 계측 모니터링' },
+          { tag: '', title: '02~04 내진보강·석면 제거·화재 취약시설 제거', detail: '내진보강(174교 345동), 석면 제거(160교 4,831실), 드라이비트(74교)·샌드위치 패널(25교) 해소' },
+          { tag: '', title: '05 IoT 활용 냉난방·태양광 유지관리', detail: '냉난방 지원 확대(공·사립 약 1,300교), 태양광 모니터링 확대(공립 약 150교)' }
+        ]
+      },
+      { code: '2-1-1', dir: '02', unit: '2-1 모든 학생의 가능성을 여는 수업·평가 혁신', title: '학교 안팎 다중 학습안전망으로 기초학력 책임 보장', page: 44, pledge: '2-1-1, 2-1-2', dept: '학생역량·혁신교육과, 초등교육과', badges: ['신규', '중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['다각적·통합적 진단 및 다중 학습안전망을 통한 기초학력 보장 지원체계 강화'],
+        subs: [
+          { tag: '', title: '01 서울형 기초학력 지원체계 강화', detail: '모든 초·중·고 기초학력 책임지도 운영 및 학습지원대상학생 체계적 학습이력 관리' },
+          { tag: '신규', title: '02 수업 중 학생 맞춤교육 강화', detail: '초1·2 대상 협력강사 우선 배치, 기초학력 전문교원 운영(초등 34교, 신규)' },
+          { tag: '', title: '03 학교 안 기초학력 책임지도 내실화', detail: '학교 여건에 따른 기초학력 보장 사업 선택 운영' },
+          { tag: '중점', title: '04 학교 밖 서울학습진단성장센터 전문지원 강화', detail: '난독·난산·경계선지능 심층진단 강화, 센터 확대(’26년 11개소 → ’27년 15개소 → ’30년 25개 자치구)' },
+          { tag: '', title: '05 문해력·수리력 진단검사를 통한 맞춤형 지원', detail: '진단검사 시행 대상 확대(초4·초6·중2·고1 → 초1~고2)' }
+        ]
+      },
+      { code: '2-1-2', dir: '02', unit: '2-1 모든 학생의 가능성을 여는 수업·평가 혁신', title: '깊이 있는 학습을 위한 수업·평가 혁신', page: 45, pledge: '2-2-2', dept: '학생역량·혁신교육과, 초등교육과', badges: ['신규', '중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['창의적·비판적 사고력, 문제해결력 등 미래역량을 키우는 학생 맞춤형 교육 실현'],
+        subs: [
+          { tag: '신규', title: '01 질문과 탐구로 생각하는 힘을 기르는 수업·평가', detail: '서울형 깊이 있는 학습 수업·평가 모델 적용(신규), 실천연구팀(초 75팀, 중등 66팀), 질문하는 학교 선도학교(초 25교, 중·고 24교)' },
+          { tag: '중점', title: '02 미래 역량을 기르는 성장 중심 평가', detail: '서·논술형 평가 확대 및 채움AI 단계적 현장 적용(실천학교 초·중·고 180교, 중점), 고교 성취평가 컨설팅(200교)' },
+          { tag: '', title: '03 IB 학교 질적 강화 및 한국형 바칼로레아(KB) 구현', detail: 'IB 학교(관심 80교, 후보 12교, 인증 8교) 내실화 및 KB 연구 전문 교원 양성' }
+        ]
+      },
+      { code: '2-1-3', dir: '02', unit: '2-1 모든 학생의 가능성을 여는 수업·평가 혁신', title: '혁신미래학교 질적 성장 제고', page: 46, pledge: '2-2-3', dept: '학생역량·혁신교육과', badges: [], levels: ['elem', 'mid', 'high', 'special'],
+        goals: ['혁신미래교육 운영 체제 개발 및 적용으로 혁신미래학교 질적 성장 제고', '미래형 공교육 혁신 모델학교로의 도약'],
+        subs: [
+          { tag: '', title: '01 혁신미래학교의 공교육 혁신 모델학교 역할 강화', detail: '251교 지정·운영(초 181, 중 48, 고 18, 특수 4), 서울 혁신미래교육 운영 체제 단계적 적용' },
+          { tag: '', title: '02~04 평가·네트워크·숙론장 운영', detail: '연차·중간(2년 차 44교)·종합(4년 차 60교) 평가 및 지역·주제별 학습공동체, 숙론장 운영' }
+        ]
+      },
+      { code: '2-1-4', dir: '02', unit: '2-1 모든 학생의 가능성을 여는 수업·평가 혁신', title: '서울교육의 방향성을 제시하는 증거 기반 정책 연구 운영', page: 47, pledge: '-', dept: '교육연구정보원', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['서울교육의 실증적 자료 수집·분석을 통한 증거 기반 정책 수립의 근거 제공'],
+        subs: [
+          { tag: '중점', title: '01 교육정책 연구 운영', detail: '자체연구 15건, 위탁연구 및 「서울교육종단연구 2020」 추진' },
+          { tag: '중점', title: '02 현장 교원의 연구역량 성장 지원', detail: '「서울교육정책연구협력단」, 대학연계 현장연구(10건), 서울학습연구년제 연계 교사 연구 지원(6명)' },
+          { tag: '', title: '03~04 교육동향 분석 및 교육현안 토론', detail: '「이슈페이퍼」(연 9회), 「글로벌 리포트」, 정책포럼(연 3회), 서울국제교육포럼 개최' }
+        ]
+      },
+      { code: '2-2-1', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '놀이 중심 맞춤형 유치원 교육과정 운영 지원', page: 48, pledge: '2-2-1', dept: '유아교육과', badges: ['중점'], levels: ['kinder'],
+        goals: ['유치원 교육의 다양성 강화로 맞춤 교육과정 운영 및 유아 전인 발달 지원'],
+        subs: [
+          { tag: '', title: '01 유아·놀이 중심 교육과정 운영 내실화', detail: '유·초 이음교육 운영, 전담 교사·지원 인력 배치, 서울특별시 유치원 교육과정(고시 제2024-1호) 운영 자료 보급' },
+          { tag: '중점', title: '02 사회 변화에 대응하는 다양한 유치원 교육과정 지원', detail: '유아 독서교육(중점), 언어문화다양성 선도기관(8개), 생태전환 중점유치원(11개), 신체건강·사회정서 중점(20개)' },
+          { tag: '중점', title: '03 교사의 교육과정 전문성 신장 및 실행력 강화', detail: '나눔·협력 교원 네트워크(11개, 중점), 신학기 교육과정 수립·학급 운영 도움 자료 개발·보급' }
+        ]
+      },
+      { code: '2-2-2', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '학생 주도성을 키우는 초등학교 교육과정 운영 지원', page: 49, pledge: '2-2-2', dept: '초등교육과', badges: [], levels: ['elem'],
+        goals: ['깊이 있는 학습을 위한 초등학교 교육과정 설계·운영 지원', '학생이 주도하는 수업과 성장을 돕는 평가 운영 지원'],
+        subs: [
+          { tag: '', title: '01 초등학교 교육과정 설계·운영 지원', detail: '2027학년도 설계·운영 도움자료 보급(1종), 서울초등교육지원단 운영, ’28학년도 초1·2 「건강한 생활」 대비 연수' },
+          { tag: '', title: '02 지역·학교 특색 반영 교육과정 편성·운영', detail: '학교자율시간 설계·운영(3~6학년군별 최소 1학기 이상 필수 편성), 교육감 승인 과목 개설·승인(연 2회)' },
+          { tag: '', title: '03 학생이 주도하는 수업, 성장을 돕는 평가', detail: '프로젝트 수업 기본운영비(공립초 전체), 「수업 혁신 연구학교」(5교), 「수업전성기」(266팀), 「서울교육 5교시」(연 8회)' },
+          { tag: '', title: '04 학교급 전환기 교육과정 운영 지원', detail: '초1 입학 초기 적응 활동 및 초6 전환기 교육과정 교수·학습 자료 개발·보급 및 연수' }
+        ]
+      },
+      { code: '2-2-3', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '배움과 성장을 이끄는 중학교 교육과정 운영 지원', page: 50, pledge: '2-2-2', dept: '중등교육과', badges: ['중점'], levels: ['mid'],
+        goals: ['학교 특색을 반영한 교육과정 편성·운영 및 교원 역량 강화 지원', '학생 참여형 자유학기 운영 및 중등 학교급전환기 교육과정 운영'],
+        subs: [
+          { tag: '중점', title: '01 2022 개정 교육과정 적용 단위학교 편성·운영 지원', detail: '컨설팅 연 2회, 학교자율시간 과목 편성 검토·지원(3년간 한 학기 이상 운영, 지원청 연수·컨설팅 연 1회)' },
+          { tag: '', title: '02 교원 연구 역량 강화', detail: '학교자율시간 연구 네트워크(과목개발 5팀, 교수학습자료 3팀) 및 1:1 컨설팅(’27. 5~12월)' },
+          { tag: '', title: '03 자유학기 활동 편성·운영 지원', detail: '자유학기 예산 학교당 평균 1,400만 원 지원, 프로젝트 코티칭 컨설팅(중 389교)' },
+          { tag: '중점', title: '04 중등 학교급전환기 교육과정 운영', detail: '선도학교 25교, 과목 개발 연구 6팀, 교과별 수업 전문성 연수(총 7교과군) 및 「학교순회강좌」' }
+        ]
+      },
+      { code: '2-2-4', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '학생 맞춤형 성장을 위한 서울 고교학점제 안착 지원', page: 51, pledge: '2-2-6', dept: '중등교육과', badges: ['중점', '신규'], levels: ['high'],
+        goals: ['학생의 진로·적성에 따른 과목 선택권 확대를 통한 학생 맞춤형 성장 지원', '학점이수 지원 및 인프라 구축을 통한 고교학점제 현장 안착'],
+        subs: [
+          { tag: '중점', title: '01 학점 기반 선택 중심 교육과정 다양화·내실화', detail: '공유캠퍼스·거점학교·서울온라인학교 확대, 최소 성취수준 보장지도·학점이수 지원 및 졸업유예(192학점 기준) 종합 지원(신규)' },
+          { tag: '', title: '02 고교학점제 교육공동체 역량 강화', detail: '교원 연수, 중·고 학생 설명회 및 중학생 워크북 보급, 본청-지원청 연계 학부모 설명회' },
+          { tag: '', title: '03 고교학점제 인프라 구축 및 내실화', detail: '대학 연계 특화교육과정 확대, 학점제형 공간 구축 지원, 서울고교학점제지원센터(seoulhsc.sen.go.kr) 활성화' }
+        ]
+      },
+      { code: '2-2-5', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '맞춤형 진로진학·학업설계 지원', page: 52, pledge: '2-3-1, 2-3-2', dept: '진로직업교육과, 교육연구정보원', badges: ['신규', '중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['미래 사회 대비 진로개발역량 함양 프로그램 강화 및 진로탐색 활성화', '맞춤형 정보 제공으로 학생의 진로진학·학업설계 지원'],
+        subs: [
+          { tag: '신규', title: '01 학생의 삶과 성장을 위한 진로교육과정 운영', detail: '서울학생창업교육 중점학교(초·중·고 30교), 공립 대안교육 위탁교육기관 (가칭)세상중학교 기반 마련(’28년 시범목표, 신규)' },
+          { tag: '', title: '02 교원·학부모 진로교육·진학지도 역량 강화', detail: '담임·진학담당자 연수(연 4회), 대학진학지도지원단(110명), 진로진학학업설계지원단(100명)' },
+          { tag: '', title: '03 체험 중심의 맞춤형 진로탐색 기회 제공', detail: '자치구진로직업체험지원센터(25개소), 서울진로직업박람회(7월)' },
+          { tag: '중점', title: '04 모든 학생을 위한 맞춤형 진로·진학 및 학업설계 지원', detail: '서울진로진학정보센터·자치구 연계 상담, AI 기반 (가칭)쎈(SEN) 맞춤형 진로진학 통합 플랫폼 구축(신규)' }
+        ]
+      },
+      { code: '2-2-6', dir: '02', unit: '2-2 특색 있는 교육과정과 맞춤형 진로교육', title: '특성화고·마이스터고 교육과정 혁신', page: 53, pledge: '2-3-1', dept: '진로직업교육과', badges: ['중점', '신규'], levels: ['high'],
+        goals: ['디지털 전환 시대, 직업계고 교육력 강화를 통한 미래 기술인재 양성'],
+        subs: [
+          { tag: '중점', title: '01 인공지능(AI) 기반 미래기술교육', detail: 'AX 중점 특성화고 운영(10교 예정), 신산업 학과 개편(17교 18학과 31학급, 중점), (가칭)첨단공동교육연구센터 건립 추진(서울과기대 협력, 신규)' },
+          { tag: '', title: '02 직업계고 교육과정 내실화 및 실습환경 개선', detail: '직업계고 고교학점제(78교), 마이스터고(5교) 지원, 직업공통능력 인증(72교)' },
+          { tag: '', title: '03~04 서울 직업교육 혁신 및 맞춤형 취업·진로 지원', detail: '서울직업교육 혁신지구, 협약형 특성화고, ‘매칭데이 in 서울’, 학교전담노무사 배치' }
+        ]
+      },
+      { code: '2-3-1', dir: '02', unit: '2-3 세계 교육을 선도하는 미래역량 교육', title: '수학·과학·융합교육 확대로 미래 인재 양성', page: 54, pledge: '2-2-4', dept: '창의미래교육과, 학교지원과, 융합과학교육원', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high'],
+        goals: ['수학·과학·융합교육(K-STEM) 운영 지원을 통한 학생 미래 역량 함양', '데이터 기반 미래교육, 융합교육을 통한 인재 발굴 및 육성'],
+        subs: [
+          { tag: '중점', title: '01 수학과학융합교육센터 확대 및 K-STEM Bank', detail: '과학교육센터 → 수학과학융합교육센터 전환·확대, 교구·첨단기자재 대여 사업(K-STEM Bank)' },
+          { tag: '신규', title: '02 수학교육 활성화', detail: '미래융합형 수학교실 구축(1교), 수학 학습 어려움 학생 소그룹 멘토링(10팀, 신규)' },
+          { tag: '', title: '03 데이터 기반 과학탐구 활성화', detail: '‘1학생 1탐구’ 연구노트 보급, 지능형 과학실 구축(224실), 과학중점학교(22교)·과학리딩학교(6교)' },
+          { tag: '', title: '04~06 융합·발명·메이커·영재교육 및 체험관', detail: '융합동아리(130팀), 발명교육센터(21개), 메이커 거점센터(73개), AI 영재교육 연계(신규), (가칭)빅히스토리융합과학체험관 추진' }
+        ]
+      },
+      { code: '2-3-2', dir: '02', unit: '2-3 세계 교육을 선도하는 미래역량 교육', title: '국제공동수업 확대 및 국제교류 다변화', page: 56, pledge: '2-2-5', dept: '교육협력담당관', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high'],
+        goals: ['국제공동수업의 내실화와 지속가능한 교류 기반 구축으로 보편적인 국제교류 경험 기회 제공'],
+        subs: [
+          { tag: '중점', title: '01 국제공동수업의 질적 성장 도모', detail: '참여학교 확대(’26년 382교 → ’27년 400교), 온라인→대면→MOU 지속교류, ‘국제공동수업 성과지표’ 개발(신규)' },
+          { tag: '', title: '02 주한외국공관 협력 학생 국제이해교육', detail: '질문·토론·체험 중심 프로그램 발굴 및 일반직공무원 통번역지원단 운영' },
+          { tag: '', title: '03~04 학생 국제교육 교류 및 국내외 협력', detail: '고등학생 글로벌 리더십 캠프(7월), 한·일 고교생 교류(9~10월)' }
+        ]
+      },
+      { code: '2-3-3', dir: '02', unit: '2-3 세계 교육을 선도하는 미래역량 교육', title: '의사소통 중심 외국어교육 내실화', page: 57, pledge: '2-2-5', dept: '학생역량·혁신교육과, 학생교육원', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['의사소통 역량 중심 외국어교육 활성화를 통한 학생의 글로벌 역량 강화'],
+        subs: [
+          { tag: '중점', title: '01 에듀테크 활용 영어교육 강화', detail: '선도학교(초·중·고 60교), 영어 말하기 AI 학습 도구 (초)‘AI 펭톡’ · (중)‘서울 자라나 톡’ 활용 지원' },
+          { tag: '', title: '02~04 교원 전문성·체험·제2외국어 지원', detail: '원어민 영어보조교사(희망 공립초), 글로벌문화·언어체험교육원 체험, 원어민 중국어 보조교사 배치' }
+        ]
+      },
+      { code: '2-3-4', dir: '02', unit: '2-3 세계 교육을 선도하는 미래역량 교육', title: '세계시민교육 실천력 제고', page: 58, pledge: '-', dept: '민주시민교육과', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['학교 교육과정 연계 세계시민교육 실천 지원으로 공존과 연대의 세계시민성 함양'],
+        subs: [
+          { tag: '중점', title: '01 학교 세계시민교육 실천 지원', detail: '찾아가는 세계시민교육(100회 내외), 세계시민교육 실천학교(80교)·실천동아리(25팀)' },
+          { tag: '중점', title: '02 선도교사 중심 현장 확산 체계 강화', detail: '교내·지원청 수업 나눔 확대 및 유네스코학교 네트워크 운영' },
+          { tag: '', title: '03 교원의 세계시민교육 실천역량 강화', detail: '평화·인권·기후위기·AI 윤리 연계 자료 개발·보급 및 KOICA·유네스코 연계 연수' }
+        ]
+      },
+      { code: '3-1-1', dir: '03', unit: '3-1 일상에서 실천하는 민주시민교육', title: '학생자치와 토론수업으로 일상의 민주주의 실천', page: 62, pledge: '3-1-1', dept: '민주시민교육과', badges: [], levels: ['elem', 'mid', 'high'],
+        goals: ['학생의 학교운영 참여 보장과 학생자치 역량 강화로 민주적 학교문화 조성', '일상의 민주주의 확대를 통한 실천형 민주시민교육 활성화'],
+        subs: [
+          { tag: '', title: '01 학생참여 선순환 체제 내실화 및 학교운영 참여', detail: '학급회의→학생회→학교장 정담회(학기별 1회 이상), 학교운영위원회 학생대표 참여 지원' },
+          { tag: '', title: '02 학생자치 역량 강화 및 학생 주도 실천', detail: '학생자치참여예산제 학생 주도 운영 및 실천 사례 확산' },
+          { tag: '', title: '03 역지사지 공존(감)형 토론수업 연계 학교시민교육', detail: '사회현안 프로젝트 선도학교(87교 내외), AI 팩트체크 기반 토론교육 확대' },
+          { tag: '', title: '04 학생 사회참여 및 참정권 교육 지원', detail: '국회와 함께하는 서울학생 사회참여 한마당(중·고 32팀), 참정권 교육·학생생활규정 점검' }
+        ]
+      },
+      { code: '3-1-2', dir: '03', unit: '3-1 일상에서 실천하는 민주시민교육', title: '체험·실천 중심 헌법·역사교육 확대', page: 63, pledge: '3-1-2', dept: '민주시민교육과', badges: ['신규', '확대'], levels: ['elem', 'mid', 'high'],
+        goals: ['헌법교육을 통해 일상에서 헌법 가치를 체득하는 책임 있는 민주시민 양성', '체험·실천형 프로그램을 통한 역사교육 실천 역량 제고'],
+        subs: [
+          { tag: '신규', title: '01 교육과정 연계 헌법교육 강화', detail: '헌법교육 모델·교수·학습자료 개발(신규), 헌법교육 전문강사 출장 강의' },
+          { tag: '신규', title: '02 체험 중심 헌법교육 활성화', detail: '학생 대상 헌법기관 현장 탐방(10회) 및 교원 체험형 연수(10회)' },
+          { tag: '신규', title: '03~05 역사교육 지원 체계·전문성·체험 강화', detail: '메타버스 역사자료센터, 역사바로알기 실천학교(10교, 신규), 해외 독립운동 유적지·서울 근현대사 올레길 확대' }
+        ]
+      },
+      { code: '3-1-3', dir: '03', unit: '3-1 일상에서 실천하는 민주시민교육', title: '체험·참여 중심 평화·통일, 독도, 해양영토교육 확대', page: 64, pledge: '3-1-2', dept: '민주시민교육과', badges: ['중점', '신규', '확대'], levels: ['elem', 'mid', 'high'],
+        goals: ['체험 중심 평화·통일교육 활성화', '독도 영토주권의식 및 해양영토 실천 역량 강화'],
+        subs: [
+          { tag: '중점', title: '01 교육과정 연계 체험 중심 평화·통일교육', detail: '연간 5시간 이상 권장, 5월 넷째 주 통일교육주간, 통일교육버스(170교 280학급, 중점), 개성 만월대 상설 전시관(신규)' },
+          { tag: '', title: '02 교육과정 연계 참여 중심 독도교육 강화', detail: '연간 10시간 이상 권장, 독도교육주간 연 1주, 울릉도·독도 탐방(중 22명 내외)' },
+          { tag: '확대', title: '03 체험 중심 해양영토교육 내실화', detail: '학생 대상 선상 토론 캠프(중·고 32명 내외) 및 유관기관 연계 확대' }
+        ]
+      },
+      { code: '3-1-4', dir: '03', unit: '3-1 일상에서 실천하는 민주시민교육', title: '학생인권 보호 및 인권교육 강화', page: 65, pledge: '3-1-1', dept: '민주시민교육과', badges: [], levels: ['elem', 'mid', 'high'],
+        goals: ['교육과정 연계 인권존중 학교 문화 조성', '학생인권 상담·권리구제 및 노동인권 감수성 제고'],
+        subs: [
+          { tag: '', title: '01 학생인권교육 활성화', detail: '학교로 찾아가는 인권교실(초·중 100학급), 학교별 인권담당자 워크숍' },
+          { tag: '', title: '02 학생인권 보호체계 및 협력 강화', detail: '학생인권 상담·권리구제, 제16기 학생참여단·제8기 학생인권위원회, 학생인권영향평가 내실화' },
+          { tag: '', title: '03 학교 노동인권교육 활성화', detail: '찾아가는 노동인권 및 진로탐색교실(300학급), 변호사가 찾아가는 노동인권교실(100교)' }
+        ]
+      },
+      { code: '3-2-1', dir: '03', unit: '3-2 기후위기에 대응하는 생태전환교육', title: '학교 생태전환교육 전면화 및 실천 모델 확산', page: 66, pledge: '3-2-1, 3-2-2', dept: '초등교육과', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['지속가능한 미래, 생태적 삶을 실천하는 생태시민 육성', '학교의 생태전환 실천 체계 구축을 통한 생태전환교육의 일상화'],
+        subs: [
+          { tag: '', title: '01 생태시민으로 자라는 학교 교육과정 운영', detail: '초·중 연간 7시간 이상 의무 편성 권장, 6월 행동의 달 「서울 생태전환교육 한마당」, 서울형 생태전환교육 자료 보급' },
+          { tag: '중점', title: '02 생태전환교육 실천 모델링을 통한 확산', detail: '탄소중립 안내서·자가진단 도구, 연구학교(2교)·자원순환 실천학교(30교)·탄소중립 중점 실천학교(50교)' },
+          { tag: '신규', title: '03 ‘서울생태환경교육관 생생’ 개관 및 운영', detail: '(구)공진중 활용: 시범 운영 ’27.3~6월, 정규 운영 ’27.7월 이후' },
+          { tag: '', title: '04 서울교사·학생의 실천 네트워크 추진', detail: '「교사·학생 기후행동 365+」, 중·고 기후·환경동아리(25교), 「실천지원단 2.0」' }
+        ]
+      },
+      { code: '3-2-2', dir: '03', unit: '3-2 기후위기에 대응하는 생태전환교육', title: '농촌유학 다변화 및 질적 제고', page: 67, pledge: '3-2-3', dept: '초등교육과', badges: ['중점', '확대'], levels: ['elem', 'mid'],
+        goals: ['생태전환교육과 연계한 농촌유학으로 생태 감수성 및 공동체 의식 함양', '농산어촌 학교와의 상생 교육 모델 운영'],
+        subs: [
+          { tag: '중점', title: '01 지속가능한 미래를 위한 농촌유학 추진', detail: '공립초·공사립중(1~2학년) 대상, 강원·경남·인천·전남·전북·제주 6개월/1년 단위, ’27.2학기(6월)·’28.1학기(11월) 모집' },
+          { tag: '확대', title: '02 단기형 농촌유학 운영', detail: '5박 6일 내외(학교별 지정), 체류 경비 일부 지원으로 장기 체류 어려운 학생 참여 확대' }
+        ]
+      },
+      { code: '3-2-3', dir: '03', unit: '3-2 기후위기에 대응하는 생태전환교육', title: '모두가 건강하고 안전한 친환경 학교급식', page: 68, pledge: '3-2-2, 3-1-3', dept: '체육건강예술교육과, 보건안전진흥원, 교육시설안전과', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['친환경 학교급식 지속 운영 및 탄소중립의 교육적 실현', '급식실 시설·근무 여건 개선 및 조리종사자 건강권 보호'],
+        subs: [
+          { tag: '중점', title: '01 지속가능한 서울형 친환경 학교급식 추진', detail: '친환경 식재료 구입 확대 및 서울형 적정 급식비 산정' },
+          { tag: '신규', title: '02 저탄소 학교급식 및 생태전환 문화 확산', detail: '학생 주도 잔반줄이기 실천 및 음식물쓰레기 데이터 기반 관리시스템 구축(신규)' },
+          { tag: '중점', title: '03 급식실 환기시설 개선 추진', detail: '2027년 263교 대상 548억원 편성, 서울형 가이드라인 반영 개선' },
+          { tag: '', title: '04~05 근무환경 개선 및 폐암 건강검진 정례화', detail: '개정 「학교급식법」(’27.7.) 인력 배치 기준 마련, 식기류 렌탈·세척 지원, 2년 주기 흉부 CT 지원' }
+        ]
+      },
+      { code: '3-3-1', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '교육공동체가 함께하는 학교자치 체제 구축', page: 69, pledge: '3-3-1', dept: '학생역량·혁신교육과, 교육협력담당관, 민주시민교육과, 교육연구정보원', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학생·교직원·학부모 소통·협력의 학교 운영 시스템으로 자율과 자치 활성화'],
+        subs: [
+          { tag: '', title: '01 (학교) 교육공동체 참여 기반 민주적 소통 체계 내실화', detail: '학생회(선순환 체제), 교직원회(안건 사전공유→숙의→환류), 학부모회, 학교자치협의회 정례 운영' },
+          { tag: '', title: '02 (교육청) 현장 밀착형 학교자치 활성화 지원체계', detail: '‘학교자치 지원단’ 운영, 권역별 교육 현안 공론장 및 학부모회 운영 매뉴얼 보급' },
+          { tag: '', title: '03 (교육연구정보원) 자율성과 성장을 지원하는 학교평가', detail: '서울형 학교조직진단도구(SODI) 고도화(2027. 5. 운영 개시 예정)' }
+        ]
+      },
+      { code: '3-3-2', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '학부모 교육참여 확대 및 맞춤 상담', page: 70, pledge: '3-3-2', dept: '교육협력담당관', badges: ['중점', '신규', '확대'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학부모 학습권 보장 및 교육참여 역량 강화 지원', '맞춤형 교육·상담을 통한 교육공동체 참여 촉진'],
+        subs: [
+          { tag: '신규', title: '01 서울형 부모학교 확대 운영', detail: '자녀 발달 단계별 표준 교육과정 적용 연중 성장형 ‘부모성장학교365’ 운영(신규)' },
+          { tag: '확대', title: '02 보호자 대상 디지털·AI 리터러시 교육 강화', detail: '자녀 디지털 윤리 및 기기 활용 가이드라인 기반 학부모 교육' },
+          { tag: '신규', title: '03 학부모 마음상담 강화 및 맞춤형 상담 지원', detail: '이주배경 학부모, 느린학습자 학부모 등 맞춤형 상담 지원(신규)' }
+        ]
+      },
+      { code: '3-3-3', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '시민·학부모가 정책에 참여하는 서울교육+플러스 추진', page: 71, pledge: '3-3-4', dept: '교육협력담당관', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학생·교사·학부모·시민·지역사회 연계로 서울교육+플러스 거버넌스 확대'],
+        subs: [
+          { tag: '', title: '01~02 거버넌스 및 학교운영위원회', detail: '교사정책동행단·학생참여단·학부모동행단·시민참여단 거버넌스, 지역별 학교운영위원 논의 확대' },
+          { tag: '', title: '03~05 서울교육 소통광장 및 공론화', detail: '온라인 플랫폼(edu-policy.sen.go.kr) 소규모 공론화, 서울교육 시민참여단·학부모동행단 운영' }
+        ]
+      },
+      { code: '3-3-4', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '자치구·마을과 함께하는 서울교육협력특화지구 특색 교육 확대', page: 72, pledge: '3-3-4', dept: '학생맞춤지원담당관', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['교육지원청-자치구 협력을 기반으로 한 지역사회 특화사업 및 마을연계 교육과정 지원'],
+        subs: [
+          { tag: '중점', title: '01 교육 협력 체계 강화', detail: '시범지구 동 단위 네트워크(학교-주민센터 등) 구축' },
+          { tag: '중점', title: '02~03 서울교육협력특화지구 및 마을연계 교육과정', detail: '마을연계학교 및 프로젝트 수업 확대, 초·중등 마을알기 배움책(50종)·지역자원자료집(13종) 제작' },
+          { tag: '', title: '04~06 특화프로그램·학생맞춤통합지원·학교협동조합', detail: '자치구 특화프로그램, 학교협동조합 운영 지원(23교)' }
+        ]
+      },
+      { code: '3-3-5', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '교육공동체와 함께하는 소통 확대', page: 73, pledge: '3-3-4', dept: '정책기획관, 교육협력담당관', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['현장과의 공감대 형성을 통한 교육정책의 실효성 제고'],
+        subs: [
+          { tag: '', title: '01~03 현장 방문·포럼·학부모회 지원', detail: '교육감 현장 방문(월 1~2회), 서울미래교육 포럼(분기별 1회), 학부모회 공모사업·멘토링단' },
+          { tag: '중점', title: '04 교육공동체가 함께 소통하고 숙의하는 참여의 장 확대', detail: '‘열린토론회’, ‘서울교육 시민참여단’, ‘학부모 퍼실리테이터’ 운영' }
+        ]
+      },
+      { code: '3-3-6', dir: '03', unit: '3-3 교육공동체가 함께 참여하는 서울교육', title: '서울교육 공감대 확산을 위한 다각적 정책 홍보', page: 74, pledge: '-', dept: '대변인', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['서울교육 공감대 확산을 위한 언론 홍보 및 대시민 소통 강화'],
+        subs: [
+          { tag: '중점', title: '01 전략적 홍보 체계 강화', detail: '학교 우수·미담 사례 발굴 및 언론 취재 지원, 오보 신속 대응' },
+          { tag: '', title: '02~03 현장 중심 SNS·다양한 홍보 매체 활용', detail: '서울교육메이트, 기관 소식지 「지금 서울교육」, enews.sen.go.kr 및 유튜브·모바일 알림장 연계' }
+        ]
+      },
+      { code: '4-1-1', dir: '04', unit: '4-1 유아부터 성인까지 누구나 누리는 기본교육', title: '유아교육 생애 첫 기본교육 기능 강화', page: 78, pledge: '2-2-1', dept: '유아교육과, 유보통합추진단, 평생교육과', badges: ['신규'], levels: ['kinder'],
+        goals: ['생애 첫 배움의 출발선 보장을 위한 유아교육 여건 개선', '협력교육 중심 서울형 유보통합 모델 개발 및 과도한 선행학습 예방'],
+        subs: [
+          { tag: '', title: '01 유치원 재정지원 확대를 통한 학부모 부담 경감', detail: '유아 기본교육비 단계적 지원(’27년 만 5세부터), 유아학비(공립 22만원, 사립 51만원), 공립유 통학버스(11개원)' },
+          { tag: '', title: '02 체계적인 유치원 행정·재정 관리', detail: 'K-에듀파인 맞춤형 교육 및 유아모집 공정성 강화' },
+          { tag: '신규', title: '03 (서울형 유보통합 모델 구축) 수요맞춤형 현장 모델', detail: '유치원·어린이집 공동 교육활동, 다문화 선도기관 어린이집 확대, 서울형 유보통합 모델 개발(신규)' },
+          { tag: '', title: '04 과도한 선행학습 예방을 위한 유아 대상 학원 지도·점검', detail: '유아 대상 레벨테스트 금지 위반 행위 중점 지도·점검 강화' }
+        ]
+      },
+      { code: '4-1-2', dir: '04', unit: '4-1 유아부터 성인까지 누구나 누리는 기본교육', title: '다양성을 잇는 다문화교육 및 이주배경학생 교육 지원', page: 79, pledge: '4-2-3', dept: '학생맞춤지원담당관', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['다문화 감수성 제고 및 포용의 학교문화 조성', '이주배경학생 공교육 진입부터 안착까지 맞춤형 지원'],
+        subs: [
+          { tag: '', title: '01 문화다양성 존중 학교문화 조성', detail: '다문화교육 정책학교, 「찾아가는 세계문화체험+」, 국립중앙박물관 연계 「모두! ABCD」' },
+          { tag: '신규', title: '02 이주배경학생 성장 단계별 맞춤형 한국어교육 「한국어 성장 사다리」', detail: 'KSL 진단평가 기반 1단계(초기집중 한빛마중/바로지원/예비학교) → 2단계(연계통합) → 3단계(완전안착) 체계 구축(신규)' },
+          { tag: '중점', title: '03 이주배경학생 및 보호자 맞춤형 통합 지원', detail: '「다+누리」 통·번역, 「꿈토링스쿨」, 보호자 「다가감 아카데미」(월 1회)' },
+          { tag: '신규', title: '04 권역별 거점 통합지원 및 밀집지역 여건 개선', detail: '제2서울다문화교육지원센터 개소, 밀집지역 학급당 학생 수 단계적 감축(신규)' },
+          { tag: '', title: '05 북한배경학생 안정적 정착과 자립 지원', detail: '학교별 1:1 멘토링 및 제3국 출생 학생 한국어·심리상담 지원' }
+        ]
+      },
+      { code: '4-1-3', dir: '04', unit: '4-1 유아부터 성인까지 누구나 누리는 기본교육', title: '중단 없는 교육 기회 제공', page: 81, pledge: '4-2-4', dept: '학생맞춤지원담당관', badges: [], levels: ['elem', 'mid', 'high'],
+        goals: ['학습자의 다양성을 존중하는 맞춤형 배움 지원 및 학교 밖 청소년 학업 지속 지원'],
+        subs: [
+          { tag: '', title: '01 학업중단 위기학생 맞춤형 대안교육 기회', detail: '학업중단숙려제 내실화, 학교 내 대안교실 및 대안교육 위탁교육기관 지정·운영' },
+          { tag: '', title: '02 학교 밖 청소년 학업 지속 지원', detail: '학교밖청소년도움센터 ‘친구랑’ 5개소(신림·마포·고덕·노원·영등포), 교육참여활동비(2,235명)' },
+          { tag: '', title: '03 대안교육기관 등록 및 지원', detail: '대안교육기관 등록제 내실화 및 행·재정 지원' }
+        ]
+      },
+      { code: '4-1-4', dir: '04', unit: '4-1 유아부터 성인까지 누구나 누리는 기본교육', title: '평생 배움을 지향하는 학습지원 체제 구축', page: 82, pledge: '3-3-3, 3-3-5', dept: '교육협력담당관, 평생교육과, 민주시민교육과', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['학부모 독서 리더 양성 및 시니어·문해 성인학습자 학습권 보장'],
+        subs: [
+          { tag: '', title: '01 학부모 독서 모임·독서길잡이 양성', detail: '학부모회 공모사업 및 독서길잡이 교육과정 운영' },
+          { tag: '신규', title: '02 학교 이전적지 활용 (가칭)시니어캠퍼스 조성', detail: '유휴 교육시설 활용 서울형 세대통합 평생교육 거점 공간 구축(신규)' },
+          { tag: '중점', title: '03~04 성인 문해교육 및 교육자원봉사 활성화', detail: '디지털·생활문해교육 다변화 및 전문교육봉사단 운영 내실화(중점)' }
+        ]
+      },
+      { code: '4-2-1', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '통학·교육비 부담 완화와 현장체험학습 기회 확대', page: 83, pledge: '4-1-1, 4-1-2, 4-1-3', dept: '학생맞춤지원담당관, 유아교육과, 체육건강예술교육과, 예산담당관', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high'],
+        goals: ['통학 부담 완화, 현장체험학습 기회 보장 및 고교 교육비 부담 완화'],
+        subs: [
+          { tag: '신규', title: '01 학생 통학 부담 완화를 위한 지원 기반 마련', detail: '통학 실태조사 분석, 서울시·자치구 협의체 및 보건복지부 사회보장제도 신설 협의(신규)' },
+          { tag: '', title: '02 공립유치원 통학버스 운영 지원 다양화', detail: '단독 운영 확대(10→11개원), 통근버스형 통학버스 신규 도입(2개원 1개 노선)' },
+          { tag: '중점', title: '03 현장체험학습 활성화를 위한 단계적 추진', detail: '비숙박형 현장체험학습 참여 지원(11,336명), 초등학교 5학년 시작 점진적 확대 계획 수립' },
+          { tag: '', title: '04 고등학교 교육비 부담 완화 정책 지속', detail: '고교 전학년 입학금·수업료·학교운영지원비·교과서 구입비 지원' }
+        ]
+      },
+      { code: '4-2-2', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '학생맞춤통합지원 체계 내실화', page: 84, pledge: '4-2-2', dept: '학생맞춤지원담당관', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high', 'special'],
+        goals: ['도움이 필요한 학생을 조기에 발견·지원하는 학교 내·외 통합지원 체계 내실화'],
+        subs: [
+          { tag: '중점', title: '01 학생맞춤통합지원 체계 구축 및 운영', detail: '단위학교 학생맞춤통합지원팀 구성·운영, 교육지원청 학교로 찾아가는 통합 사례회의 강화' },
+          { tag: '신규', title: '02 단위 학교 운영 지원 및 지역 자원 연계', detail: '운영 예산 교부(1,280교), 학생맞춤통합지원 「살핌이선생님」 운영(초등 중심 250교, 신규)' },
+          { tag: '중점', title: '03 현장 실행 역량 제고', detail: '대상별 역량 강화 및 긍정적행동지원(PBS) 전문 교사 양성' }
+        ]
+      },
+      { code: '4-2-3', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '교육복지 안전망 강화', page: 85, pledge: '4-2-4', dept: '학생맞춤지원담당관, 체육건강예술교육과', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학생 맞춤 교육복지사업 운영으로 교육취약학생 실질적 지원 강화'],
+        subs: [
+          { tag: '', title: '01~02 서울형 교육복지사업 및 지역교육복지센터', detail: '교육복지사업 학교(유 59개원, 초·중·고 1,274교), 지역교육복지센터 25개 센터' },
+          { tag: '', title: '03 교육복지 특화사업', detail: '사제 멘토링 서울희망교실(772교 7,720팀), 문·예·체 새꿈 더하기(문화예술 3,600명, 체육 1,700명)' },
+          { tag: '', title: '04~06 저소득층·입학준비금·생리용품 지원', detail: '교육급여 평균 4.7% 인상(초 513천원, 중 714천원, 고 945천원), 1학년 입학준비금(182,000명), 생리용품 기본운영비 편성' }
+        ]
+      },
+      { code: '4-2-4', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '학급당 학생 수 감축과 학교규모 적정 관리', page: 86, pledge: '4-2-1', dept: '학교지원과', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['학급당 학생 수 감축 및 과밀학급 해소를 통해 개별 맞춤형 교육환경 조성'],
+        subs: [
+          { tag: '중점', title: '01 전환기 학년 20명 이하 편성 학교 점진적 확대', detail: '초1·2, 중1 학급당 20명 이하 학교 비율 확대(’27년 51% → ’28년 53% → ’29년 55% → ’30년 57%)' },
+          { tag: '', title: '02 적정규모학교 육성 및 유연한 학교 설립', detail: '통폐합, 이전·재배치, 통합운영학교(이음학교), 도시형캠퍼스(분교), 남녀공학 전환 확대' }
+        ]
+      },
+      { code: '4-2-5', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '미래교육과 지역 상생을 위한 교육공간 전환', page: 87, pledge: '3-3-7', dept: '학교지원과', badges: ['신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['교육시설과 주거시설을 결합한 새로운 교육공간 확장 및 폐교·이전적지 거점 조성'],
+        subs: [
+          { tag: '신규', title: '01 서울형 주거-교육 복합시설(주·교 복합) 개발 추진', detail: '지역 특성과 교육 수요 반영 주·교 복합 모델 마련 및 제도개선 추진(신규)' },
+          { tag: '', title: '02 폐교 및 이전적지 활용 미래 교육 거점 조성', detail: '5대 권역별(도심·서북·서남·동북·동남) 전략적 교육 거점(AI교육센터, 특수학교, 체험관 등) 조성' }
+        ]
+      },
+      { code: '4-2-6', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '사학발전 및 공공성 강화', page: 88, pledge: '-', dept: '학교지원과, 중등교육과', badges: [], levels: ['elem', 'mid', 'high'],
+        goals: ['현장 맞춤형 지원으로 사학의 자율역량 강화 및 건전 운영 제고'],
+        subs: [
+          { tag: '', title: '01~03 사학기관 운영평가·교비회계·재정결함보조금', detail: '123개 학교법인 평가(우수 12개 포상), 372교 예·결산 검토, 사립재정지원시스템 정산(302교)' },
+          { tag: '', title: '04 사립학교 교원 정원 가배정 사전 예고 및 순회교사제', detail: '차년도 정원 가배정 사전 예고(302교) 및 인근 2~3교 순회교사제 매칭 지원(70명)' }
+        ]
+      },
+      { code: '4-2-7', dir: '04', unit: '4-2 학생 한 명 한 명을 살피는 공정한 교육여건', title: '시민 체감형 청렴정책과 예방 중심 감사 강화', page: 89, pledge: '-', dept: '감사관', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['공정하고 투명한 청렴 교육행정 실현 및 예방 감사 역량 강화'],
+        subs: [
+          { tag: '', title: '01 시민 체감형 반부패청렴정책 추진', detail: '학교운동부·직장 내 갑질 등 부패취약분야 집중 개선' },
+          { tag: '중점', title: '02 예방 감사 체제 확립', detail: '학교자율 종합감사 지속, 공립학교 종합감사 운영체계 개편, 상시 Q&A 운영' },
+          { tag: '', title: '03~05 사립학교 투명성·특정감사·공익제보자 보호', detail: '우수 사학 감사 기간 축소 인센티브(10개 법인 45교), 외부 전문 조사관 운영' }
+        ]
+      },
+      { code: '4-3-1', dir: '04', unit: '4-3 지역과 함께하는 방과후·돌봄', title: '방과후·돌봄 안정화 및 수요자 맞춤 프로그램 확대', page: 90, pledge: '4-3-1', dept: '유아교육과, 초등교육과, 학생맞춤지원담당관', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid'],
+        goals: ['유치원·초등 방과후·돌봄 지원 확대로 학부모 양육 부담 완화 및 청소년 자기주도 활동 지원'],
+        subs: [
+          { tag: '', title: '01 수요자 중심 유치원 방과후 과정·돌봄 확대', detail: '공립유 에듀케어(297개원), 사립 에듀케어(160개원), 다온누리 프로그램(80개원)' },
+          { tag: '중점', title: '02 주말·방학 방과후 배움터 확대', detail: '초등 주말 방과후 배움터, 방학 든든 배움터(스포츠+중식, 신규), 중등 다가치학교 신규 설립·내실화' },
+          { tag: '', title: '03 다양한 초등 방과후 과정 운영', detail: '초1~2 놀이·체험(매일 2시간, 희망 전원), 초3~4 수강료 지원(연 50만 원 이내), 초1~6 돌봄교실' },
+          { tag: '중점', title: '04 대학·기관 연계 우수 프로그램 보급', detail: '초1~2 프로그램 공개경쟁 매칭 및 대학·기업 우수 프로그램 공급 확대' }
+        ]
+      },
+      { code: '4-3-2', dir: '04', unit: '4-3 지역과 함께하는 방과후·돌봄', title: '지역사회 연계 방과후·돌봄 운영', page: 91, pledge: '4-3-2', dept: '초등교육과', badges: ['신규'], levels: ['elem'],
+        goals: ['학부모 돌봄 수요를 학교와 지역이 나누어 부담하는 온동네 방과후·돌봄 운영'],
+        subs: [
+          { tag: '', title: '01 온동네 방과후·돌봄 생태계 구축', detail: '마포 거점형 키움센터 제3호 거점형 돌봄센터 지정(1호 용산, 2호 강서), 자치구·경찰서·보건소 협업' },
+          { tag: '신규', title: '02 서울의 특징을 반영한 방과후·돌봄 운영 방안 연구', detail: '소규모 학교 방과후·돌봄 개선 및 서울 교육·문화시설 연계 방안 연구(신규)' }
+        ]
+      },
+      { code: '4-3-3', dir: '04', unit: '4-3 지역과 함께하는 방과후·돌봄', title: '평생교육시설·학원·비영리법인과의 교육협력 확대', page: 92, pledge: '3-3-5', dept: '평생교육과', badges: [], levels: ['high'],
+        goals: ['학력인정 평생교육시설 지원, 학원 건전 운영 및 공익법인 교육협력 확대'],
+        subs: [
+          { tag: '', title: '01~02 학력인정 평생교육시설 지원 및 학원 지도·감독', detail: '보조금 지원 및 학원법 위반 합동점검, 학원장 법령 연수' },
+          { tag: '', title: '03~04 공익법인 온라인 상시 지원 및 지도·감독', detail: 'AI챗봇 ‘공익법인Talk’, 유튜브 ‘공익법인 바로 ON다’, 현장동행사업 지원' }
+        ]
+      },
+      { code: '5-1-1', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '교육활동 침해 예방 및 교육활동 보호 강화', page: 96, pledge: '5-1-1', dept: '초등교육과, 민주시민교육과', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['교육활동 침해 예방과 보호로 안심하고 가르칠 수 있는 학교 조성', '초기 상담부터 현장 대응과 회복까지 이어지는 SEM119 지원 강화'],
+        subs: [
+          { tag: '', title: '01 교육활동 침해 예방과 학교 대응 역량 강화', detail: '서울교육활동보호 아카데미, 찾아가는 연수 및 매뉴얼 보급, 정당한 생활지도 보장' },
+          { tag: '신규', title: '02 SEM119 초기 현장지원과 사안별 전담 관리 강화', detail: '상담전화(02-1395) 전담인력(11명) 배치(신규), 1:1 사안전담제 도입(신규), 교육활동보호지원단 통합지원' },
+          { tag: '', title: '03~04 지역교권보호위원회 및 민원 대응 체계', detail: '교사 위원 25% 이상 권장, 학교 민원창구 일원화 및 민원상담실 환경 구축 지원' },
+          { tag: '', title: '05 교원 치유와 교육활동 복귀 지원', detail: '선생동행(개인·집단상담, 찾아가는 회복지원), 교원보호공제 보장 범위 확대' }
+        ]
+      },
+      { code: '5-1-2', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '교원역량성장통합지원', page: 97, pledge: '5-1-2', dept: '초등교육과, 중등교육과, 유아교육과, 창의미래교육과, 학생역량·혁신교육과, 학생맞춤지원담당관, 특수교육과, 민주시민교육과, 진로직업교육과, 체육건강예술교육과, 교육연수원, 교육연구정보원, 융합과학교육원', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['교원들의 자발적 연구문화 조성 및 연구역량 제고 지원'],
+        subs: [
+          { tag: '', title: '01 [연수: 배우고 회복하는 선생님] 지원', detail: '생애주기별 직무연수, ‘기본-심화-전문가’ 연수 체계도, 저경력 교사 D.I.Y. 연수 및 마음 지킴 연수' },
+          { tag: '', title: '02 [연구: 스스로 탐구하는 선생님] 지원', detail: '현장교육실천 연구대회(6개), 대학원 등록금 지원 확대, 대학 연계 마이크로디그리형 직무연수' },
+          { tag: '', title: '03 [연결: 함께 성장하는 교육공동체] 지원', detail: '학교 안 교원학습공동체 예산 지원(공립유 급당 10만, 초·중·고·특수·각종 교당 300만 원), 「직무연수 계획 학교장 사전승인제」' }
+        ]
+      },
+      { code: '5-1-3', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '저경력공무원 단계별 공직 적응 및 사기 진작', page: 99, pledge: '5-1-2', dept: '총무과, 노사협력담당관', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['저경력공무원 단계별 맞춤 지원 및 연수비용·복지포인트 인상으로 사기 진작'],
+        subs: [
+          { tag: '', title: '01 공직적응을 위한 단계별 맞춤 지원제도', detail: '실무수습제(2개월 90명), 신규 멘토링제, 4년 차 미만 힐링 워크숍(160명)·테마연수(400명), 전문심리상담(연 6회)' },
+          { tag: '', title: '02~03 자기개발 연수비용·중요직무급·복지포인트', detail: 'AI·디지털 학습 연수비 연 15만 원, 급여 담당자 중요직무급 월 10만 원, 5년 차 이하 특별포인트 100점' }
+        ]
+      },
+      { code: '5-1-4', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '기간제 교원 처우 개선 및 공정한 근무환경 조성', page: 100, pledge: '5-1-3', dept: '중등교육과, 유아교육과, 초등교육과', badges: ['신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['기간제 교원 교육활동 보호 기준 명시 및 업무 분장·연수·계약 기준 정비'],
+        subs: [
+          { tag: '', title: '01~02 교육활동 보호 및 법률 지원 절차 안내', detail: '매뉴얼 내 법률 지원 기준 명시 및 채용 공고·계약 체결 시 안내 자료 제공' },
+          { tag: '', title: '03 업무 분장·연수 지원 및 계약 운영 기준 정비(개선)', detail: '표준계약서 정비 및 제출 서류 간소화, 직무연수 참여 활성화' },
+          { tag: '신규', title: '04 기간제 교원 운영 개선 및 현장 지원 체계 마련', detail: '전문 협의체 운영, 본청·지원청 현장 컨설팅단 방문 상담, 복무·처우·보수 FAQ 안내 자료 배포(신규)' }
+        ]
+      },
+      { code: '5-1-5', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '협력적 노사관계와 교육공무직원 처우 개선', page: 101, pledge: '3-1-3', dept: '노사협력담당관', badges: ['신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['상호 존중의 노사문화 정착, 적정 인력관리 및 교육공무직원 고용안정 실현'],
+        subs: [
+          { tag: '', title: '01~03 소통·협력체계 및 현장 맞춤형 노사 지원', detail: '노조 정책협의회(연 4회), 노동·노무 전문가 11개 지원청 자문 지원(연 1회)' },
+          { tag: '신규', title: '04~07 인력관리·인사제도 및 처우 개선', detail: '비정규직 사전심사제 내실화(신규), 방학 중 비근무자 연간근무일수 확대, 1년 미만 기간제 공정수당 지급(신규)' }
+        ]
+      },
+      { code: '5-1-6', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '학교업무 경감 추진', page: 102, pledge: '5-1-2', dept: '정책기획관, 교육청 내 모든 부서 및 직속기관 전체', badges: ['중점', '신규'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['교육활동에 집중할 수 있는 학교 여건 조성', '학교 공통·반복 업무 이관 및 업무자동화 확대'],
+        subs: [
+          { tag: '중점', title: '01 학교통합지원과 운영 내실화 및 학교 지원 확대', detail: '생존수영·현장체험학습·위탁용역(공기질·수질)·교과서·교복·입학준비금·채용·호봉·공무직원 관리 등 이관 지원' },
+          { tag: '신규', title: '02 업무 자동화를 통한 행정 업무 개선 추진', detail: '입학준비금(나이스-제로페이), 교원 호봉 획정·교복 구매 경감 프로그램, RPA 기반 채용 자동화(신규)' },
+          { tag: '중점', title: '03 학교업무 경감을 위한 정책총량제 및 협업 체계', detail: '신규사업 사전심의·정책총량제 운영 및 업무개선 TF 발굴' }
+        ]
+      },
+      { code: '5-1-7', dir: '05', unit: '5-1 교육에 전념할 수 있는 든든한 학교', title: '현장 중심 행정서비스 개선', page: 103, pledge: '-', dept: '행정관리담당관, 학교지원과, 교육재정과, 정책기획관', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['효율적·탄력적 조직·인력 관리 및 현장밀착 법무·회계·계약 지원'],
+        subs: [
+          { tag: '', title: '01~02 조직·인력, 학교법률지원팀 신설 및 의무취학', detail: '학교법률지원팀 신설 및 온·오프라인 법무상담, 사립초 포함 의무취학 지침 조기 통합 안내' },
+          { tag: '', title: '03 회계·계약 업무 투명성 제고 및 지원', detail: '「주민참여결산제」 도입, 급여 멘토링·달력 배포, 계약길잡이 누리집(contract.sen.go.kr)' },
+          { tag: '신규', title: '04 일하는 방식 개선 및 AI 기반 행정서비스 확산', detail: '일하는 방식·조직문화 개선과제 발굴(신규) 및 프로젝트형 협업 활성화(중점)' }
+        ]
+      },
+      { code: '5-2-1', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '지역사회 연계 학생 심리·정서 상담 체계 강화', page: 104, pledge: '5-2-1', dept: '민주시민교육과', badges: ['중점'], levels: ['elem', 'mid', 'high', 'special'],
+        goals: ['학교-지역사회 연계 상담 체계 강화 및 위기학생 조기 발견·치유 지원'],
+        subs: [
+          { tag: '중점', title: '01 학교 학생 상담 활성화 지원', detail: '전문상담(교)사 미배치학교 우선 지원(초·사립특성화고 중심, 중점), Wee클래스 구축비(교당 3,000만 원)' },
+          { tag: '', title: '02~05 위(Wee) 센터·서울 위플·거점센터(병원)', detail: '26개 Wee센터, 「서울 위플」(weepl.sen.go.kr) 대면·비대면 상담, 지원청별 전담 거점병원 확대(11개소)' }
+        ]
+      },
+      { code: '5-2-2', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '마음건강 집중관리 및 생명존중 학교문화 조성', page: 105, pledge: '5-2-2', dept: '민주시민교육과', badges: ['중점', '신규'], levels: ['elem', 'mid', 'high', 'special'],
+        goals: ['사회정서교육을 통한 보편적 예방 지원 및 위기학생 통합 협력체계 구축'],
+        subs: [
+          { tag: '', title: '01 생명존중 학교문화 조성', detail: '학교 생명존중위원회 기능 강화, 생명지킴이 연수 및 심리안정 공간 조성' },
+          { tag: '중점', title: '02 교육과정 기반 사회정서교육 활성화', detail: '모든 학년 연간 17차시 이상 교과·창체 연계 운영, 인정도서 5종(초3~6, 중등 공통) 보급' },
+          { tag: '중점', title: '03 마음건강 위기학생 조기 발견 및 치유', detail: '서울학생 긴급대응체계 GRIP(감지-알림-개입-보호), 「마음건강 자율채움제」 운영(신규)' },
+          { tag: '중점', title: '04 고위기학생 집중 지원 및 마음회복학교 설립 추진', detail: '위기지원단·정신건강 전문기관 연계 및 마음회복학교 설립 추진' }
+        ]
+      },
+      { code: '5-2-3', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '관계 회복 중심 학교폭력 예방과 공정한 사안처리', page: 106, pledge: '5-2-3', dept: '민주시민교육과', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['「사이좋은 관계가꿈 프로젝트」 내실화 및 공정하고 전문적인 학교폭력 사안처리'],
+        subs: [
+          { tag: '', title: '01 사이좋은 관계가꿈 프로젝트 3단계 순환 운영', detail: '관계맺음(학기 초) → 관계돋움(학기 중) → 관계이음(사안 발생 시)' },
+          { tag: '중점', title: '02 화해와 관계회복을 위한 관계조정 프로그램 확산', detail: '경미한 사안 대상 관계회복 숙려제 전 학교급(초·중·고) 전면 확대 시행' },
+          { tag: '', title: '03~06 예방교육·제로센터·법률지원·시수 경감', detail: '학생·교직원·보호자 학기별 1회 이상 예방교육, 11개 지원청 제로센터·심의위, 책임교사 수업시수 주 5시간 경감' }
+        ]
+      },
+      { code: '5-2-4', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '성평등 인식 제고 및 디지털 성범죄 예방교육 강화', page: 107, pledge: '5-2-4', dept: '민주시민교육과', badges: ['중점'], levels: ['elem', 'mid', 'high'],
+        goals: ['성인지 감수성 향상 및 성희롱·성폭력 사안처리 전문성·디지털 성범죄 예방 강화'],
+        subs: [
+          { tag: '', title: '01 성인지 감수성 향상 교육환경 조성', detail: '메타버스 활용 찾아가는 성인지 교육(초·중등 300학급), 성교육 집중이수제 선도학교(6교)' },
+          { tag: '', title: '02 학교 성희롱·성폭력 사안처리 및 회복교육', detail: '신고 핫라인(helpschool@sen.go.kr / 02-6033-6083), 성고충심의위원회 운영' },
+          { tag: '중점', title: '03 디지털 성범죄 예방 및 대응 강화', detail: '찾아가는 예방교육(초·중·고 1,100학급), 불법촬영 불시점검, 원스톱 통합지원(삭제·수사·상담·의료·법률)' }
+        ]
+      },
+      { code: '5-2-5', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '학교 재난·안전사고 예방 강화', page: 108, pledge: '5-1-4', dept: '안전총괄담당관', badges: ['중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학교 재난·안전사고 예방 및 신속 대응, 현장 중심 안전교육으로 교육공동체 안전 강화'],
+        subs: [
+          { tag: '', title: '01 학교 재난·안전관리 체계 운영', detail: '교육안전종합계획 수립, 본청-서울종합방재센터 핫라인, 학교안전공제·교육시설공제 가입' },
+          { tag: '중점', title: '02 학교 안팎 안전관리 지원 강화', detail: '아동보호구역 확대(’26년 152교 → ’27년 243교, 중점), 초등 전 학년 등·하교 알림서비스 정착(중점), 노후 CCTV 교체(258교), 방문 사전예약제' },
+          { tag: '', title: '03 현장 중심 안전교육 및 위기대응 역량 제고', detail: '안전체험교육 지원(유 300천원, 초중고특 900천원), 분기별 재난훈련, 마곡·광나루·보라매·송파 안전체험관 연계' }
+        ]
+      },
+      { code: '5-2-6', dir: '05', unit: '5-2 마음건강을 살피는 안전하고 평화로운 학교', title: '학교 산업안전보건관리 내실화 및 산업재해 예방 강화', page: 110, pledge: '-', dept: '안전총괄담당관', badges: [], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['현장 중심의 자율적인 안전관리를 통한 산업재해 예방 강화'],
+        subs: [
+          { tag: '', title: '01~03 안전보건관리체계 및 유관기관 협업', detail: '산업안전보건 통합관리 시스템(sen.maot.co.kr) 운영, 학교 공사현장 합동점검 및 2,000개 업체 사업주 교육' }
+        ]
+      },
+      { code: '5-3-1', dir: '05', unit: '5-3 함께 성장하는 특수교육과 통합교육', title: '특수교육 및 통합교육 내실화', page: 111, pledge: '5-3-1', dept: '특수교육과', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['학생 성장 지원을 위한 특수교육 교육과정 운영 강화', '일반·특수교사 협력체계 및 행동중재 지원 강화'],
+        subs: [
+          { tag: '신규', title: '01 장애유형 및 특성에 적합한 교육과정 지원', detail: '개별화교육계획 내실화, 서울특수교육과정지원단 운영, 특수교육 AI·디지털 콘텐츠 개발(기본 고교 국어·수학, 신규)' },
+          { tag: '', title: '02 특수교육 맞춤형 진로·직업교육 지원', detail: '특수학교(28교) 진로전담교사 배치, 통합형 직업교육 거점학교(고 6교), 대학생활체험(6개 대학)' },
+          { tag: '중점', title: '03 협력적 통합교육 활성화 지원', detail: '일반·특수교사 협력 ‘더공감교실’(50교, 중점), AI 포용적 사회정서학습 교실(25교), 장애이해교실' },
+          { tag: '중점', title: '04 특수교육대상학생 맞춤형 행동중재 지원', detail: '행동중재전문교사 양성(중점), 서울긍정적행동지원(서울PBS) 3유형 전문가 체제 강화' }
+        ]
+      },
+      { code: '5-3-2', dir: '05', unit: '5-3 함께 성장하는 특수교육과 통합교육', title: '특수교육 여건 개선 및 전문성 강화', page: 113, pledge: '5-3-2', dept: '특수교육과', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['특수학급 1교실 2교사제 단계적 도입 및 학생 개별 맞춤형 특수교육 지원의 질 제고'],
+        subs: [
+          { tag: '신규', title: '01 특수교육 여건 개선', detail: '과밀·중증 특수학급 기간제교사 추가 배치 ‘1교실 2담임제’ 운영(신규), 특수교육실무사 확충' },
+          { tag: '', title: '02 특수교육지원센터 전문성 강화', detail: '11개 지원센터·장애유형별 특성화 7센터 운영, 조기발견 진단평가(2,300명)' },
+          { tag: '중점', title: '03 장애 유형별 맞춤형 교육지원 강화', detail: '특수학교(급) 방과후교실 활성화(중점), 치료지원비(월 16만 원), 통학비(1일당 2천원)' }
+        ]
+      },
+      { code: '5-3-3', dir: '05', unit: '5-3 함께 성장하는 특수교육과 통합교육', title: '특수학교 설립·미래형 모델 개발 및 특수학급 설치 확대', page: 114, pledge: '5-3-1', dept: '학교지원과, 특수교육과', badges: ['신규', '중점'], levels: ['kinder', 'elem', 'mid', 'high', 'special'],
+        goals: ['원거리 통학 불편 해소 및 미래형 특성화 특수학교 설립 기반 마련'],
+        subs: [
+          { tag: '', title: '01 공립 특수학교 설립 추진', detail: '중랑구 (가칭)동진학교(’28.3.), 성동구 (가칭)성진학교(’29.3.) 개교 추진, 5개 자치구(금천·동대문·양천·영등포·용산) 설립 추진' },
+          { tag: '신규', title: '02 미래형 특수학교 설립 기반 마련', detail: '「제7차 서울특수교육발전 5개년 계획(’28~’32)」 수립 TF 운영(신규)' },
+          { tag: '중점', title: '03 특수학급 의무설치 체계 안착', detail: '진학수요조사 사전예고제, 최대 1억 8천만 원 재정 인센티브 지원(2028년 1,839학급 조기 설치)' }
+        ]
+      }
+    ];
+
+    const MANDATORY_HOURS = [
+      { name: '사회정서교육', levels: ['elem', 'mid', 'high', 'special'], target: '전 학교급 모든 학년', hours: '연간 17차시 이상', desc: '교과 및 창의적 체험활동 연계, 인정도서 5종(초3~6, 중등 공통) 활용', code: '5-2-2', dept: '민주시민교육과' },
+      { name: '학교 보건교육', levels: ['elem', 'mid', 'high'], target: '초·중·고 1개 학년', hours: '연간 16차시', desc: '보건교사 및 학교보건지원강사 지원, 감염병·응급처치 포함', code: '1-3-3', dept: '체육건강예술교육과' },
+      { name: '독도교육', levels: ['elem', 'mid', 'high'], target: '초·중·고', hours: '연간 10시간 이상 권장', desc: '교과·창체 연계 계획 수립 및 독도교육주간(연 1주) 자율 운영', code: '3-1-3', dept: '민주시민교육과' },
+      { name: '생태전환교육', levels: ['elem', 'mid'], target: '초·중학교 의무 실시', hours: '연간 7시간 이상 권장', desc: '6월 생태전환교육 행동의 달 연계 및 학교급별 프로젝트 자료 활용', code: '3-2-1', dept: '초등교육과' },
+      { name: '평화·통일교육', levels: ['elem', 'mid', 'high'], target: '초·중·고', hours: '연간 5시간 이상 권장', desc: '5월 넷째 주 평화·통일교육주간 연계, 통일교육버스 신청 가능', code: '3-1-3', dept: '민주시민교육과' },
+      { name: '지능정보서비스 과의존 예방', levels: ['elem', 'mid', 'high'], target: '초·중·고 단위학교', hours: '학기별 1회 이상 의무', desc: '인터넷·스마트폰 과의존 예방(초1 보호자, 초4·중1·고1 진단조사 연계)', code: '1-1-6', dept: '창의미래교육과' },
+      { name: '학교폭력 예방교육', levels: ['elem', 'mid', 'high'], target: '학생·교직원·보호자', hours: '학기별 1회 이상', desc: '사이좋은 관계가꿈 프로젝트 3단계 연계 및 SPO·스쿨벨 활용', code: '5-2-3', dept: '민주시민교육과' },
+      { name: '학생 도박문제 예방교육', levels: ['elem', 'mid', 'high'], target: '학생 / 학부모·교직원', hours: '학생 연 2회 / 성인 연 1회', desc: '찾아가는 도박문제 예방교육(연 150교 내외) 신청 연계', code: '1-1-6', dept: '민주시민교육과' },
+      { name: 'AI·디지털 기초소양 교육 주간', levels: ['elem', 'mid', 'high'], target: '초·중·고', hours: '학기 초 연 2회', desc: '초5·중2·고1 진단검사(7만 명) 및 AI 윤리·미디어 문해력 연계', code: '1-1-1', dept: '창의미래교육과' },
+      { name: '교원 인성교육 전문성 연수', levels: ['kinder', 'elem', 'mid', 'high'], target: '전체 교원', hours: '연간 1시간 이상', desc: '교육과정 연계 공동체형 인성교육 및 「매일 만·나·다」 실천', code: '1-2-3', dept: '초등·유아·중등교육과' },
+      { name: '학생참여 학교장 정담회', levels: ['elem', 'mid', 'high'], target: '학생회-학교장', hours: '학기별 1회 이상', desc: '학급회의→학생회→학교장 정담회 선순환 체제 운영', code: '3-1-1', dept: '민주시민교육과' }
+    ];
+
+    const GLOSSARY = [
+      { group: 'A-Z', term: 'AX 중점 특성화고등학교', ref: '2-2-6 · 53쪽', desc: '인공지능 전환(AX: AI Transformation)에 대응하여 전공 분야와 AI를 연계한 교육을 통해 산업 현장에서 AI를 활용할 수 있는 미래 기술인재를 양성하는 특성화고등학교' },
+      { group: 'A-Z', term: 'GRIP', ref: '5-2-2 · 105쪽', desc: 'G(Grip)감지-R(Ring)알림-I(Intervene)개입-P(Protect)보호의 4단계 긴급대응체계' },
+      { group: 'A-Z', term: 'K-STEM', ref: '2-3-1 · 54쪽', desc: '모든 서울 학생의 창의·협력적 미래 역량을 함양하고, 과학기술기반 융합적 문제해결력을 갖춘 인재를 양성하는 교육' },
+      { group: 'A-Z', term: 'K-STEM Bank', ref: '2-3-1 · 54쪽', desc: '수학, 과학, AI·SW 융합교육에 필요한 교구 및 첨단기자재를 확보하여 수요가 있는 학교에 대여하거나 개방형실험실에서 탐구에 활용할 수 있도록 지원' },
+      { group: 'A-Z', term: 'MDM(Mobile Device Management)', ref: '1-1-5 · 30쪽', desc: '기기 제어, 유해 정보 차단, 이용 시간 관리 등 학교 스마트기기 통합관리시스템 운영으로 디지털 기술의 안전한 활용과 효과적인 학습 지원' },
+      { group: 'A-Z', term: 'N²SF', ref: '1-1-5 · 30쪽', desc: '업무정보의 중요도에 따라 보안 수준을 차등 적용하는 국가 망 보안체계' },
+      { group: 'A-Z', term: 'SEN스쿨(서울교수학습플랫폼)', ref: '1-1-4 · 29쪽', desc: '교수학습 환경에서 발생하는 다양한 데이터를 수집·분석하여 학생 역량 강화와 교원의 수업 활동을 지원하는 플랫폼' },
+      { group: 'ㄱ', term: '감염병 발생 주간 소식지', ref: '1-3-3 · 37쪽', desc: '학교 감염병 발생 현황 기반 주요 통계와 동향, 교육·홍보자료를 함께 안내하여 유행 조기 인지와 예방 대응을 돕는 주간 정보 서비스' },
+      { group: 'ㄱ', term: '감염병 예·경보제', ref: '1-3-3 · 37쪽', desc: '학교 감염병 발생 현황 모니터링을 통해 유행 징후를 조기 포착하고 기준 충족 시 예·경보를 발령하여 학교 내 감염 확산을 예방하는 알림 체계' },
+      { group: 'ㄱ', term: '개념기반탐구독서(개념탐독)', ref: '1-2-1 · 32쪽', desc: '교과에서 학습한 핵심 개념을 독서로 심화·확장하여 개념 간 관계 탐구 → 일반화 → 새로운 상황에 적용·전이하는 ‘깊이 있는 학습’ 독서 수업(관계맺기–탐색하기–적용하기–전이하기)' },
+      { group: 'ㄱ', term: '거점형 돌봄센터', ref: '4-3-2 · 91쪽', desc: '국가·지자체 시설 및 지역 내 교육·문화·체육시설 등을 활용해 인근 학교 학생들에게 다양한 프로그램을 제공하는 공간 (1호 용산어린이정원, 2호 강서 거점형 키움센터)' },
+      { group: 'ㄱ', term: '건강한 생활', ref: '1-3-2 · 36쪽', desc: '초1·2 신체활동 강화를 위한 신설 교과(144차시, ’28년 전면 적용)' },
+      { group: 'ㄱ', term: '국제공동수업', ref: '2-3-2 · 56쪽', desc: '세계 각국의 언어와 문화를 배우고 다양한 친구들을 사귈 수 있는 서울-해외학교 간 수업 교류 프로그램' },
+      { group: 'ㄱ', term: '근속점수 추가부여 방식', ref: '5-1-3 · 99쪽', desc: '0~10년 차까지 근속점수 100점 일괄 지급, 11년 차부터 연차별 10점씩 가산(최대 350점, 1점=1,000원)' },
+      { group: 'ㄴ', term: '농촌유학', ref: '3-2-2 · 67쪽', desc: '서울 학생이 일정 기간 농산어촌 학교에 다니며 계절의 변화, 제철 먹거리, 관계 맺기 등의 경험을 통해 생태시민으로 성장하도록 지원하는 프로그램' },
+      { group: 'ㄷ', term: '다가치학교', ref: '4-3-1 · 90쪽', desc: '학생들이 배우고 싶은 프로젝트를 스스로 계획하고 길잡이 교사와 함께 완성해 갈 수 있도록 지원하는 지역연계 청소년 자기주도형 방과후 활동공간' },
+      { group: 'ㄷ', term: '다온누리 프로그램', ref: '4-3-1 · 90쪽', desc: '‘모두를 위한 + 온종일 + 따뜻함(溫) + 누리과정과 연계’한 유치원별 특색 있는 방과후 프로그램' },
+      { group: 'ㄷ', term: '대안교육 위탁교육기관', ref: '4-1-3 · 81쪽', desc: '학적이 있는 초·중·고등학생 중 학업중단 위기학생 및 대안교육이 필요한 학생을 대상으로 위탁을 받아 대안교육을 실시하는 교육기관' },
+      { group: 'ㄷ', term: '대안교육기관', ref: '4-1-3 · 81쪽', desc: '「초·중등교육법」에 따른 학교 인가를 받지 않고 「대안교육기관에 관한 법률」에 따라 등록하여 대안교육을 실시하는 시설, 법인 또는 단체' },
+      { group: 'ㄷ', term: '더공감교실', ref: '5-3-1 · 111쪽', desc: '특수교사 추가 배치로 일반·특수교사가 협력하여 특수교육대상학생을 포함한 모든 학생의 배움이 살아나도록 만들어가는 서울형 통합교육 중점학교' },
+      { group: 'ㅁ', term: '마음건강 자율채움제', ref: '5-2-2 · 105쪽', desc: '학교 특성에 따라 마음건강 증진 교육활동을 자율적으로 선택·운영하는 학교 맞춤형 지원 사업' },
+      { group: 'ㅁ', term: '만·나·다', ref: '1-2-3 · 34쪽', desc: '만나면 먼저 인사하기 / 나부터 고운 말 쓰기 / 다른 의견에 귀 기울이기' },
+      { group: 'ㅁ', term: '모두! ABCD', ref: '4-1-2 · 79쪽', desc: 'Adventures Beyond Cultural Diversity: 국립중앙박물관의 문화유산 기반 문화다양성 교육 플랫폼으로 서울다문화교육지원센터 및 찾아가는 교육과 연계 운영' },
+      { group: 'ㅅ', term: '사립재정지원시스템', ref: '4-2-6 · 88쪽', desc: '사립학교에 지원하는 재정결함보조금의 신청과 정산 작업을 위해 4세대 나이스에 직접 구축한 통합관리시스템' },
+      { group: 'ㅅ', term: '산업안전보건 통합관리 시스템', ref: '5-2-6 · 110쪽', desc: '각 학교(기관)의 산업안전보건 관계법령 의무이행 업무를 체계적으로 관리·운영하기 위해 구축한 통합관리 시스템' },
+      { group: 'ㅅ', term: '서울 혁신미래교육 운영 체제', ref: '2-1-3 · 46쪽', desc: '혁신미래학교 성과를 이어 민주적·협력적 학교문화를 바탕으로 학생의 삶과 성장을 중심에 두고 교육과정·수업·평가 혁신을 실현하기 위한 학교 운영 체제' },
+      { group: 'ㅅ', term: '서울긍정적행동지원(서울PBS) 전문가 체제', ref: '5-3-1 · 112쪽', desc: '행동중재전문관, 행동중재전문교사, 긍정적행동지원가 3유형의 전문가가 학생·학교 중심의 예방적·체계적 행동중재를 지원하는 체제' },
+      { group: 'ㅅ', term: '서울미래체육인재한마당', ref: '1-3-2 · 36쪽', desc: '초등학생 및 고등학생 대상 건강체력 향상 및 체육 진로 탐색 지원 프로그램' },
+      { group: 'ㅅ', term: '서울특수교육과정지원단', ref: '5-3-1 · 111쪽', desc: '특수교육 교육과정 운영 내실화와 교원 성장을 지원하는 4개 영역 지원단(교육과정교사단, AI미래특수교육연구회, 진로·진학상담지원단, 수업나눔교사단)과 1개 자문단' },
+      { group: 'ㅅ', term: '서울형 깊이 있는 학습을 위한 수업·평가 모델', ref: '2-1-2 · 45쪽', desc: '교육과정 분석에서 출발하여 질문과 탐구를 통해 깊이 있는 학습을 실현하고 수업과 평가를 유기적으로 연계하는 수업·평가 모델' },
+      { group: 'ㅅ', term: '서울형 부모학교', ref: '3-3-2 · 70쪽', desc: '학부모 학습권 보장과 자녀 양육·교육참여 역량 강화를 위해 교육·상담·학습공동체 등을 종합 지원하는 학부모 성장지원체계' },
+      { group: 'ㅅ', term: '서울형 생태전환교육', ref: '3-2-1 · 66쪽', desc: '대도시 서울의 복합적인 생태사회적 특성을 바탕으로 삶의 전환을 실천하며 함께 만들어 가는 도시형 생태전환교육 모델' },
+      { group: 'ㅅ', term: '서울형 유보통합 모델', ref: '4-1-1 · 78쪽', desc: '기관 유형에 관계없이 영유아의 기본교육 권리를 보장하고 교육·보육의 공공성을 강화하기 위해 구축하는 교육·돌봄 통합 운영모델' },
+      { group: 'ㅅ', term: '서울형 학교조직진단도구(SODI)', ref: '3-3-1 · 69쪽', desc: '서울의 지역적 특성을 고려하여 학교문화 풍토를 진단·분석함으로써 학교조직문화 개선을 지원하는 도구 (2027. 5. 고도화 개시 예정)' },
+      { group: 'ㅅ', term: '(가칭)세상중학교', ref: '2-2-5 · 52쪽', desc: '희망 중학생이 여행·인문학·예술·사회참여·프로젝트 등 체험 중심 활동으로 자아와 진로를 탐색하는 공립 대안교육 위탁교육기관' },
+      { group: 'ㅅ', term: '순회교사제', ref: '4-2-6 · 88쪽', desc: '사립학교에서 특정 교과 교사를 채용하기 어려운 경우 인근 2~3교를 순회하는 계약제 순회교사 운영을 지원하는 탄력적 교원인사제도' },
+      { group: 'ㅅ', term: '스쿨매니저', ref: '1-3-4 · 39쪽', desc: '주말 학교시설 개방 시 예약자 신분 확인, 외부인 출입 통제, 시설물 점검 등 학교시설을 관리하는 인력' },
+      { group: 'ㅅ', term: '(가칭)시니어캠퍼스', ref: '4-1-4 · 82쪽', desc: '학교 이전적지와 유휴 교육시설을 활용하여 시니어의 역량 강화와 세대 간 교류·사회참여를 지원하는 서울형 세대통합 평생교육 거점 공간' },
+      { group: 'ㅅ', term: '(가칭)쎈(SEN) 맞춤형 진로진학 통합 플랫폼', ref: '2-2-5 · 52쪽', desc: '학생의 진로탐색부터 교육과정 기반 학업설계·진학까지 맞춤형 정보 및 상담을 제공하는 지능형 온라인 서비스' },
+      { group: 'ㅇ', term: '역지사지 공존(감)형 토론수업', ref: '3-1-1 · 62쪽', desc: '사회현안을 주제로 찬성과 반대 입장을 모두 경험하며 사회적 합의 과정을 거치는 숙의형 토론수업(초등 ‘공감형 토론’, 중등 ‘공존형 토론’)' },
+      { group: 'ㅇ', term: '연간근무일수 제도 시행', ref: '5-1-5 · 101쪽', desc: '방학 중 비근무자의 생활 안정과 처우 개선을 위해 방학 중 근무일수 확대' },
+      { group: 'ㅇ', term: '응원의 품격', ref: '1-3-2 · 36쪽', desc: '선수답게 생각하기·품격 있게 말하기·정정당당하게 경기하기 교육' },
+      { group: 'ㅇ', term: '인성차차(인성을 차근차근 키워나가요)', ref: '1-2-3 · 34쪽', desc: '초등 3~6학년 학교자율시간 설계도움자료: 「인성차차4」(4학년, 29차시), 「인성차차6」(6학년, 32차시)' },
+      { group: 'ㅈ', term: '적정규모학교', ref: '4-2-4 · 86쪽', desc: '적정 수준의 학생 수·학급 수를 확보하여 교육결손을 최소화하는 규모의 학교 (통폐합, 이전·재배치, 통합운영학교 ‘이음학교’, 분교 ‘도시형캠퍼스’)' },
+      { group: 'ㅈ', term: '정책소통 플랫폼 ‘서울교육 소통광장’', ref: '3-3-3 · 71쪽', desc: '다양한 교육 주체가 온라인으로 직접 정책을 제안하고 공감을 통해 정책 결정 과정에 참여할 수 있도록 구축된 플랫폼 (https://edu-policy.sen.go.kr)' },
+      { group: 'ㅈ', term: '졸업유예', ref: '2-2-4 · 51쪽', desc: '고교학점제 적용에 따라 수업일수 3분의 2 이상 출석 기준은 충족하였으나 졸업에 필요한 학점(192학점 이상)을 취득하지 못해 졸업 자격을 얻지 못한 경우' },
+      { group: 'ㅈ', term: '주거-교육 복합시설 (주·교 복합)', ref: '4-2-5 · 87쪽', desc: '주거시설과 학교 또는 학교 이외의 교육시설을 동일 부지 또는 건축물 등에 함께 조성하는 시설' },
+      { group: 'ㅊ', term: '청대문', ref: '1-3-2 · 36쪽', desc: '‘학교운동부 청렴도 향상 대책 자문단’의 약칭으로 청렴한 학교운동부 운영 대책 협의 및 지원을 위한 자문단' },
+      { group: 'ㅋ', term: '클라우드 네이티브', ref: '1-1-5 · 30쪽', desc: '시스템 설계 단계부터 클라우드 기술을 적용하여 효율적인 자원 활용, 탄력적인 서비스 확장 및 신속한 서비스 개선·운영을 구현하는 구축 방식' },
+      { group: 'ㅌ', term: '통근버스형 통학버스', ref: '4-2-1 · 83쪽', desc: '인접 공립유치원(2개원) 인근 통학로를 순회하는 공동이용 통학버스' },
+      { group: 'ㅎ', term: '학교 H·AI 전환(H·AX)', ref: '1-1-2 · 27쪽', desc: 'Human-centered AI Transformation: 인간 중심 원칙 아래 AI·데이터 기반 교육활동·업무방식·협업 문화를 변화시켜 AI 수업·평가 혁신이 지속되도록 지원하는 과정' },
+      { group: 'ㅎ', term: '학교로 찾아가는 국가무형유산 이음:다음 전통예술교육', ref: '1-3-1 · 35쪽', desc: '국가무형유산 전승자와 학교를 연결하여 학생이 전통예술에 담긴 원리와 지혜를 탐구하고 새로운 표현·창작으로 확장하는 교육' },
+      { group: 'ㅎ', term: '학교자율시간', ref: '2-2-3 · 50쪽', desc: '학교가 지역과 연계하거나 특색 있는 교육과정 운영을 위해 국가 교육과정 외에 새로운 과목을 개발하여 운영하는 시간(초3~6 학년군별 최소 1학기, 중 3년간 한 학기 이상)' },
+      { group: 'ㅎ', term: '학생맞춤통합지원 살핌이선생님', ref: '4-2-2 · 84쪽', desc: '학교의 학생맞춤통합지원 대상 학생 지원 등을 보조하는 인력' },
+      { group: 'ㅎ', term: '학생맞춤통합지원위원회', ref: '4-2-2 · 84쪽', desc: '지역기관 참여, 학생맞춤통합지원 시책 수립 및 협력 방안, 평가 등을 수행하는 기구' },
+      { group: 'ㅎ', term: '학생맞춤통합지원팀', ref: '4-2-2 · 84쪽', desc: '학교 내 기존 위원회를 활용하여 학생맞춤통합지원 중심으로 학생 지원 업무를 재구조화한 팀' },
+      { group: 'ㅎ', term: '학생참여 선순환 체제', ref: '3-1-1 · 62쪽', desc: '학급회의→학생회→학교장과의 정담회(학기별 1회 이상)를 거쳐 학생 의견을 수렴하고 검토·반영 결과를 공유하는 학생참여 체계' },
+      { group: 'ㅎ', term: '한국어 성장 사다리', ref: '4-1-2 · 79쪽', desc: '이주배경학생의 한국어 수준과 적응 단계에 따라 초기 집중교육(1단계)→연계통합(2단계)→완전안착(3단계) 및 후속 지원을 제공하는 교육체계' },
+      { group: 'ㅎ', term: '한국형 바칼로레아(KB)', ref: '2-1-2 · 45쪽', desc: '미래 역량 중심 교육과정, 탐구형 수업, 서·논술형 평가 체제, 교수·학습 중심의 협력적 학교 운영이 유기적으로 연결된 서울 미래형 학교 교육 체제' }
+    ];
+
+    const ORG_CHART = [
+      {
+        group: '직속 부서', subtitle: '교육감·부교육감 직속', color: '#1A2B49',
+        depts: [
+          { name: '대변인 (교육감 직속)', teams: '언론 홍보 매체' },
+          { name: '감사관 (부교육감 직속)', teams: '청렴총괄·정책감사·사학감사·특정감사·교육행정지원·공익제보센터' },
+          { name: '총무과 (부교육감 직속)', teams: '총무·인사·인재개발·민원·기록관리·비상계획·신청사시설·스마트오피스' },
+          { name: '안전총괄담당관 (부교육감 직속)', teams: '안전기획·통학안전관리·학교안전·산업안전' }
+        ]
+      },
+      {
+        group: '기획조정실', subtitle: '5과', color: '#4A7BB7',
+        depts: [
+          { name: '정책기획관 (4팀)', teams: '정책조정·정책개선·정책개발·성과평가통계' },
+          { name: '예산담당관 (3팀)', teams: '예산총괄·예산운영·학교회계' },
+          { name: '행정관리담당관 (4팀)', teams: '조직정원·법무·행정심판·학교법률지원' },
+          { name: '노사협력담당관 (3팀)', teams: '교원공무원단체·교육공무직인사·교육공무직단체' },
+          { name: '교육협력담당관 (4팀)', teams: '의회협력·국제협력·대외협력·학부모시민협력' }
+        ]
+      },
+      {
+        group: '교육정책국', subtitle: '7과', color: '#5C8D4A',
+        depts: [
+          { name: '창의미래교육과 (6팀)', teams: 'AI미래교육·창의융합교육·디지털전략·디지털개발운영·정보보호·창의미래교육지원' },
+          { name: '유아교육과 (3팀)', teams: '유아교육과정인사·유아생활교육·유아교육지원' },
+          { name: '유보통합추진단 (3팀)', teams: '유보통합교육기획·유보통합추진1·유보통합추진2' },
+          { name: '초등교육과 (5팀)', teams: '초등교육과정·초등인사·기초학력·독서인성교육·방과후학교돌봄지원' },
+          { name: '중등교육과 (6팀)', teams: '중등교육과정·고교학점지원센터·학교체제개선·중등인사·사립교원인사관리·교원임용관리' },
+          { name: '교수학습혁신교육과 (4팀)', teams: '혁신교육KB·교수학습평가·진로진학학업설계·외국어교수학습지원' },
+          { name: '교권정책과 (3팀)', isNew: true, teams: '교권기획·교육활동보호·교원역량개발' }
+        ]
+      },
+      {
+        group: '학생성장지원국 · 평생교육행정국', subtitle: '각 6과', color: '#734F8A',
+        depts: [
+          { name: '시민교육과 (4팀)', isNew: true, teams: '학생시민교육·세계시민교육·생태환경교육·학생인권교육센터' },
+          { name: '마음성장지원과 (4팀)', teams: '마음건강·생활교육·성평등·학생마음지원' },
+          { name: '학생맞춤지원과 (4팀)', teams: '지역협력기획·교육복지·학업지속학교밖·다문화교육' },
+          { name: '직업교육과 (3팀)', teams: '직업교육과정·취업진로·기술인재' },
+          { name: '체육건강예술교육과 (4팀)', teams: '체육수련현장체험학습·예술교육·학교보건·급식기획' },
+          { name: '특수교육과 (4팀)', teams: '특수교육기획·특수교육과정·통합교육운영·특수교육지원' },
+          { name: '학교지원과 (7팀) / 교육재정과 (3팀)', teams: '학교설립·학생배정·사학정책 / 회계·계약·재산' },
+          { name: '평생교육과 (5팀) / 교육시설안전과 (3팀) / 학교공간조성과 (4팀)', teams: '평생교육·학원·공익법인 / 시설관리 / 학교공간개발·복합화' },
+          { name: '세계청년대회지원단 (3팀)', isNew: true, teams: '총괄기획·시설안전지원·교육협력홍보' }
+        ]
+      }
+    ];
+
+
+
+
+    // Additional grounded document facts for NotebookLM-style Q&A (100% from PDF)
+    const DOC_FACTS = [
+      {
+        id: 'fact-vision', ref: '비전·지표 · 12~13쪽', page: 12, code: '1-1-1', levels: ['all', 'elem'],
+        title: '2027 서울교육 비전 및 3대 교육지표',
+        keywords: ['비전', '교육지표', '목표', '방향', '기본교육', '협력교육', '시작은 촘촘하게', '기본은 탄탄하게', '성장은 다양하게'],
+        text: '비전은 「모두를 위한 기본교육 · 행복한 협력교육」이며, 3대 교육지표는 ① 시작은 촘촘하게(출발선 보장) ② 기본은 탄탄하게(기초학력·인성 책임) ③ 성장은 다양하게(소질·적성 지원)입니다.'
+      },
+      {
+        id: 'fact-stats', ref: '일반현황 · 8~9쪽', page: 8, code: '', levels: ['all', 'elem'],
+        title: '서울교육 일반현황 (학교·학생·교원·재산)',
+        keywords: ['통계', '학교수', '학생수', '교원수', '몇개', '초등학교 수', '재산', '일반현황'],
+        text: '2026. 4. 1. 교육통계 기준 서울 전체 학교는 2,092교(초등 609교·중 390교·고 319교·유치원 724원·특수 32교·기타 18교), 학급 37,287개, 학생 780,466명(초등 322,736명), 교원 70,816명(초등 26,112명)입니다. 국·공유재산 합계는 34조 6,812억 원입니다.'
+      },
+      {
+        id: 'fact-org', ref: '조직개편 · 124~125쪽', page: 125, code: '', levels: ['all', 'elem'],
+        title: '2027. 1. 1. 서울시교육청 본청 조직개편 및 신설 3과',
+        keywords: ['조직개편', '조직도', '신설', '부서', '교권정책과', '시민교육과', '세계청년대회지원단', '1실 3국', '18과'],
+        text: '2027. 1. 1. 조직개편으로 본청은 「1실 3국 8담당관 1추진단 1지원단 18과」로 개편됩니다. 신설 3과는 교육정책국의 「교권정책과(3팀)」, 학생성장지원국의 「시민교육과(4팀)」, 평생교육행정국의 「세계청년대회지원단(3팀)」입니다.'
+      },
+      {
+        id: 'fact-elem-curric', ref: '2-2-2 · 49쪽', page: 49, code: '2-2-2', levels: ['elem'],
+        title: '초등학교 학교자율시간 및 전환기 교육과정 편성 기준',
+        keywords: ['학교자율시간', '초등', '교육과정', '편성', '3~6학년', '전환기', '초1', '초6', '수업전성기', '건강한 생활'],
+        text: '초등학교 학교자율시간은 3~6학년군별 최소 1학기 이상 반드시 편성·운영해야 하며 학기 단위로 운영합니다. 초1 입학 초기 적응 활동 및 초6 전환기 교육과정 자료·연수 각 1종이 보급되며, 2028학년도 초1·2 「건강한 생활」(144차시) 적용 대비 연수가 진행됩니다.'
+      },
+      {
+        id: 'fact-elem-afterschool', ref: '4-3-1 · 90쪽', page: 90, code: '4-3-1', levels: ['elem'],
+        title: '초등학교 방과후·돌봄 및 초3~4 수강료 지원',
+        keywords: ['방과후', '돌봄', '수강료', '50만원', '초1', '초2', '초3', '초4', '든든 배움터', '주말'],
+        text: '초 1~2학년은 놀이·체험 중심 맞춤형 프로그램을 매일 2시간(희망 학생 전원) 운영하고, 초 3~4학년은 방과후 프로그램 참여 지원금(1인당 연 50만 원 이내 수강료)을 지원합니다. 방학 중 스포츠와 중식을 결합한 「방학 든든 배움터」도 신규 공급됩니다.'
+      },
+      {
+        id: 'fact-elem-welfare', ref: '4-2-1 · 83~85쪽', page: 85, code: '4-2-3', levels: ['elem'],
+        title: '입학준비금, 현장체험학습, 교육급여 단가 (2027학년도)',
+        keywords: ['입학준비금', '교육급여', '지원금', '현장체험학습', '비숙박', '초5', '단가', '513천원'],
+        text: '초·중·고 1학년 신입생 입학준비금(182,000명)과 초등 5학년 비숙박형 현장체험학습(11,336명)을 지원합니다. 2027학년도 교육급여 교육활동지원비 연간 단가는 초 513천 원, 중 714천 원, 고 945천 원(평균 4.7% 인상)입니다.'
+      },
+      {
+        id: 'fact-safety', ref: '5-2-5 · 108쪽', page: 108, code: '5-2-5', levels: ['elem'],
+        title: '초등학교 등·하교 알림서비스 및 아동보호구역 확대',
+        keywords: ['등하교', '알림서비스', '아동보호구역', 'CCTV', '교통안전', '안전이음'],
+        text: '초등학교 전 학년 등·하교 알림서비스 현장 정착을 지원하고, 아동보호구역 지정을 확대(26년 152교→27년 243교)합니다. 노후 CCTV 교체 및 법정 필수 설치 장소 신규 설치(258교)도 추진됩니다.'
+      }
+    ];
+
+    const STORAGE_KEY = 'seoul_edu_2027_planner_v2';
+    const HOURS_CHECK_KEY = 'seoul_edu_2027_hours_check_v1';
+
+    const DEFAULT_PLANNER = [
+      { id: 'init-1', code: '2-2-2', title: '초 3~6학년군 학교자율시간 편성·운영 및 초1·초6 전환기 교육과정 반영', dept: '교육과정부', period: '신학기 준비(1~2월)', owner: '교육과정부장', status: '계획중', memo: '학년군별 최소 1학기 이상 편성, 「인성차차4」(29차시)·「인성차차6」(32차시) 연계 검토' },
+      { id: 'init-2', code: '5-2-2', title: '교육과정 기반 사회정서교육 연간 17차시 이상 편성·운영', dept: '생활인성부 / 학년부', period: '신학기 준비(1~2월)', owner: '담당 교사', status: '계획중', memo: '전 학년 교과·창체 시수 배정 및 초3~6 인정도서 활용 확인' },
+      { id: 'init-3', code: '2-1-1', title: '초1·2 협력강사 배치 및 문해력·수리력 진단검사(초1~6) 운영', dept: '연구부 / 기초학력팀', period: '1학기(3~7월)', owner: '기초학력 담당', status: '계획중', memo: '학교 밖 서울학습진단성장센터(15개소) 심층진단 연계 확인' },
+      { id: 'init-4', code: '1-1-1', title: '학기 초 「AI·디지털 기초소양 교육 주간」(연 2회) 및 초5 진단검사', dept: '정보미래부', period: '1학기(3~7월)', owner: '정보부장', status: '추진중', memo: '학기 초 주간 학사일정 반영, 초5 진단검사 일정 확인' }
+    ];
+
+    const state = {
+      activeTab: 'home',
+      curriculumLevel: 'elem',
+      explorer: { direction: 'all', badge: 'all', dept: 'all', query: '' },
+      glossary: { group: 'all', query: '' },
+      planner: [],
+      hoursChecked: {},
+      qaThread: [],
+      currentModalCode: null
+    };
+
+    // Safe localStorage helpers
+    function loadStorage() {
+      try {
+        const rawPlan = localStorage.getItem(STORAGE_KEY);
+        state.planner = rawPlan ? JSON.parse(rawPlan) : [...DEFAULT_PLANNER];
+      } catch (e) {
+        state.planner = [...DEFAULT_PLANNER];
+      }
+      try {
+        const rawHours = localStorage.getItem(HOURS_CHECK_KEY);
+        state.hoursChecked = rawHours ? JSON.parse(rawHours) : {};
+      } catch (e) {
+        state.hoursChecked = {};
+      }
+    }
+
+    function savePlanner() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.planner)); } catch (e) {}
+      updatePlannerBadge();
+    }
+
+    function saveHoursChecked() {
+      try { localStorage.setItem(HOURS_CHECK_KEY, JSON.stringify(state.hoursChecked)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function getDirInfo(dirId) {
+      return POLICY_DIRECTIONS.find(d => d.id === dirId) || POLICY_DIRECTIONS[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function badgeHtml(b) {
+      if (b === '신규') return '<span class="badge-new text-[11px] font-bold px-2 py-0.5 rounded-full">신규</span>';
+      if (b === '중점') return '<span class="badge-focus text-[11px] font-bold px-2 py-0.5 rounded-full">중점</span>';
+      if (b === '확대') return '<span class="badge-expand text-[11px] font-bold px-2 py-0.5 rounded-full">확대</span>';
+      return '';
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    let chartsRendered = false;
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['home', 'curriculum', 'explorer', 'planner', 'glossary'].forEach(t => {
+        const el = document.getElementById('view-' + t);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'glossary' && !chartsRendered) {
+        setTimeout(() => { renderCharts(); chartsRendered = true; }, 40);
+      }
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openElemNewFocus() {
+      state.explorer = { direction: 'all', badge: '신규', dept: 'all', query: '' };
+      document.getElementById('searchInput').value = '';
+      document.getElementById('deptFilter').value = 'all';
+      document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.badge === '신규'));
+      document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === 'all'));
+      renderExplorer();
+      switchTab('explorer');
+    }
+
+    // ==================== NOTEBOOKLM-STYLE SMART Q&A ENGINE ====================
+    const SYNONYMS = {
+      '시수': ['차시', '시간', '의무', '권장', '필수', '사회정서', '보건', '독도', '생태', '통일'],
+      '차시': ['시수', '시간', '사회정서', '인성차차', '건강한 생활', '보건'],
+      '신규': ['새로', '신설', '도입', '개편'],
+      '조직개편': ['조직', '신설', '부서', '교권정책과', '시민교육과', '세계청년대회지원단', '18과'],
+      '초등': ['초등학교', '초1', '초2', '초3', '초4', '초5', '초6', '학교자율시간', '인성차차'],
+      '학교자율시간': ['자율시간', '인성차차', '3~6학년', '교육과정', '49쪽'],
+      '기초학력': ['문해력', '수리력', '학습진단성장센터', '협력강사', '전문교원', '학습지원'],
+      '교권': ['교권보호', 'SEM119', '1395', '교육활동', '민원', '선생동행', '교원보호공제', '교권정책과'],
+      '업무경감': ['업무', '경감', '학교통합지원과', '자동화', '정책총량제', 'RPA'],
+      '방과후': ['돌봄', '에듀케어', '50만', '든든', '다가치학교', '거점형'],
+      '마음건강': ['사회정서', 'GRIP', '위클래스', 'Wee', '마음회복학교', '상담'],
+      '학급당': ['20명', '과밀', '적정규모', '전환기'],
+      '급식': ['환기', '친환경', '조리', '폐암', '저탄소']
+    };
+
+    function tokenizeKorean(raw) {
+      const cleaned = raw
+        .replace(/[?!.,'"()[\]{}·~]/g, ' ')
+        .replace(/(은|는|이|가|을|를|에|에서|으로|로|의|와|과|도|만|인가요|인가|있나요|있어|알려줘|알려주세요|뭐야|무엇|어떻게|몇|얼마|정리해줘|보여줘|대해|대한)$/g, '');
+      const baseTokens = cleaned.split(/\s+/).map(t =>
+        t.replace(/(은|는|이|가|을|를|에|에서|으로|로|의|와|과|도|만)$/g, '').trim()
+      ).filter(t => t.length >= 2 || /^\d+$/.test(t));
+
+      const expanded = new Set(baseTokens);
+      baseTokens.forEach(tok => {
+        Object.keys(SYNONYMS).forEach(key => {
+          if (tok.includes(key) || key.includes(tok)) {
+            expanded.add(key);
+            SYNONYMS[key].forEach(s => expanded.add(s));
+          }
+        });
+      });
+      return { baseTokens, allTokens: Array.from(expanded) };
+    }
+
+    function buildSearchCorpus() {
+      const items = [];
+      DOC_FACTS.forEach(f => {
+        items.push({
+          kind: 'fact',
+          title: f.title,
+          ref: f.ref,
+          code: f.code,
+          page: f.page,
+          dept: '문서 핵심 안내',
+          badges: [],
+          levels: f.levels,
+          body: f.text,
+          searchHay: (f.title + ' ' + f.keywords.join(' ') + ' ' + f.text).toLowerCase()
+        });
+      });
+      MANDATORY_HOURS.forEach(h => {
+        items.push({
+          kind: 'hour',
+          title: `${h.name} (${h.hours})`,
+          ref: `${h.code} · 시수 기준`,
+          code: h.code,
+          page: TASKS.find(t => t.code === h.code)?.page || '',
+          dept: h.dept,
+          badges: ['필수/권장'],
+          levels: h.levels,
+          body: `대상: ${h.target} · 기준: ${h.hours} · 내용: ${h.desc}`,
+          searchHay: `${h.name} ${h.target} ${h.hours} ${h.desc} ${h.dept} 시수 차시 시간`.toLowerCase()
+        });
+      });
+      TASKS.forEach(t => {
+        items.push({
+          kind: 'task',
+          title: `[${t.code}] ${t.title}`,
+          ref: `${t.code} · ${t.page}쪽`,
+          code: t.code,
+          page: t.page,
+          dept: t.dept,
+          badges: t.badges,
+          levels: t.levels,
+          body: t.goals.join(' / '),
+          searchHay: `${t.code} ${t.title} ${t.unit} ${t.dept} ${t.goals.join(' ')} ${t.badges.join(' ')}`.toLowerCase()
+        });
+        t.subs.forEach(s => {
+          items.push({
+            kind: 'sub',
+            title: `${t.title} — ${s.title}`,
+            ref: `${t.code} · ${t.page}쪽`,
+            code: t.code,
+            page: t.page,
+            dept: t.dept,
+            badges: s.badge ? [s.badge] : t.badges,
+            levels: t.levels,
+            body: s.detail,
+            searchHay: `${t.code} ${t.title} ${s.title} ${s.detail} ${t.dept} ${s.badge || ''}`.toLowerCase()
+          });
+        });
+      });
+      GLOSSARY.forEach(g => {
+        items.push({
+          kind: 'glossary',
+          title: `용어: ${g.term}`,
+          ref: g.ref,
+          code: g.ref.split('·')[0].trim(),
+          page: '',
+          dept: '정책 용어집',
+          badges: [],
+          levels: ['all'],
+          body: g.desc,
+          searchHay: `${g.term} ${g.desc} 용어`.toLowerCase()
+        });
+      });
+      return items;
+    }
+
+    let CORPUS = [];
+
+    function highlightText(text, tokens) {
+      let safe = escapeHtml(text);
+      const valid = tokens.filter(t => t.length >= 2).slice(0, 6);
+      valid.forEach(tok => {
+        const escTok = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safe = safe.replace(new RegExp(`(${escTok})`, 'gi'), '<mark class="hl">$1</mark>');
+      });
+      return safe;
+    }
+
+    function runNotebookQA(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+      const { baseTokens, allTokens } = tokenizeKorean(q);
+      const lowerQ = q.toLowerCase();
+      const wantsElem = lowerQ.includes('초등') || lowerQ.includes('초1') || lowerQ.includes('초2') || lowerQ.includes('초3') || lowerQ.includes('초4') || lowerQ.includes('초5') || lowerQ.includes('초6');
+      const wantsHours = lowerQ.includes('시수') || lowerQ.includes('차시') || lowerQ.includes('시간') || lowerQ.includes('의무') || lowerQ.includes('권장');
+      const wantsNew = lowerQ.includes('신규') || lowerQ.includes('새로') || lowerQ.includes('신설');
+      const wantsOrg = lowerQ.includes('조직') || lowerQ.includes('부서') || lowerQ.includes('신설');
+
+      const scored = CORPUS.map(item => {
+        let score = 0;
+        baseTokens.forEach(tok => {
+          const lt = tok.toLowerCase();
+          if (item.title.toLowerCase().includes(lt)) score += 10;
+          if (item.searchHay.includes(lt)) score += 5;
+        });
+        allTokens.forEach(tok => {
+          const lt = tok.toLowerCase();
+          if (item.searchHay.includes(lt)) score += 2;
+        });
+        if (wantsElem && item.levels.includes('elem')) score += 4;
+        if (wantsHours && item.kind === 'hour') score += 8;
+        if (wantsNew && (item.badges.includes('신규') || item.badges.includes('중점'))) score += 6;
+        if (wantsOrg && item.id === 'fact-org') score += 15;
+        if (item.kind === 'fact') score += 3;
+        return { ...item, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+      // Deduplicate by code+body similarity and pick top 5 sources
+      const sources = [];
+      const seenTitles = new Set();
+      for (const item of scored) {
+        if (seenTitles.has(item.title)) continue;
+        seenTitles.add(item.title);
+        sources.push(item);
+        if (sources.length >= 5) break;
+      }
+
+      // Synthesize a structured NotebookLM-style answer
+      let synthesis = '';
+      let bullets = [];
+      let followUps = [];
+
+      if (sources.length === 0) {
+        synthesis = `문서 128쪽 전체에서 「${escapeHtml(q)}」와 직접 일치하는 항목을 찾지 못했습니다. 다른 키워드(예: 학교자율시간, 사회정서교육, 기초학력, SEM119, 조직개편)로 다시 질문해 보세요.`;
+        followUps = [
+          '초등 학교자율시간 편성 기준은?',
+          '필수·권장 교육과정 시수 정리해줘',
+          '2027년 초등 신규 사업 알려줘'
+        ];
+      } else {
+        const top = sources[0];
+        if (wantsHours && sources.some(s => s.kind === 'hour')) {
+          const hourItems = sources.filter(s => s.kind === 'hour');
+          synthesis = `『2027 서울교육 주요업무(안)』에 명시된 주요 교육과정 필수·권장 시수 및 의무교육 기준을 정리했습니다.`;
+          bullets = hourItems.map(h => ({
+            text: `${h.title}: ${h.body}`,
+            code: h.code,
+            ref: h.ref
+          }));
+          followUps = ['초등 학교자율시간 편성 기준은?', '교권보호 SEM119 지원 내용은?', '학교업무 경감 지원 내용은?'];
+        } else {
+          synthesis = `문서에서 확인된 핵심 답변입니다. ${top.body}`;
+          bullets = sources.slice(0, 4).map(s => ({
+            text: `${s.title} — ${s.body}`,
+            code: s.code,
+            ref: s.ref
+          }));
+          followUps = [
+            wantsElem ? '초등 관련 신규·중점 과제 더 보기' : '초등학교 기준 적용 내용 알려줘',
+            '관련 담당부서와 조직개편 내용 보기',
+            '필수·권장 시수 기준 함께 확인하기'
+          ];
+        }
+      }
+
+      state.qaThread.unshift({
+        id: 'qa-' + Date.now(),
+        query: q,
+        tokens: baseTokens,
+        synthesis,
+        bullets,
+        sources,
+        followUps
+      });
+      renderQaThread();
+    }
+
+    function renderQaThread() {
+      const container = document.getElementById('qaThreadContainer');
+      const list = document.getElementById('qaThreadList');
+      if (state.qaThread.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      list.innerHTML = state.qaThread.map(entry => `
+        <article class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-5">
+          <div class="flex items-start gap-3 pb-4 border-b border-[#EAE4D8]">
+            <div class="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B6FB6] flex items-center justify-center shrink-0">
+              <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1">
+              <div class="text-xs font-bold text-[#3B6FB6]">내 질문</div>
+              <div class="text-base font-extrabold text-[#1A2B49] mt-0.5">${escapeHtml(entry.query)}</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#5C8D4A]">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 근거 기반 핵심 요약
+            </div>
+            <p class="text-sm sm:text-base text-[#1A2B49] leading-relaxed font-medium">
+              ${highlightText(entry.synthesis, entry.tokens)}
+            </p>
+            ${entry.bullets.length ? `
+              <ul class="space-y-2 pt-1">
+                ${entry.bullets.map(b => `
+                  <li class="flex items-start gap-2.5 text-sm text-[#374151] bg-[#FBF9F5] rounded-xl p-3 border border-[#EAE4D8]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#3B6FB6] mt-2 shrink-0"></span>
+                    <div class="flex-1 leading-relaxed">
+                      ${highlightText(b.text, entry.tokens)}
+                      ${b.code ? `<button type="button" onclick="openTaskModal('${b.code}')" class="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold hover:bg-[#DBEAFE] transition">${escapeHtml(b.ref)} 보기</button>` : `<span class="ml-1.5 inline-block px-2 py-0.5 rounded-md bg-[#F4F0E8] text-[#52607A] text-[11px] font-bold">${escapeHtml(b.ref)}</span>`}
+                    </div>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
+          </div>
+
+          ${entry.sources.length ? `
+            <div class="pt-3 border-t border-[#EAE4D8] space-y-2.5">
+              <div class="text-xs font-bold text-[#52607A] flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> 근거 원문 카드 (${entry.sources.length}건)
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${entry.sources.map(s => `
+                  <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-3.5 flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-[#EAE4D8] text-[#1A2B49]">${escapeHtml(s.ref)}</span>
+                        <span class="text-[11px] text-[#52607A] truncate max-w-[160px]">${escapeHtml(s.dept)}</span>
+                      </div>
+                      <div class="text-xs font-bold text-[#1A2B49] mb-1">${escapeHtml(s.title)}</div>
+                      <p class="text-xs text-[#52607A] leading-relaxed line-clamp-3">${highlightText(s.body, entry.tokens)}</p>
+                    </div>
+                    ${s.code ? `
+                      <div class="flex items-center justify-between pt-2 border-t border-[#EAE4D8]/80">
+                        <button type="button" onclick="openTaskModal('${s.code}')" class="text-xs font-bold text-[#3B6FB6] hover:underline">상세 보기</button>
+                        <button type="button" onclick="addTaskToPlanner('${s.code}')" class="text-xs font-bold text-[#5C8D4A] hover:underline">+ 업무계획에 담기</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-[#52607A]">이어서 물어보기:</span>
+            ${entry.followUps.map(fq => `
+              <button type="button" onclick="askFromChip('${escapeHtml(fq)}')" class="px-3 py-1 rounded-full bg-[#F4F0E8] hover:bg-[#EAE4D8] text-xs font-semibold text-[#1A2B49] transition">
+                ${escapeHtml(fq)}
+              </button>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function askFromChip(q) {
+      const input = document.getElementById('qaInput');
+      input.value = q;
+      document.getElementById('qaClearBtn').classList.remove('hidden');
+      runNotebookQA(q);
+    }
+
+    // ==================== CURRICULUM TAB ====================
+    const LEVEL_LABELS = { elem: '초등학교', all: '전체 학교급', kinder: '유치원', mid: '중학교', high: '고등학교', special: '특수학교' };
+
+    function renderCurriculum() {
+      const lvl = state.curriculumLevel;
+      const box = document.getElementById('elemCheckpointsBox');
+      box.classList.toggle('hidden', lvl !== 'elem' && lvl !== 'all');
+
+      const filteredHours = MANDATORY_HOURS.filter(h => lvl === 'all' || h.levels.includes(lvl));
+      const checkedCount = filteredHours.filter(h => state.hoursChecked[h.name]).length;
+      document.getElementById('hoursCheckProgress').textContent = `반영 ${checkedCount} / ${filteredHours.length}`;
+
+      const tbody = document.getElementById('hoursTableBody');
+      tbody.innerHTML = filteredHours.map(h => {
+        const isChecked = !!state.hoursChecked[h.name];
+        return `
+          <tr class="hover:bg-[#FBF9F5] transition ${isChecked ? 'bg-[#F7FBF6]' : ''}">
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHourCheck('${escapeHtml(h.name)}')"
+                class="w-4 h-4 rounded accent-[#5C8D4A] cursor-pointer" aria-label="${escapeHtml(h.name)} 반영 여부" />
+            </td>
+            <td class="py-3 px-3 font-bold text-[#1A2B49]">${escapeHtml(h.name)}</td>
+            <td class="py-3 px-3 text-xs text-[#52607A]">${escapeHtml(h.target)}</td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF6EC] text-[#3F6B31] font-bold text-xs">${escapeHtml(h.hours)}</span>
+            </td>
+            <td class="py-3 px-3 text-xs text-[#52607A] leading-relaxed">${escapeHtml(h.desc)}</td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="openTaskModal('${h.code}')" class="text-xs font-bold text-[#3B6FB6] hover:underline whitespace-nowrap">${h.code} →</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const matchingTasks = TASKS.filter(t => lvl === 'all' ? (t.badges.includes('신규') || t.badges.includes('중점')) : t.levels.includes(lvl));
+      document.getElementById('curriculumTasksHeading').textContent = `${LEVEL_LABELS[lvl]} 관련 주요업무 과제`;
+      document.getElementById('curriculumTasksCount').textContent = `${matchingTasks.length}건`;
+
+      const grid = document.getElementById('curriculumCardsGrid');
+      grid.innerHTML = matchingTasks.map(t => renderTaskCard(t)).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleHourCheck(name) {
+      state.hoursChecked[name] = !state.hoursChecked[name];
+      saveHoursChecked();
+      renderCurriculum();
+    }
+
+    // ==================== TASK CARD & EXPLORER ====================
+    function renderTaskCard(t) {
+      const d = getDirInfo(t.dir);
+      const inPlan = state.planner.some(p => p.code === t.code);
+      return `
+        <article class="card-friendly bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg text-white" style="background-color:${d.color}">${t.code}</span>
+              <div class="flex flex-wrap gap-1">
+                ${t.badges.map(badgeHtml).join('')}
+                <span class="text-[11px] font-medium text-[#52607A] px-2 py-0.5 rounded-full bg-[#F4F0E8] tabular-nums">${t.page}쪽</span>
+              </div>
+            </div>
+            <h4 class="text-base font-extrabold text-[#1A2B49] leading-snug cursor-pointer hover:text-[#3B6FB6]" onclick="openTaskModal('${t.code}')">${escapeHtml(t.title)}</h4>
+            <p class="text-xs text-[#52607A] mt-2 leading-relaxed line-clamp-2">${escapeHtml(t.goals[0] || '')}</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-[#EAE4D8] flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-[#52607A] truncate">${escapeHtml(t.dept)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openTaskModal('${t.code}')" class="px-2.5 py-1.5 rounded-lg bg-[#F4F0E8] text-[#1A2B49] text-xs font-bold hover:bg-[#EAE4D8] transition">상세</button>
+              <button onclick="addTaskToPlanner('${t.code}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${inPlan ? 'bg-[#EEF6EC] text-[#5C8D4A]' : 'bg-[#1A2B49] text-white hover:bg-[#263C63]'}">
+                ${inPlan ? '담김 ✓' : '+ 담기'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function populateDeptFilter() {
+      const deptSet = new Set();
+      TASKS.forEach(t => {
+        t.dept.split(',').forEach(part => {
+          const clean = part.replace(/\(협조:.*?\)/g, '').trim();
+          if (clean) deptSet.add(clean);
+        });
+      });
+      const select = document.getElementById('deptFilter');
+      Array.from(deptSet).sort((a, b) => a.localeCompare(b, 'ko')).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderExplorer() {
+      const { direction, badge, dept, query } = state.explorer;
+      const q = query.trim().toLowerCase();
+      const filtered = TASKS.filter(t => {
+        if (direction !== 'all' && t.dir !== direction) return false;
+        if (badge === 'elem' && !t.levels.includes('elem')) return false;
+        if (badge !== 'all' && badge !== 'elem' && !t.badges.includes(badge)) return false;
+        if (dept !== 'all' && !t.dept.includes(dept)) return false;
+        if (q) {
+          const hay = [t.code, t.title, t.unit, t.dept, t.pledge, ...t.goals, ...t.subs.map(s => s.title + ' ' + s.detail)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('explorerResultCount').textContent = `검색 결과 ${filtered.length}건`;
+      const grid = document.getElementById('explorerGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-[#EAE4D8] p-10 text-center">
+            <p class="text-base font-bold text-[#1A2B49]">조건에 맞는 세부실천과제가 없습니다.</p>
+            <p class="text-xs text-[#52607A] mt-1">검색어를 줄이거나 필터 초기화를 눌러보세요.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(t => renderTaskCard(t)).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== MODAL ====================
+    function openTaskModal(code) {
+      const task = TASKS.find(t => t.code === code);
+      if (!task) return;
+      state.currentModalCode = code;
+      const d = getDirInfo(task.dir);
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg text-white" style="background-color:${d.color}">${task.code}</span>
+        <span class="text-xs font-bold text-[#52607A]">${escapeHtml(task.unit)}</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#1A2B49] font-semibold">${task.page}쪽</span>
+        ${task.pledge !== '-' ? `<span class="text-xs px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-semibold">공약 ${escapeHtml(task.pledge)}</span>` : ''}
+        ${task.badges.map(badgeHtml).join('')}
+      `;
+      document.getElementById('modalTitle').textContent = task.title;
+      document.getElementById('modalDept').textContent = `담당부서: ${task.dept}`;
+
+      const body = document.getElementById('modalBody');
+      body.innerHTML = `
+        <div class="bg-[#FBF9F5] rounded-2xl p-4 border border-[#EAE4D8]">
+          <div class="text-xs font-bold text-[#52607A] mb-2">과제 목표</div>
+          <ul class="space-y-1.5">
+            ${task.goals.map(g => `<li class="flex items-start gap-2 text-[#1A2B49] font-medium"><span class="text-[#3B6FB6] mt-0.5">●</span><span>${escapeHtml(g)}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-[#52607A]">2027년 추진과제 및 세부 내용</div>
+          ${task.subs.map(s => `
+            <div class="rounded-2xl border border-[#EAE4D8] p-4 bg-white">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-extrabold text-[#1A2B49]">${escapeHtml(s.title)}</span>
+                ${s.badge ? badgeHtml(s.badge) : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-[#52607A] leading-relaxed">${escapeHtml(s.detail)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const dialog = document.getElementById('taskModalDialog');
+      if (dialog && dialog.resetPosition) dialog.resetPosition();
+      const modal = document.getElementById('taskModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById('taskModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.currentModalCode = null;
+    }
+
+    // ==================== PLANNER ====================
+    function updatePlannerBadge() {
+      document.getElementById('plannerCountBadge').textContent = state.planner.length;
+    }
+
+    function addTaskToPlanner(code) {
+      const task = TASKS.find(t => t.code === code);
+      if (!task) return;
+      if (state.planner.some(p => p.code === code)) {
+        showToast('이미 업무계획서에 담긴 과제입니다.');
+        return;
+      }
+      state.planner.unshift({
+        id: 'plan-' + Date.now(),
+        code: task.code,
+        title: task.title,
+        dept: '교육과정부 / 담당부서',
+        period: '1학기(3~7월)',
+        owner: '담당 교사',
+        status: '계획중',
+        memo: task.goals[0] || ''
+      });
+      savePlanner();
+      renderPlanner();
+      renderExplorer();
+      renderCurriculum();
+      showToast(`[${task.code}] 과제를 내 업무계획서에 담았습니다.`);
+    }
+
+    function renderPlanner() {
+      updatePlannerBadge();
+      const total = state.planner.length;
+      const prep = state.planner.filter(p => p.period.includes('신학기')).length;
+      const doing = state.planner.filter(p => p.status === '추진중').length;
+      const done = state.planner.filter(p => p.status === '완료').length;
+
+      document.getElementById('planStatTotal').textContent = total + '건';
+      document.getElementById('planStatPrep').textContent = prep + '건';
+      document.getElementById('planStatDoing').textContent = doing + '건';
+      document.getElementById('planStatDone').textContent = done + '건';
+
+      const list = document.getElementById('plannerList');
+      if (total === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-3xl border border-[#EAE4D8] p-10 text-center">
+            <p class="text-base font-bold text-[#1A2B49]">아직 담긴 업무계획 항목이 없습니다.</p>
+            <p class="text-xs text-[#52607A] mt-1">질문·검색이나 71대 과제에서 '+ 담기'를 눌러 시작해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.planner.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-5 shadow-sm print-break space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#1A2B49] text-white text-xs font-extrabold">${escapeHtml(item.code || '자체')}</span>
+              <h4 class="font-extrabold text-base text-[#1A2B49]">${escapeHtml(item.title)}</h4>
+            </div>
+            <button onclick="removePlanItem(${idx})" class="self-end sm:self-auto text-xs font-semibold text-[#DC2626] hover:underline no-print">삭제</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-[#52607A] mb-1">학교 내 담당부서</label>
+              <input type="text" value="${escapeHtml(item.dept)}" onchange="updatePlanField(${idx}, 'dept', this.value)"
+                class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#52607A] mb-1">추진 시기</label>
+              <select onchange="updatePlanField(${idx}, 'period', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]">
+                ${['신학기 준비(1~2월)', '1학기(3~7월)', '2학기(8~12월)', '연중 상시'].map(p => `<option value="${p}" ${item.period === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#52607A] mb-1">진행 상태</label>
+              <select onchange="updatePlanField(${idx}, 'status', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]">
+                ${['계획중', '추진중', '완료'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="text-xs">
+            <label class="block font-bold text-[#52607A] mb-1">실행 메모</label>
+            <input type="text" value="${escapeHtml(item.memo)}" onchange="updatePlanField(${idx}, 'memo', this.value)"
+              placeholder="학년 협의·예산·연수 등 세부 실행 계획" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePlanField(idx, field, value) {
+      if (!state.planner[idx]) return;
+      state.planner[idx][field] = value;
+      savePlanner();
+      renderPlanner();
+    }
+
+    function removePlanItem(idx) {
+      state.planner.splice(idx, 1);
+      savePlanner();
+      renderPlanner();
+      renderExplorer();
+      renderCurriculum();
+      showToast('업무계획 항목을 삭제했습니다.');
+    }
+
+    function exportPlannerCsv() {
+      const rows = [['과제번호', '사업명', '학교담당부서', '추진시기', '진행상태', '실행메모']];
+      state.planner.forEach(p => {
+        rows.push([p.code || '자체', p.title, p.dept, p.period, p.status, p.memo]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2027_서울교육_업무계획서.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('업무계획서를 CSV 파일로 저장했습니다.');
+    }
+
+    // ==================== GLOSSARY, ORG CHART & CHARTS ====================
+    function renderOrgChart() {
+      const grid = document.getElementById('orgChartGrid');
+      grid.innerHTML = ORG_CHART.map(grp => `
+        <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-4 space-y-2.5">
+          <div class="flex items-center justify-between pb-2 border-b border-[#EAE4D8]">
+            <h4 class="font-extrabold text-sm text-[#1A2B49]">${escapeHtml(grp.group)}</h4>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background-color:${grp.color}">${escapeHtml(grp.subtitle)}</span>
+          </div>
+          <div class="space-y-2">
+            ${grp.depts.map(d => `
+              <div class="p-2.5 rounded-xl bg-white border ${d.isNew ? 'border-[#FED7AA] bg-[#FFFDF9]' : 'border-[#EAE4D8]'}">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-bold text-[#1A2B49]">${escapeHtml(d.name)}</span>
+                  ${d.isNew ? '<span class="badge-focus text-[10px] font-extrabold px-1.5 py-0.2 rounded-full shrink-0">신설</span>' : ''}
+                </div>
+                <div class="text-[11px] text-[#52607A] mt-1 leading-snug">${escapeHtml(d.teams)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGlossary() {
+      const { group, query } = state.glossary;
+      const q = query.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(g => {
+        if (group !== 'all' && g.group !== group) return false;
+        if (q && !(g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const grid = document.getElementById('glossaryGrid');
+      grid.innerHTML = filtered.map(g => {
+        const refCode = g.ref.split('·')[0].trim();
+        return `
+          <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-[#EAE4D8] text-[#734F8A]">${escapeHtml(g.group)}</span>
+                <button onclick="openTaskModal('${escapeHtml(refCode)}')" class="text-[11px] font-bold text-[#3B6FB6] hover:underline">${escapeHtml(g.ref)} →</button>
+              </div>
+              <h4 class="font-extrabold text-sm text-[#1A2B49]">${escapeHtml(g.term)}</h4>
+              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">${escapeHtml(g.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const sCtx = document.getElementById('studentChart');
+      if (sCtx) {
+        new Chart(sCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['초등학교 (322,736명)', '고등학교 (197,359명)', '중학교 (193,744명)', '유치원 (58,791명)', '특수·기타 (7,836명)'],
+            datasets: [{
+              data: [322736, 197359, 193744, 58791, 7836],
+              backgroundColor: ['#5C8D4A', '#4A7BB7', '#E87D44', '#C65884', '#734F8A'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'right', labels: { font: { family: 'Noto Sans KR', size: 11 }, boxWidth: 12 } }
+            }
+          }
+        });
+      }
+      const pCtx = document.getElementById('policyChart');
+      if (pCtx) {
+        new Chart(pCtx, {
+          type: 'bar',
+          data: {
+            labels: POLICY_DIRECTIONS.map(d => d.id + ' ' + d.name.slice(0, 6) + '..'),
+            datasets: [{
+              label: '세부실천과제 수',
+              data: POLICY_DIRECTIONS.map(d => d.count),
+              backgroundColor: POLICY_DIRECTIONS.map(d => d.color),
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { stepSize: 4, font: { family: 'Noto Sans KR' } } },
+              x: { ticks: { font: { family: 'Noto Sans KR', size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== EVENT BINDING & INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      CORPUS = buildSearchCorpus();
+      populateDeptFilter();
+      renderCurriculum();
+      renderExplorer();
+      renderPlanner();
+      renderOrgChart();
+      renderGlossary();
+
+      // Nav tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+          if (window.innerWidth < 768) document.getElementById('mainNav').classList.add('hidden');
+        });
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mainNav').classList.toggle('hidden');
+      });
+
+      // Home Q&A Form
+      const qaInput = document.getElementById('qaInput');
+      const qaClearBtn = document.getElementById('qaClearBtn');
+      qaInput.addEventListener('input', () => {
+        qaClearBtn.classList.toggle('hidden', !qaInput.value.trim());
+      });
+      qaClearBtn.addEventListener('click', () => {
+        qaInput.value = '';
+        qaClearBtn.classList.add('hidden');
+        qaInput.focus();
+      });
+      document.getElementById('qaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (qaInput.value.trim()) runNotebookQA(qaInput.value);
+      });
+      document.getElementById('quickSearchBtn').addEventListener('click', () => {
+        const q = qaInput.value.trim();
+        state.explorer.query = q;
+        document.getElementById('searchInput').value = q;
+        renderExplorer();
+        switchTab('explorer');
+      });
+      document.querySelectorAll('.qa-chip').forEach(chip => {
+        chip.addEventListener('click', () => askFromChip(chip.dataset.q));
+      });
+      document.getElementById('clearQaThreadBtn').addEventListener('click', () => {
+        state.qaThread = [];
+        renderQaThread();
+      });
+
+      // Curriculum level filter
+      document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.curriculumLevel = btn.dataset.level;
+          document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderCurriculum();
+        });
+      });
+
+      // Explorer filters
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.explorer.query = e.target.value;
+        renderExplorer();
+      });
+      document.getElementById('deptFilter').addEventListener('change', e => {
+        state.explorer.dept = e.target.value;
+        renderExplorer();
+      });
+      document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.explorer.badge = btn.dataset.badge;
+          document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderExplorer();
+        });
+      });
+      document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.explorer.direction = btn.dataset.dir;
+          document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderExplorer();
+        });
+      });
+      document.getElementById('resetExplorerBtn').addEventListener('click', () => {
+        state.explorer = { direction: 'all', badge: 'all', dept: 'all', query: '' };
+        document.getElementById('searchInput').value = '';
+        document.getElementById('deptFilter').value = 'all';
+        document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.badge === 'all'));
+        document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === 'all'));
+        renderExplorer();
+      });
+
+      // Modal events
+      document.getElementById('closeModalBtn').addEventListener('click', closeTaskModal);
+      document.getElementById('taskModal').addEventListener('click', e => { if (e.target.id === 'taskModal') closeTaskModal(); });
+      document.getElementById('modalAddPlanBtn').addEventListener('click', () => {
+        if (state.currentModalCode) addTaskToPlanner(state.currentModalCode);
+      });
+
+      // Custom plan modal
+      const customModal = document.getElementById('customPlanModal');
+      document.getElementById('addCustomPlanBtn').addEventListener('click', () => {
+        const cd = document.getElementById('customModalDialog');
+        if (cd && cd.resetPosition) cd.resetPosition();
+        customModal.classList.remove('hidden');
+        customModal.classList.add('flex');
+      });
+      const closeCustom = () => {
+        customModal.classList.add('hidden');
+        customModal.classList.remove('flex');
+      };
+      document.getElementById('closeCustomModalBtn').addEventListener('click', closeCustom);
+      document.getElementById('cancelCustomBtn').addEventListener('click', closeCustom);
+      document.getElementById('customPlanForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.planner.unshift({
+          id: 'custom-' + Date.now(),
+          code: '자체',
+          title: document.getElementById('customTitle').value.trim(),
+          dept: document.getElementById('customDept').value.trim() || '교육과정부',
+          period: document.getElementById('customPeriod').value,
+          owner: '담당 교사',
+          status: '계획중',
+          memo: document.getElementById('customMemo').value.trim()
+        });
+        savePlanner();
+        renderPlanner();
+        document.getElementById('customPlanForm').reset();
+        closeCustom();
+        showToast('새 업무계획 항목을 추가했습니다.');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportPlannerCsv);
+      document.getElementById('printPlanBtn').addEventListener('click', () => window.print());
+
+      // Glossary filters
+      document.getElementById('glossarySearch').addEventListener('input', e => {
+        state.glossary.query = e.target.value;
+        renderGlossary();
+      });
+      document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.glossary.group = btn.dataset.g;
+          document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderGlossary();
+        });
+      });
+
+
+    function makeModalDraggable(dialogId, headerId) {
+      const dialog = document.getElementById(dialogId);
+      const header = document.getElementById(headerId);
+      if (!dialog || !header) return;
+      let dragging = false, startX = 0, startY = 0, curX = 0, curY = 0, baseX = 0, baseY = 0;
+
+      dialog.resetPosition = () => {
+        curX = 0; curY = 0; baseX = 0; baseY = 0;
+        dialog.style.transform = 'translate3d(0px, 0px, 0px)';
+      };
+
+      header.addEventListener('pointerdown', e => {
+        if (e.target.closest('button, a, input, select, textarea')) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        baseX = curX;
+        baseY = curY;
+        header.setPointerCapture(e.pointerId);
+      });
+
+      header.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const maxDx = window.innerWidth * 0.45;
+        const maxDy = window.innerHeight * 0.42;
+        curX = Math.max(-maxDx, Math.min(maxDx, baseX + (e.clientX - startX)));
+        curY = Math.max(-maxDy, Math.min(maxDy, baseY + (e.clientY - startY)));
+        dialog.style.transform = `translate3d(${curX}px, ${curY}px, 0px)`;
+      });
+
+      const stopDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        try { header.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      header.addEventListener('pointerup', stopDrag);
+      header.addEventListener('pointercancel', stopDrag);
+    }
+
+      makeModalDraggable('taskModalDialog', 'taskModalHeader');
+      makeModalDraggable('customModalDialog', 'customModalHeader');
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeTaskModal();
+          closeCustom();
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
