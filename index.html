@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2027 서울교육 주요업무 | 초등 교육과정·업무계획 스마트 포털</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -85,6 +85,12 @@
       .bento-card, .fade-in-up { transition: none; animation: none; }
       .bento-card:hover { transform: none; }
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    @media (max-width: 640px) {
+      input[type="text"], select, textarea { font-size: 16px !important; }
+    }
     @media print {
       header, nav, .no-print { display: none !important; }
       body { background: #FFFFFF !important; }
@@ -92,7 +98,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col overflow-x-hidden pb-20 md:pb-0">
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E8E2D5]">
@@ -112,10 +118,8 @@
             </div>
           </button>
           <div class="flex items-center gap-1.5 md:hidden">
-            <button id="fontToggleBtnMobile" class="p-2 rounded-xl border border-[#E8E2D5] text-[#172540] text-xs font-bold" title="글자 크기 전환">가+</button>
-            <button id="mobileMenuBtn" class="p-2 rounded-xl border border-[#E8E2D5] text-[#172540]" aria-label="메뉴 열기">
-              <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
+            <button id="fontToggleBtnMobile" class="px-2.5 py-1.5 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] text-[#172540] text-xs font-bold active:scale-95 transition" title="글자 크기 전환">가+ 큰글씨</button>
+            <button id="mobileMenuBtn" class="hidden" aria-hidden="true"></button>
           </div>
         </div>
 
@@ -153,18 +157,18 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
 
     <!-- ==================== TAB 1: HOME (BENTO NOTEBOOK & UNIFIED SEARCH) ==================== -->
     <section id="view-home" class="space-y-8">
       <!-- Aurora Hero Search & NotebookLM Q&A Hub -->
-      <div class="hero-aurora rounded-3xl border border-[#E8E2D5] p-6 sm:p-10 shadow-sm relative">
+      <div class="hero-aurora rounded-2xl sm:rounded-3xl border border-[#E8E2D5] p-4 sm:p-10 shadow-sm relative">
         <div class="max-w-3xl mx-auto text-center space-y-3 mb-7">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#E8E2D5] text-[#2F66B0] text-xs font-bold shadow-sm">
             <span class="w-2 h-2 rounded-full bg-[#5C8D4A] animate-pulse"></span>
-            문서 128쪽 내장형 스마트 노트북 · 단축키 <kbd class="px-1.5 py-0.2 rounded bg-[#F2EEE6] text-[#172540] text-[10px]">/</kbd> 검색
+            문서 128쪽 내장형 스마트 노트북 <span class="hidden sm:inline">· 단축키 <kbd class="px-1.5 py-0.2 rounded bg-[#F2EEE6] text-[#172540] text-[10px]">/</kbd> 검색</span>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#172540] tracking-tight leading-snug">
+          <h2 class="text-xl sm:text-4xl font-extrabold text-[#172540] tracking-tight leading-snug">
             2027 서울교육 주요업무, 무엇이든 물어보세요
           </h2>
           <p class="text-sm sm:text-base text-[#51607A] leading-relaxed">
@@ -197,7 +201,7 @@
           </form>
 
           <!-- Instant Live Preview Dropdown -->
-          <div id="liveSuggestBox" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-2 space-y-1"></div>
+          <div id="liveSuggestBox" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-2 space-y-1 max-h-[55vh] overflow-y-auto"></div>
         </div>
 
         <!-- Friendly Starter Questions -->
@@ -205,23 +209,23 @@
           <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#51607A] mb-2.5">
             <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-[#E87D44]"></i> 자주 묻는 질문으로 바로 시작해 보세요
           </div>
-          <div class="flex flex-wrap justify-center gap-2" id="starterQuestions">
-            <button type="button" data-q="초등 학교자율시간 편성 기준과 인성차차는 어떻게 되나요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+          <div class="flex flex-nowrap sm:flex-wrap sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1" id="starterQuestions">
+            <button type="button" data-q="초등 학교자율시간 편성 기준과 인성차차는 어떻게 되나요?" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               초등 학교자율시간·인성차차 기준
             </button>
-            <button type="button" data-q="필수·권장 교육과정 시수(사회정서, 보건, 독도, 생태, 통일) 정리해줘" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+            <button type="button" data-q="필수·권장 교육과정 시수(사회정서, 보건, 독도, 생태, 통일) 정리해줘" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               필수·권장 교육과정 시수 총정리
             </button>
-            <button type="button" data-q="2027년 초등학교 신규 및 중점 사업에는 무엇이 있나요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+            <button type="button" data-q="2027년 초등학교 신규 및 중점 사업에는 무엇이 있나요?" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               2027 초등 신규·중점 사업
             </button>
-            <button type="button" data-q="초1·2 학급당 학생 수 감축과 기초학력 지원 내용은?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+            <button type="button" data-q="초1·2 학급당 학생 수 감축과 기초학력 지원 내용은?" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               초1·2 학급당 인원·기초학력 지원
             </button>
-            <button type="button" data-q="교권보호 SEM119와 학교업무 경감 지원 내용은 무엇인가요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+            <button type="button" data-q="교권보호 SEM119와 학교업무 경감 지원 내용은 무엇인가요?" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               교권보호 SEM119·업무 경감
             </button>
-            <button type="button" data-q="2027년 1월 조직개편으로 신설된 부서는 어디인가요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
+            <button type="button" data-q="2027년 1월 조직개편으로 신설된 부서는 어디인가요?" class="qa-chip shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               2027.1.1. 조직개편 신설 부서
             </button>
           </div>
@@ -305,7 +309,7 @@
           </div>
           <span class="text-xs text-[#51607A]">시기를 클릭하면 해당 시기의 핵심 준비 과제를 보여드립니다</span>
         </div>
-        <div class="flex flex-wrap gap-2" id="timelineTabs"></div>
+        <div class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1" id="timelineTabs"></div>
         <div id="timelineDetailCard" class="rounded-2xl bg-[#F8F6F1] border border-[#E8E2D5] p-4"></div>
       </div>
 
@@ -389,7 +393,8 @@
           </div>
           <span id="hoursCheckProgress" class="px-3 py-1 rounded-full bg-[#EEF6EC] text-[#3F6B31] text-xs font-bold tabular-nums">반영 0 / 0</span>
         </div>
-        <div class="overflow-x-auto">
+        <div id="hoursMobileList" class="md:hidden space-y-2.5"></div>
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b-2 border-[#E8E2D5] text-xs font-bold text-[#51607A] bg-[#F8F6F1]">
@@ -449,13 +454,13 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-1" id="directionFilterGroup">
-          <button data-dir="all" class="pill-btn active px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (71)</button>
-          <button data-dir="01" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">01 미래형 전인교육 (14)</button>
-          <button data-dir="02" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">02 책임교육 (14)</button>
-          <button data-dir="03" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">03 민주시민교육 (13)</button>
-          <button data-dir="04" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">04 교육복지 (14)</button>
-          <button data-dir="05" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">05 안전·평화 공동체 (16)</button>
+        <div class="flex flex-nowrap sm:flex-wrap gap-2 pt-1 overflow-x-auto no-scrollbar pb-1" id="directionFilterGroup">
+          <button data-dir="all" class="shrink-0 pill-btn active px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (71)</button>
+          <button data-dir="01" class="shrink-0 pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">01 미래형 전인교육 (14)</button>
+          <button data-dir="02" class="shrink-0 pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">02 책임교육 (14)</button>
+          <button data-dir="03" class="shrink-0 pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">03 민주시민교육 (13)</button>
+          <button data-dir="04" class="shrink-0 pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">04 교육복지 (14)</button>
+          <button data-dir="05" class="shrink-0 pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">05 안전·평화 공동체 (16)</button>
         </div>
       </div>
 
@@ -558,20 +563,20 @@
             <input id="glossarySearch" type="text" placeholder="용어 또는 뜻 검색..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] text-sm" />
           </div>
         </div>
-        <div class="flex flex-wrap gap-1.5" id="glossaryGroupFilter">
-          <button data-g="all" class="pill-btn active px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (57)</button>
-          <button data-g="A-Z" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">A–Z</button>
-          <button data-g="ㄱ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄱ</button>
-          <button data-g="ㄴ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄴ</button>
-          <button data-g="ㄷ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄷ</button>
-          <button data-g="ㅁ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅁ</button>
-          <button data-g="ㅅ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅅ</button>
-          <button data-g="ㅇ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅇ</button>
-          <button data-g="ㅈ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅈ</button>
-          <button data-g="ㅊ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅊ</button>
-          <button data-g="ㅋ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅋ</button>
-          <button data-g="ㅌ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅌ</button>
-          <button data-g="ㅎ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅎ</button>
+        <div class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1" id="glossaryGroupFilter">
+          <button data-g="all" class="shrink-0 pill-btn active px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (57)</button>
+          <button data-g="A-Z" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">A–Z</button>
+          <button data-g="ㄱ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄱ</button>
+          <button data-g="ㄴ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄴ</button>
+          <button data-g="ㄷ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄷ</button>
+          <button data-g="ㅁ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅁ</button>
+          <button data-g="ㅅ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅅ</button>
+          <button data-g="ㅇ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅇ</button>
+          <button data-g="ㅈ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅈ</button>
+          <button data-g="ㅊ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅊ</button>
+          <button data-g="ㅋ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅋ</button>
+          <button data-g="ㅌ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅌ</button>
+          <button data-g="ㅎ" class="shrink-0 pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅎ</button>
         </div>
         <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -586,8 +591,8 @@
   </footer>
 
   <!-- Draggable Task Detail Modal -->
-  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div id="taskModalDialog" class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-[#E8E2D5] overflow-hidden">
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="taskModalDialog" class="bg-white rounded-t-3xl sm:rounded-3xl max-w-3xl w-full max-h-[90vh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-[#E8E2D5] overflow-hidden pb-safe">
       <div id="taskModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#E8E2D5] flex items-start justify-between gap-4 bg-[#F8F6F1] cursor-move select-none">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1" id="modalMeta"></div>
@@ -611,8 +616,8 @@
   </div>
 
   <!-- Draggable Custom Plan Item Modal -->
-  <div id="customPlanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
-    <div id="customModalDialog" class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-[#E8E2D5] overflow-hidden">
+  <div id="customPlanModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div id="customModalDialog" class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full shadow-2xl border border-[#E8E2D5] overflow-hidden pb-safe">
       <div id="customModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#E8E2D5] flex items-center justify-between bg-[#F8F6F1] cursor-move select-none">
         <h3 id="customModalTitle" class="text-lg font-extrabold text-[#172540]">새 업무계획 항목 추가</h3>
         <button id="closeCustomModalBtn" class="p-1.5 rounded-xl hover:bg-[#E8E2D5] text-[#51607A]" aria-label="창 닫기">
@@ -651,8 +656,37 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8E2D5] pb-safe no-print" aria-label="모바일 하단 메뉴">
+    <div class="grid grid-cols-5 h-16">
+      <button type="button" data-tab="home" class="mobile-nav-btn active flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold text-[#2F66B0]">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>질문·검색</span>
+      </button>
+      <button type="button" data-tab="curriculum" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#51607A]">
+        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        <span>교육과정</span>
+      </button>
+      <button type="button" data-tab="explorer" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#51607A]">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span>71과제</span>
+      </button>
+      <button type="button" data-tab="planner" class="mobile-nav-btn relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#51607A]">
+        <div class="relative">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span id="mobilePlannerBadge" class="absolute -top-1.5 -right-2.5 px-1.5 py-0.2 text-[10px] rounded-full bg-[#E87D44] text-white font-bold tabular-nums">0</span>
+        </div>
+        <span>계획서</span>
+      </button>
+      <button type="button" data-tab="glossary" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#51607A]">
+        <i data-lucide="building-2" class="w-5 h-5"></i>
+        <span>용어·조직</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#172540] text-white text-sm font-semibold shadow-lg"></div>
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#172540] text-white text-sm font-semibold shadow-lg text-center sm:text-left"></div>
 
   <script>
     const POLICY_DIRECTIONS = [
@@ -1592,6 +1626,14 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-[#2F66B0]', isActive);
+        btn.classList.toggle('font-extrabold', isActive);
+        btn.classList.toggle('text-[#51607A]', !isActive);
+        btn.classList.toggle('font-semibold', !isActive);
+      });
       if (tabName === 'glossary' && !chartsRendered) {
         setTimeout(() => { renderCharts(); chartsRendered = true; }, 40);
       }
@@ -1617,7 +1659,7 @@
         const active = state.timelineId === t.id;
         return `
           <button type="button" onclick="selectTimeline('${t.id}')"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${active ? 'text-white shadow-sm' : 'bg-[#F8F6F1] text-[#172540] border-[#E8E2D5] hover:bg-[#F2EEE6]'}"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${active ? 'text-white shadow-sm' : 'bg-[#F8F6F1] text-[#172540] border-[#E8E2D5] hover:bg-[#F2EEE6]'}"
             style="${active ? `background-color:${t.color};border-color:${t.color}` : ''}">
             ${escapeHtml(t.label)}
           </button>
@@ -1994,6 +2036,29 @@
       const checkedCount = filteredHours.filter(h => state.hoursChecked[h.name]).length;
       document.getElementById('hoursCheckProgress').textContent = `반영 ${checkedCount} / ${filteredHours.length}`;
 
+      const mobileHours = document.getElementById('hoursMobileList');
+      if (mobileHours) {
+        mobileHours.innerHTML = filteredHours.map(h => {
+          const isChecked = !!state.hoursChecked[h.name];
+          return `
+            <div class="rounded-2xl border ${isChecked ? 'border-[#A7D39C] bg-[#F7FBF6]' : 'border-[#E8E2D5] bg-[#F8F6F1]'} p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHourCheck('${escapeHtml(h.name)}')"
+                    class="w-5 h-5 rounded accent-[#5C8D4A] shrink-0" />
+                  <span class="font-extrabold text-sm text-[#172540]">${escapeHtml(h.name)}</span>
+                </label>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#EEF6EC] text-[#3F6B31] font-bold text-[11px] shrink-0">${escapeHtml(h.hours)}</span>
+              </div>
+              <div class="text-xs text-[#51607A] leading-relaxed pl-7">${escapeHtml(h.desc)}</div>
+              <div class="flex items-center justify-between pl-7 pt-0.5">
+                <span class="text-[11px] text-[#8C97AB]">${escapeHtml(h.target)}</span>
+                <button onclick="openTaskModal('${h.code}')" class="text-xs font-bold text-[#2F66B0]">${h.code} 상세 →</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
       const tbody = document.getElementById('hoursTableBody');
       tbody.innerHTML = filteredHours.map(h => {
         const isChecked = !!state.hoursChecked[h.name];
@@ -2111,6 +2176,7 @@
       };
 
       header.addEventListener('pointerdown', e => {
+        if (window.innerWidth < 640) return;
         if (e.target.closest('button, a, input, select, textarea')) return;
         dragging = true;
         startX = e.clientX;
@@ -2192,6 +2258,8 @@
     // ==================== PLANNER (LIST & KANBAN) ====================
     function updatePlannerBadge() {
       document.getElementById('plannerCountBadge').textContent = state.planner.length;
+      const mb = document.getElementById('mobilePlannerBadge');
+      if (mb) mb.textContent = state.planner.length;
     }
 
     function addTaskToPlanner(code) {
@@ -2399,7 +2467,7 @@
               borderWidth: 2, borderColor: '#FFFFFF'
             }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { family: 'Noto Sans KR', size: 11 }, boxWidth: 12 } } } }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: window.innerWidth < 640 ? 'bottom' : 'right', labels: { font: { family: 'Noto Sans KR', size: 11 }, boxWidth: 12 } } } }
         });
       }
       const pCtx = document.getElementById('policyChart');
@@ -2437,10 +2505,9 @@
       document.getElementById('fontToggleBtn').addEventListener('click', toggleLargeFont);
       document.getElementById('fontToggleBtnMobile').addEventListener('click', toggleLargeFont);
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           switchTab(btn.dataset.tab);
-          if (window.innerWidth < 768) document.getElementById('mainNav').classList.add('hidden');
         });
       });
 
