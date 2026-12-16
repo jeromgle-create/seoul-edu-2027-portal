@@ -145,13 +145,13 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold text-[#2F66B0]">서울특별시교육청 주요업무(안)</span>
-                <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-[#F2EEE6] text-[#51607A] font-medium">우선시행본 · 128쪽</span>
+                <span class="hidden xl:inline-block text-[11px] px-2 py-0.5 rounded-full bg-[#F2EEE6] text-[#51607A] font-medium whitespace-nowrap">우선시행본 · 128쪽</span>
               </div>
               <h1 class="text-base sm:text-lg font-extrabold text-[#172540] leading-tight">서울교육 스마트 노트북 &amp; 업무 포털</h1>
             </div>
           </button>
           <div class="flex items-center gap-1.5 md:hidden">
-            <button id="aiSettingsBtnMobile" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold active:scale-95 transition flex items-center gap-1" title="AI 설정 (API 키)">
+            <button id="aiSettingsBtnMobile" type="button" onclick="openAiSettings()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-bold active:scale-95 transition flex items-center gap-1" title="AI 설정 (API 키)">
               <span class="ai-status-dot w-2 h-2 rounded-full bg-slate-400"></span>
               <span>AI</span>
             </button>
@@ -161,30 +161,30 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <nav id="mainNav" class="hidden md:flex flex-wrap items-center gap-1" aria-label="주 메뉴">
-            <button data-tab="home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+          <nav id="mainNav" class="hidden md:flex items-center gap-0.5 lg:gap-1 whitespace-nowrap" aria-label="주 메뉴">
+            <button data-tab="home" class="nav-btn active px-2.5 lg:px-3 py-2 whitespace-nowrap rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
               <i data-lucide="sparkles" class="w-4 h-4"></i> 질문·검색
             </button>
-            <button data-tab="curriculum" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+            <button data-tab="curriculum" class="nav-btn px-2.5 lg:px-3 py-2 whitespace-nowrap rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
               <i data-lucide="book-open-check" class="w-4 h-4"></i> 초등 교육과정
             </button>
-            <button data-tab="explorer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+            <button data-tab="explorer" class="nav-btn px-2.5 lg:px-3 py-2 whitespace-nowrap rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
               <i data-lucide="compass" class="w-4 h-4"></i> 71대 과제
             </button>
-            <button data-tab="planner" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+            <button data-tab="planner" class="nav-btn px-2.5 lg:px-3 py-2 whitespace-nowrap rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
               <i data-lucide="clipboard-list" class="w-4 h-4"></i> 업무계획서
               <span id="plannerCountBadge" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#E87D44] text-white tabular-nums">0</span>
             </button>
-            <button data-tab="glossary" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+            <button data-tab="glossary" class="nav-btn px-2.5 lg:px-3 py-2 whitespace-nowrap rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
               <i data-lucide="building-2" class="w-4 h-4"></i> 용어·조직도
             </button>
           </nav>
-          <button id="aiSettingsBtn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition shadow-xs" title="Gemini API 키 설정">
+          <button id="aiSettingsBtn" type="button" onclick="openAiSettings()" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 whitespace-nowrap shrink-0 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition shadow-xs" title="Gemini API 키 설정">
             <span class="ai-status-dot w-2 h-2 rounded-full bg-slate-400"></span>
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-blue-600"></i>
             <span id="aiSettingsBtnLabel">AI 설정</span>
           </button>
-          <button id="fontToggleBtn" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] hover:bg-[#F2EEE6] text-xs font-bold text-[#172540] transition" title="큰 글씨 모드 전환">
+          <button id="fontToggleBtn" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 whitespace-nowrap shrink-0 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] hover:bg-[#F2EEE6] text-xs font-bold text-[#172540] transition" title="큰 글씨 모드 전환">
             <i data-lucide="type" class="w-3.5 h-3.5"></i> <span>큰글씨</span>
           </button>
         </div>
@@ -1735,6 +1735,39 @@
       });
       const lbl = document.getElementById('aiSettingsBtnLabel');
       if (lbl) lbl.textContent = connected ? 'AI 연결됨' : 'AI 설정';
+      const mobBtn = document.getElementById('aiSettingsBtnMobile');
+      if (mobBtn) {
+        mobBtn.classList.toggle('border-emerald-300', connected);
+        mobBtn.classList.toggle('bg-emerald-50', connected);
+      }
+      const deskBtn = document.getElementById('aiSettingsBtn');
+      if (deskBtn) {
+        deskBtn.classList.toggle('border-emerald-300', connected);
+        deskBtn.classList.toggle('bg-emerald-50/60', connected);
+      }
+    }
+
+    function openAiSettings() {
+      const aiModal = document.getElementById('aiSettingsModal');
+      if (!aiModal) return;
+      const dlg = document.getElementById('aiSettingsDialog');
+      if (dlg && dlg.resetPosition) dlg.resetPosition();
+      const keyInp = document.getElementById('geminiKeyInput');
+      const modSel = document.getElementById('geminiModelSelect');
+      const testBox = document.getElementById('aiTestResult');
+      if (keyInp) keyInp.value = state.geminiApiKey || '';
+      if (modSel) modSel.value = state.geminiModel || 'gemini-2.5-flash';
+      if (testBox) testBox.classList.add('hidden');
+      aiModal.classList.remove('hidden');
+      aiModal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAiSettings() {
+      const aiModal = document.getElementById('aiSettingsModal');
+      if (!aiModal) return;
+      aiModal.classList.add('hidden');
+      aiModal.classList.remove('flex');
     }
 
     function diagnoseGeminiError(err) {
@@ -1819,6 +1852,71 @@ ${contextText || '직접 일치하는 근거가 부족합니다.'}`;
       const answerText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
       if (!answerText) throw new Error('빈 응답이 반환되었습니다.');
       return answerText;
+    }
+
+    function saveQaHistory() {
+      try { localStorage.setItem(QA_HISTORY_KEY, JSON.stringify(state.qaHistory)); } catch (e) {}
+      updateQaHistoryBtn();
+    }
+
+    function updateQaHistoryBtn() {
+      const btn = document.getElementById('qaHistoryBtn');
+      if (!btn) return;
+      btn.classList.toggle('hidden', state.qaHistory.length === 0);
+    }
+
+    function addQaHistory(query) {
+      const q = query.trim();
+      if (!q) return;
+      state.qaHistory = [q, ...state.qaHistory.filter(item => item !== q)].slice(0, 12);
+      saveQaHistory();
+    }
+
+    function removeQaHistoryItem(idx, e) {
+      if (e) e.stopPropagation();
+      state.qaHistory.splice(idx, 1);
+      saveQaHistory();
+      renderQaHistoryDropdown();
+    }
+
+    function clearQaHistory(e) {
+      if (e) e.stopPropagation();
+      state.qaHistory = [];
+      saveQaHistory();
+      document.getElementById('liveSuggestBox').classList.add('hidden');
+      showToast('최근 질문 기록을 모두 삭제했습니다.');
+    }
+
+    function renderQaHistoryDropdown() {
+      const box = document.getElementById('liveSuggestBox');
+      if (state.qaHistory.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-100">
+          <span class="text-[11px] font-extrabold text-slate-500 flex items-center gap-1">
+            <i data-lucide="history" class="w-3.5 h-3.5 text-blue-600"></i> 최근 질문한 내용 (${state.qaHistory.length})
+          </span>
+          <button type="button" onclick="clearQaHistory(event)" class="text-[11px] font-bold text-slate-400 hover:text-red-500 transition">전체 삭제</button>
+        </div>
+        <div class="divide-y divide-slate-50">
+          ${state.qaHistory.map((hq, idx) => `
+            <div onclick="askFromChip('${escapeHtml(hq.replace(/'/g, ''))}')"
+              class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2 cursor-pointer transition group">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${escapeHtml(hq)}</span>
+              </div>
+              <button type="button" onclick="removeQaHistoryItem(${idx}, event)" class="p-1 rounded-lg text-slate-300 hover:text-red-500 hover:bg-red-50 shrink-0" aria-label="기록 삭제">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      box.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     }
 
     function savePlanner() {
@@ -3024,20 +3122,6 @@ ${contextText || '직접 일치하는 근거가 부족합니다.'}`;
 
       updateAiStatusUI();
       const aiModal = document.getElementById('aiSettingsModal');
-      const openAiSettings = () => {
-        const dlg = document.getElementById('aiSettingsDialog');
-        if (dlg && dlg.resetPosition) dlg.resetPosition();
-        document.getElementById('geminiKeyInput').value = state.geminiApiKey || '';
-        document.getElementById('geminiModelSelect').value = state.geminiModel || 'gemini-2.5-flash';
-        aiModal.classList.remove('hidden');
-        aiModal.classList.add('flex');
-      };
-      const closeAiSettings = () => {
-        aiModal.classList.add('hidden');
-        aiModal.classList.remove('flex');
-      };
-      document.getElementById('aiSettingsBtn').addEventListener('click', openAiSettings);
-      document.getElementById('aiSettingsBtnMobile').addEventListener('click', openAiSettings);
       document.getElementById('closeAiSettingsBtn').addEventListener('click', closeAiSettings);
       document.getElementById('cancelAiSettingsBtn').addEventListener('click', closeAiSettings);
       aiModal.addEventListener('click', e => { if (e.target.id === 'aiSettingsModal') closeAiSettings(); });
@@ -3060,8 +3144,15 @@ ${contextText || '직접 일치하는 근거가 부족합니다.'}`;
             contents: [{ parts: [{ text: '안녕하세요. 한 단어로만 답하세요: 연결됨' }] }],
             generationConfig: { maxOutputTokens: 16 }
           });
+          state.geminiApiKey = key;
+          state.geminiModel = model;
+          try {
+            localStorage.setItem(GEMINI_KEY_STORAGE, key);
+            localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+          } catch (err) {}
+          updateAiStatusUI();
           testBox.className = 'rounded-xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700';
-          testBox.textContent = `✅ 연결 성공! (${model}) 이제 아래 '저장하기'를 누르면 Gemini AI 답변을 바로 사용할 수 있습니다.`;
+          testBox.textContent = `✅ 연결 성공 및 자동 저장 완료! (${model}) 이제 바로 Gemini AI 답변을 사용할 수 있습니다.`;
         } catch (err) {
           testBox.className = 'rounded-xl p-3 text-xs font-semibold bg-red-50 border border-red-200 text-red-700';
           testBox.textContent = '❌ 연결 실패: ' + diagnoseGeminiError(err);
