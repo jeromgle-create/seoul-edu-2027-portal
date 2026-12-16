@@ -1798,18 +1798,62 @@
       return safe;
     }
 
+    async function discoverActiveGeminiModel(apiKey) {
+      try {
+        const listRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          headers: { 'x-goog-api-key': apiKey }
+        });
+        if (!listRes.ok) return null;
+        const listData = await listRes.json();
+        const models = (listData.models || []).filter(m =>
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent') &&
+          /gemini/i.test(m.name || '')
+        );
+        const preferred = models.find(m => /flash/i.test(m.name) && !/8b|lite/i.test(m.name))
+          || models.find(m => /flash/i.test(m.name))
+          || models[0];
+        return preferred ? preferred.name.replace(/^models\//, '') : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function sendGeminiRequest(model, rawKey, payload) {
       const apiKey = (rawKey || '').trim();
-      const nativeUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const res = await fetch(nativeUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify(payload)
-      });
+      const tryNative = async (mName) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mName)}:generateContent`;
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(payload)
+        });
+      };
+
+      let res = await tryNative(model);
       if (res.ok) return res.json();
+
+      // Auto-fallback on 404 (model ID mismatch)
+      if (res.status === 404) {
+        const fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(m => m !== model);
+        for (const fb of fallbacks) {
+          res = await tryNative(fb);
+          if (res.ok) {
+            state.geminiModel = fb;
+            try { localStorage.setItem(GEMINI_MODEL_STORAGE, fb); } catch (e) {}
+            return res.json();
+          }
+        }
+        const discovered = await discoverActiveGeminiModel(apiKey);
+        if (discovered) {
+          res = await tryNative(discovered);
+          if (res.ok) {
+            state.geminiModel = discovered;
+            try { localStorage.setItem(GEMINI_MODEL_STORAGE, discovered); } catch (e) {}
+            return res.json();
+          }
+        }
+      }
 
       // If AQ. key is bound to Vertex AI Express Mode, retry Vertex Express endpoint on 401/403
       if (apiKey.startsWith('AQ.') && (res.status === 401 || res.status === 403)) {
