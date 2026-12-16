@@ -12,19 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #FBF9F5;
+      --bg-canvas: #F8F6F1;
       --bg-surface: #FFFFFF;
-      --bg-soft: #F4F0E8;
-      --text-primary: #1A2B49;
-      --text-secondary: #52607A;
-      --border-subtle: #EAE4D8;
-      --accent-navy: #1A2B49;
-      --accent-blue: #3B6FB6;
-      --p1: #E87D44;
-      --p2: #5C8D4A;
-      --p3: #4A7BB7;
-      --p4: #C65884;
-      --p5: #734F8A;
+      --bg-soft: #F2EEE6;
+      --text-primary: #172540;
+      --text-secondary: #51607A;
+      --border-subtle: #E8E2D5;
+      --accent-navy: #172540;
+      --accent-blue: #2F66B0;
     }
     html { scroll-behavior: smooth; }
     body {
@@ -33,12 +28,23 @@
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
     }
+    body.large-text { font-size: 17px; }
+    body.large-text .text-xs { font-size: 0.84rem; }
+    body.large-text .text-sm { font-size: 0.96rem; }
     h1, h2, h3, h4, button, .keep-all { word-break: keep-all; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .hero-aurora {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(232, 125, 68, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(74, 123, 183, 0.12), transparent 42%),
+        radial-gradient(circle at 52% 95%, rgba(92, 141, 74, 0.09), transparent 45%),
+        #FFFFFF;
+    }
     .nav-btn.active {
       background-color: var(--accent-navy);
       color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(26, 43, 73, 0.16);
+      box-shadow: 0 4px 12px rgba(23, 37, 64, 0.18);
     }
     .pill-btn.active {
       background-color: var(--accent-navy);
@@ -48,27 +54,36 @@
     .badge-new { background-color: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
     .badge-focus { background-color: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
     .badge-expand { background-color: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
-    .card-friendly {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+    .bento-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .card-friendly:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(26, 43, 73, 0.07);
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(23, 37, 64, 0.08);
+      border-color: #D5CCB9;
     }
     mark.hl {
       background-color: #FEF08A;
-      color: #1A2B49;
-      padding: 0 2px;
-      border-radius: 3px;
-      font-weight: 600;
+      color: #172540;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.25s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid #3B6FB6;
+      outline: 2px solid #2F66B0;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
-      .card-friendly { transition: none; }
-      .card-friendly:hover { transform: none; }
+      .bento-card, .fade-in-up { transition: none; animation: none; }
+      .bento-card:hover { transform: none; }
     }
     @media print {
       header, nav, .no-print { display: none !important; }
@@ -80,45 +95,53 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#EAE4D8]">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E8E2D5]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 gap-3">
         <div class="flex items-center justify-between">
           <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group">
-            <div class="w-10 h-10 rounded-2xl bg-[#1A2B49] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-sm group-hover:bg-[#263C63] transition">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#172540] to-[#2F66B0] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-sm group-hover:scale-105 transition">
               2027
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-[#3B6FB6]">서울특별시교육청 주요업무(안)</span>
-                <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#52607A] font-medium">우선시행본 · 128쪽</span>
+                <span class="text-[11px] font-bold text-[#2F66B0]">서울특별시교육청 주요업무(안)</span>
+                <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-[#F2EEE6] text-[#51607A] font-medium">우선시행본 · 128쪽</span>
               </div>
-              <h1 class="text-base sm:text-lg font-extrabold text-[#1A2B49] leading-tight">서울교육 스마트 노트북 &amp; 업무 포털</h1>
+              <h1 class="text-base sm:text-lg font-extrabold text-[#172540] leading-tight">서울교육 스마트 노트북 &amp; 업무 포털</h1>
             </div>
           </button>
-          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl border border-[#EAE4D8] text-[#1A2B49]" aria-label="메뉴 열기">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+          <div class="flex items-center gap-1.5 md:hidden">
+            <button id="fontToggleBtnMobile" class="p-2 rounded-xl border border-[#E8E2D5] text-[#172540] text-xs font-bold" title="글자 크기 전환">가+</button>
+            <button id="mobileMenuBtn" class="p-2 rounded-xl border border-[#E8E2D5] text-[#172540]" aria-label="메뉴 열기">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
         </div>
 
-        <nav id="mainNav" class="hidden md:flex flex-wrap items-center gap-1.5" aria-label="주 메뉴">
-          <button data-tab="home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> 질문·검색
+        <div class="flex items-center gap-2">
+          <nav id="mainNav" class="hidden md:flex flex-wrap items-center gap-1" aria-label="주 메뉴">
+            <button data-tab="home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> 질문·검색
+            </button>
+            <button data-tab="curriculum" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+              <i data-lucide="book-open-check" class="w-4 h-4"></i> 초등 교육과정
+            </button>
+            <button data-tab="explorer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-4 h-4"></i> 71대 과제
+            </button>
+            <button data-tab="planner" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+              <i data-lucide="clipboard-list" class="w-4 h-4"></i> 업무계획서
+              <span id="plannerCountBadge" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#E87D44] text-white tabular-nums">0</span>
+            </button>
+            <button data-tab="glossary" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition flex items-center gap-1.5">
+              <i data-lucide="building-2" class="w-4 h-4"></i> 용어·조직도
+            </button>
+          </nav>
+          <button id="fontToggleBtn" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] hover:bg-[#F2EEE6] text-xs font-bold text-[#172540] transition" title="큰 글씨 모드 전환">
+            <i data-lucide="type" class="w-3.5 h-3.5"></i> <span>큰글씨</span>
           </button>
-          <button data-tab="curriculum" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
-            <i data-lucide="book-open-check" class="w-4 h-4"></i> 초등 교육과정
-          </button>
-          <button data-tab="explorer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
-            <i data-lucide="compass" class="w-4 h-4"></i> 71대 과제
-          </button>
-          <button data-tab="planner" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
-            <i data-lucide="clipboard-list" class="w-4 h-4"></i> 업무계획서
-            <span id="plannerCountBadge" class="ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-[#E87D44] text-white tabular-nums">0</span>
-          </button>
-          <button data-tab="glossary" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition flex items-center gap-1.5">
-            <i data-lucide="building-2" class="w-4 h-4"></i> 용어·조직도
-          </button>
-        </nav>
+        </div>
       </div>
     </div>
     <div class="h-1 w-full grid grid-cols-5">
@@ -132,68 +155,73 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-    <!-- ==================== TAB 1: HOME (UNIFIED SEARCH & NOTEBOOK Q&A) ==================== -->
+    <!-- ==================== TAB 1: HOME (BENTO NOTEBOOK & UNIFIED SEARCH) ==================== -->
     <section id="view-home" class="space-y-8">
-      <!-- Friendly Hero Search & NotebookLM Q&A Hub -->
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 sm:p-10 shadow-sm relative overflow-hidden">
-        <div class="max-w-3xl mx-auto text-center space-y-3 mb-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold">
-            <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
-            문서 128쪽 내장형 스마트 노트북 · 초등 업무·교육과정 중심
+      <!-- Aurora Hero Search & NotebookLM Q&A Hub -->
+      <div class="hero-aurora rounded-3xl border border-[#E8E2D5] p-6 sm:p-10 shadow-sm relative">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#E8E2D5] text-[#2F66B0] text-xs font-bold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#5C8D4A] animate-pulse"></span>
+            문서 128쪽 내장형 스마트 노트북 · 단축키 <kbd class="px-1.5 py-0.2 rounded bg-[#F2EEE6] text-[#172540] text-[10px]">/</kbd> 검색
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1A2B49] leading-snug">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#172540] tracking-tight leading-snug">
             2027 서울교육 주요업무, 무엇이든 물어보세요
           </h2>
-          <p class="text-sm sm:text-base text-[#52607A] leading-relaxed">
-            복잡한 128쪽 PDF를 뒤지지 않아도 됩니다. 궁금한 내용을 질문하면 문서 속 정확한 근거와 쪽번호를 찾아 바로 정리해 드립니다.
+          <p class="text-sm sm:text-base text-[#51607A] leading-relaxed">
+            궁금한 내용을 입력하면 128쪽 문서에서 정확한 근거와 쪽번호를 찾아 <strong class="text-[#172540]">노트북 스타일 요약 답변</strong>을 바로 제시합니다.
           </p>
         </div>
 
-        <!-- Unified Search / Question Input -->
-        <form id="qaForm" class="max-w-3xl mx-auto">
-          <div class="flex flex-col sm:flex-row gap-2.5 p-2 rounded-2xl bg-[#FBF9F5] border-2 border-[#DFD8CA] focus-within:border-[#3B6FB6] transition shadow-sm">
-            <div class="flex items-center gap-2.5 flex-1 px-2">
-              <i data-lucide="search" class="w-5 h-5 text-[#3B6FB6] shrink-0"></i>
-              <input id="qaInput" type="text" autocomplete="off"
-                placeholder="예: 초등 학교자율시간 편성 기준은? / 사회정서교육 몇 차시인가요? / 2027 신설 부서는?"
-                class="w-full py-2.5 bg-transparent text-sm sm:text-base text-[#1A2B49] placeholder-[#8C97AB] focus:outline-none" />
-              <button type="button" id="qaClearBtn" class="hidden p-1.5 rounded-lg text-[#8C97AB] hover:text-[#1A2B49] hover:bg-[#EAE4D8]/60" aria-label="입력 지우기">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
+        <!-- Unified Search / Question Input with Live Instant Suggestions -->
+        <div class="max-w-3xl mx-auto relative">
+          <form id="qaForm">
+            <div class="flex flex-col sm:flex-row gap-2 p-2 rounded-2xl bg-white border-2 border-[#DCD4C4] focus-within:border-[#2F66B0] focus-within:shadow-md transition shadow-sm">
+              <div class="flex items-center gap-2.5 flex-1 px-2.5">
+                <i data-lucide="search" class="w-5 h-5 text-[#2F66B0] shrink-0"></i>
+                <input id="qaInput" type="text" autocomplete="off"
+                  placeholder="예: 초등 학교자율시간 편성 기준은? / 사회정서교육 몇 차시? / 2027 신설 부서"
+                  class="w-full py-2.5 bg-transparent text-sm sm:text-base text-[#172540] placeholder-[#8C97AB] focus:outline-none" />
+                <button type="button" id="qaClearBtn" class="hidden p-1.5 rounded-lg text-[#8C97AB] hover:text-[#172540] hover:bg-[#F2EEE6]" aria-label="입력 지우기">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button type="submit" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#172540] text-white text-sm font-bold hover:bg-[#24385E] transition flex items-center justify-center gap-1.5 shadow-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 답변 보기
+                </button>
+                <button type="button" id="quickSearchBtn" class="px-4 py-2.5 rounded-xl bg-[#F8F6F1] border border-[#E8E2D5] text-[#172540] text-sm font-semibold hover:bg-[#F2EEE6] transition">
+                  과제 검색
+                </button>
+              </div>
             </div>
-            <div class="flex gap-2 shrink-0">
-              <button type="submit" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center justify-center gap-1.5">
-                <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 답변 보기
-              </button>
-              <button type="button" id="quickSearchBtn" class="px-4 py-2.5 rounded-xl bg-white border border-[#EAE4D8] text-[#1A2B49] text-sm font-semibold hover:bg-[#F4F0E8] transition">
-                과제 검색
-              </button>
-            </div>
-          </div>
-        </form>
+          </form>
+
+          <!-- Instant Live Preview Dropdown -->
+          <div id="liveSuggestBox" class="hidden absolute left-0 right-0 top-full mt-2 z-30 bg-white rounded-2xl border border-[#E8E2D5] shadow-xl p-2 space-y-1"></div>
+        </div>
 
         <!-- Friendly Starter Questions -->
-        <div class="max-w-3xl mx-auto mt-4">
-          <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#52607A] mb-2.5">
+        <div class="max-w-3xl mx-auto mt-5">
+          <div class="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#51607A] mb-2.5">
             <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-[#E87D44]"></i> 자주 묻는 질문으로 바로 시작해 보세요
           </div>
           <div class="flex flex-wrap justify-center gap-2" id="starterQuestions">
-            <button type="button" data-q="초등 학교자율시간 편성 기준과 인성차차는 어떻게 되나요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="초등 학교자율시간 편성 기준과 인성차차는 어떻게 되나요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               초등 학교자율시간·인성차차 기준
             </button>
-            <button type="button" data-q="필수·권장 교육과정 시수(사회정서, 보건, 독도, 생태, 통일) 정리해줘" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="필수·권장 교육과정 시수(사회정서, 보건, 독도, 생태, 통일) 정리해줘" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               필수·권장 교육과정 시수 총정리
             </button>
-            <button type="button" data-q="2027년 초등학교 신규 및 중점 사업에는 무엇이 있나요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="2027년 초등학교 신규 및 중점 사업에는 무엇이 있나요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               2027 초등 신규·중점 사업
             </button>
-            <button type="button" data-q="초1·2 학급당 학생 수 감축과 기초학력 지원 내용은?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="초1·2 학급당 학생 수 감축과 기초학력 지원 내용은?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               초1·2 학급당 인원·기초학력 지원
             </button>
-            <button type="button" data-q="교권보호 SEM119와 학교업무 경감 지원 내용은 무엇인가요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="교권보호 SEM119와 학교업무 경감 지원 내용은 무엇인가요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               교권보호 SEM119·업무 경감
             </button>
-            <button type="button" data-q="2027년 1월 조직개편으로 신설된 부서는 어디인가요?" class="qa-chip px-3 py-1.5 rounded-full bg-[#FBF9F5] border border-[#EAE4D8] text-xs font-medium text-[#1A2B49] hover:border-[#3B6FB6] hover:bg-[#EFF6FF] transition">
+            <button type="button" data-q="2027년 1월 조직개편으로 신설된 부서는 어디인가요?" class="qa-chip px-3.5 py-1.5 rounded-full bg-white border border-[#E8E2D5] text-xs font-semibold text-[#172540] hover:border-[#2F66B0] hover:bg-[#EFF6FF] transition shadow-xs">
               2027.1.1. 조직개편 신설 부서
             </button>
           </div>
@@ -201,79 +229,92 @@
       </div>
 
       <!-- NotebookLM-style Answer Thread Area -->
-      <div id="qaThreadContainer" class="hidden space-y-5">
+      <div id="qaThreadContainer" class="hidden space-y-5 fade-in-up">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#3B6FB6]"></span>
-            <h3 class="text-base font-extrabold text-[#1A2B49]">문서 기반 스마트 답변</h3>
-            <span class="text-xs text-[#52607A]">인용 배지를 누르면 해당 과제 상세 내용을 바로 확인합니다</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#2F66B0]"></span>
+            <h3 class="text-base font-extrabold text-[#172540]">문서 기반 스마트 답변 노트</h3>
+            <span class="text-xs text-[#51607A] hidden sm:inline">인용 배지를 누르면 해당 과제 상세 내용을 바로 확인합니다</span>
           </div>
-          <button id="clearQaThreadBtn" class="text-xs font-semibold text-[#52607A] hover:text-[#DC2626] px-2.5 py-1 rounded-lg hover:bg-white transition">
+          <button id="clearQaThreadBtn" class="text-xs font-semibold text-[#51607A] hover:text-[#DC2626] px-3 py-1.5 rounded-xl bg-white border border-[#E8E2D5] transition">
             대화 지우기
           </button>
         </div>
         <div id="qaThreadList" class="space-y-5"></div>
       </div>
 
-      <!-- Friendly 4 Quick Paths (Uncluttered Landing Grid) -->
+      <!-- Bento Quick Paths -->
       <div>
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold text-[#1A2B49]">초등학교 업무·교육과정 빠른 길잡이</h3>
-          <span class="text-xs text-[#52607A]">모두를 위한 기본교육 · 행복한 협력교육</span>
+          <h3 class="text-lg font-extrabold text-[#172540]">초등학교 업무·교육과정 빠른 길잡이</h3>
+          <span class="text-xs font-semibold text-[#51607A]">모두를 위한 기본교육 · 행복한 협력교육</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <button onclick="switchTab('curriculum')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+          <button onclick="switchTab('curriculum')" class="bento-card text-left bg-white rounded-3xl border border-[#E8E2D5] p-5 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-[#EEF6EC] text-[#5C8D4A] flex items-center justify-center mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#EEF6EC] text-[#5C8D4A] flex items-center justify-center mb-3.5">
                 <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
               </div>
-              <h4 class="font-bold text-base text-[#1A2B49]">초등 시수·교육과정</h4>
-              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">사회정서 17차시, 보건 16차시 등 필수 시수 체크리스트와 학교자율시간·전환기 기준</p>
+              <h4 class="font-extrabold text-base text-[#172540]">초등 시수·교육과정</h4>
+              <p class="text-xs text-[#51607A] mt-1.5 leading-relaxed">학년군별 맞춤 안내, 사회정서 17차시·보건 16차시 필수 시수 체크리스트</p>
             </div>
             <span class="mt-4 text-xs font-bold text-[#5C8D4A] flex items-center gap-1">바로 확인하기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </button>
 
-          <button onclick="openElemNewFocus()" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+          <button onclick="openElemNewFocus()" class="bento-card text-left bg-white rounded-3xl border border-[#E8E2D5] p-5 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-[#FFF3EB] text-[#E87D44] flex items-center justify-center mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#FFF3EB] text-[#E87D44] flex items-center justify-center mb-3.5">
                 <i data-lucide="sparkles" class="w-5 h-5"></i>
               </div>
-              <h4 class="font-bold text-base text-[#1A2B49]">2027 신규·중점 과제</h4>
-              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">내년에 새로 도입되거나 확대되는 초등 연계 핵심 사업만 모아서 보기</p>
+              <h4 class="font-extrabold text-base text-[#172540]">2027 신규·중점 과제</h4>
+              <p class="text-xs text-[#51607A] mt-1.5 leading-relaxed">내년에 새로 도입되거나 확대되는 초등 연계 핵심 사업만 모아서 보기</p>
             </div>
             <span class="mt-4 text-xs font-bold text-[#E87D44] flex items-center gap-1">과제 모아보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </button>
 
-          <button onclick="switchTab('planner')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+          <button onclick="switchTab('planner')" class="bento-card text-left bg-white rounded-3xl border border-[#E8E2D5] p-5 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#4A7BB7] flex items-center justify-center mb-3">
-                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+              <div class="w-11 h-11 rounded-2xl bg-[#EFF6FF] text-[#4A7BB7] flex items-center justify-center mb-3.5">
+                <i data-lucide="kanban" class="w-5 h-5"></i>
               </div>
-              <h4 class="font-bold text-base text-[#1A2B49]">내 업무계획서 빌더</h4>
-              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">우리 학교·학년 필요 과제를 담아 담당 부서·시기를 정리하고 CSV·인쇄로 출력</p>
+              <h4 class="font-extrabold text-base text-[#172540]">내 업무계획서 빌더</h4>
+              <p class="text-xs text-[#51607A] mt-1.5 leading-relaxed">리스트·칸반 보드로 부서와 시기를 정리하고 CSV·인쇄용으로 저장</p>
             </div>
             <span class="mt-4 text-xs font-bold text-[#4A7BB7] flex items-center gap-1">계획서 열기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </button>
 
-          <button onclick="switchTab('glossary')" class="card-friendly text-left bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+          <button onclick="switchTab('glossary')" class="bento-card text-left bg-white rounded-3xl border border-[#E8E2D5] p-5 flex flex-col justify-between">
             <div>
-              <div class="w-10 h-10 rounded-xl bg-[#F5EFF8] text-[#734F8A] flex items-center justify-center mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#F5EFF8] text-[#734F8A] flex items-center justify-center mb-3.5">
                 <i data-lucide="book-a" class="w-5 h-5"></i>
               </div>
-              <h4 class="font-bold text-base text-[#1A2B49]">정책 용어 57선 · 조직도</h4>
-              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">인성차차·개념탐독·SEM119 등 낯선 용어 풀이와 2027.1.1. 신설 3과 안내</p>
+              <h4 class="font-extrabold text-base text-[#172540]">정책 용어 57선 · 조직도</h4>
+              <p class="text-xs text-[#51607A] mt-1.5 leading-relaxed">인성차차·개념탐독·SEM119 등 용어 풀이와 2027.1.1. 신설 3과 안내</p>
             </div>
             <span class="mt-4 text-xs font-bold text-[#734F8A] flex items-center gap-1">사전·조직도 보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </button>
         </div>
       </div>
 
-      <!-- Compact Vision & Stats Strip (Clean, Low-Clutter) -->
-      <div class="bg-white rounded-2xl border border-[#EAE4D8] p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#EAE4D8]">
+      <!-- Interactive 2027 Monthly Academic & Work-Plan Roadmap -->
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold text-[#3B6FB6]">2027 서울교육 비전 및 3대 지표 (p.12~13)</span>
-            <h3 class="text-xl font-extrabold text-[#1A2B49] mt-0.5">모두를 위한 기본교육 · 행복한 협력교육</h3>
+            <span class="text-xs font-bold text-[#E87D44]">한눈에 보는 2027 학사·업무 캘린더</span>
+            <h3 class="text-lg font-extrabold text-[#172540]">시기별 주요 일정 타임라인</h3>
+          </div>
+          <span class="text-xs text-[#51607A]">시기를 클릭하면 해당 시기의 핵심 준비 과제를 보여드립니다</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="timelineTabs"></div>
+        <div id="timelineDetailCard" class="rounded-2xl bg-[#F8F6F1] border border-[#E8E2D5] p-4"></div>
+      </div>
+
+      <!-- Compact Vision & Stats Strip -->
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E8E2D5]">
+          <div>
+            <span class="text-xs font-bold text-[#2F66B0]">2027 서울교육 비전 및 3대 지표 (p.12~13)</span>
+            <h3 class="text-xl font-extrabold text-[#172540] mt-0.5">모두를 위한 기본교육 · 행복한 협력교육</h3>
           </div>
           <div class="flex flex-wrap gap-2">
             <span class="px-3 py-1.5 rounded-xl bg-[#FFF7ED] text-[#C2410C] text-xs font-bold">01 시작은 촘촘하게</span>
@@ -283,20 +324,20 @@
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5">
           <div>
-            <div class="text-xs text-[#52607A] font-medium">서울 전체 학교 (초등학교)</div>
-            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">2,092<span class="text-xs font-semibold ml-0.5">교</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 609교)</span></div>
+            <div class="text-xs text-[#51607A] font-medium">서울 전체 학교 (초등학교)</div>
+            <div class="text-xl font-extrabold text-[#172540] tabular-nums mt-0.5">2,092<span class="text-xs font-semibold ml-0.5">교</span> <span class="text-xs font-semibold text-[#2F66B0]">(초 609교)</span></div>
           </div>
           <div>
-            <div class="text-xs text-[#52607A] font-medium">전체 학생 (초등학생)</div>
-            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">780,466<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 322,736명)</span></div>
+            <div class="text-xs text-[#51607A] font-medium">전체 학생 (초등학생)</div>
+            <div class="text-xl font-extrabold text-[#172540] tabular-nums mt-0.5">780,466<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#2F66B0]">(초 322,736명)</span></div>
           </div>
           <div>
-            <div class="text-xs text-[#52607A] font-medium">전체 교원 (초등 교원)</div>
-            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">70,816<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#3B6FB6]">(초 26,112명)</span></div>
+            <div class="text-xs text-[#51607A] font-medium">전체 교원 (초등 교원)</div>
+            <div class="text-xl font-extrabold text-[#172540] tabular-nums mt-0.5">70,816<span class="text-xs font-semibold ml-0.5">명</span> <span class="text-xs font-semibold text-[#2F66B0]">(초 26,112명)</span></div>
           </div>
           <div>
-            <div class="text-xs text-[#52607A] font-medium">2027.1.1. 개편 본청 조직</div>
-            <div class="text-xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">1실 3국 18과 <span class="text-xs font-semibold text-[#DC2626]">(신설 3과)</span></div>
+            <div class="text-xs text-[#51607A] font-medium">2027.1.1. 개편 본청 조직</div>
+            <div class="text-xl font-extrabold text-[#172540] tabular-nums mt-0.5">1실 3국 18과 <span class="text-xs font-semibold text-[#DC2626]">(신설 3과)</span></div>
           </div>
         </div>
       </div>
@@ -304,76 +345,54 @@
 
     <!-- ==================== TAB 2: ELEMENTARY CURRICULUM & HOURS ==================== -->
     <section id="view-curriculum" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold text-[#5C8D4A]">학교급별 맞춤형 교육과정 설계</span>
-            <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">교육과정 편성·운영 및 필수 시수 도우미</h2>
-            <p class="text-sm text-[#52607A] mt-1">기본은 <strong class="text-[#1A2B49]">초등학교</strong> 기준으로 열리며, 다른 학교급도 언제든 전환해 볼 수 있습니다.</p>
+            <span class="text-xs font-bold text-[#5C8D4A]">학교급 · 학년군별 맞춤형 교육과정 설계</span>
+            <h2 class="text-2xl font-extrabold text-[#172540] mt-0.5">교육과정 편성·운영 및 필수 시수 도우미</h2>
+            <p class="text-sm text-[#51607A] mt-1">기본은 <strong class="text-[#172540]">초등학교</strong> 기준으로 열리며, 학년군과 타 학교급도 자유롭게 전환할 수 있습니다.</p>
           </div>
           <div class="flex flex-wrap gap-1.5" id="levelFilterGroup">
-            <button data-level="elem" class="pill-btn active px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">초등학교</button>
-            <button data-level="all" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">전체</button>
-            <button data-level="kinder" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">유치원</button>
-            <button data-level="mid" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">중학교</button>
-            <button data-level="high" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">고등학교</button>
-            <button data-level="special" class="pill-btn px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A] transition">특수학교</button>
+            <button data-level="elem" class="pill-btn active px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">초등학교</button>
+            <button data-level="all" class="pill-btn px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">전체</button>
+            <button data-level="kinder" class="pill-btn px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">유치원</button>
+            <button data-level="mid" class="pill-btn px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">중학교</button>
+            <button data-level="high" class="pill-btn px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">고등학교</button>
+            <button data-level="special" class="pill-btn px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A] transition">특수학교</button>
           </div>
         </div>
       </div>
 
-      <!-- Elementary Key Checkpoints (shown when elem or all is active) -->
-      <div id="elemCheckpointsBox" class="bg-[#F2F7F0] rounded-3xl border border-[#D4E6CE] p-6">
-        <div class="flex items-center justify-between mb-4">
+      <!-- Elementary Grade-Band Smart Filter & Key Checkpoints -->
+      <div id="elemCheckpointsBox" class="bg-[#F2F7F0] rounded-3xl border border-[#D4E6CE] p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <i data-lucide="graduation-cap" class="w-5 h-5 text-[#5C8D4A]"></i>
-            <h3 class="text-lg font-extrabold text-[#1A2B49]">2027 초등학교 교육과정·학년 운영 핵심 포인트</h3>
+            <h3 class="text-lg font-extrabold text-[#172540]">2027 초등학교 학년군별 핵심 포인트</h3>
           </div>
-          <span class="text-xs font-semibold text-[#5C8D4A]">2-2-2 · 1-2-3 · 1-3-2 · 4-2-4 등</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
-            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#5C8D4A]"></span> 학교자율시간 · 인성차차
-            </div>
-            <p class="text-xs text-[#52607A] leading-relaxed">
-              초 <strong>3~6학년군별 최소 1학기 이상</strong> 학기 단위로 반드시 편성·운영합니다(49쪽). 인성교육 도움자료 <strong>「인성차차4」(4학년 29차시)</strong>, <strong>「인성차차6」(6학년 32차시)</strong>을 활용할 수 있습니다(34쪽).
-            </p>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
-            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#E87D44]"></span> 초1·2 전환기 &amp; 건강한 생활
-            </div>
-            <p class="text-xs text-[#52607A] leading-relaxed">
-              초1·2 학급당 학생 수 <strong>20명 이하 편성 51%</strong> 확대(86쪽), 기초학력 <strong>협력강사 우선 배치</strong>(44쪽), 2028년 초1·2 신설 교과 <strong>「건강한 생활」(144차시)</strong> 대비 교원 연수가 추진됩니다(36·49쪽).
-            </p>
-          </div>
-          <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0]">
-            <div class="font-bold text-[#1A2B49] mb-1.5 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#4A7BB7]"></span> 초3~4 방과후 · 초5 체험 · 초6 전환기
-            </div>
-            <p class="text-xs text-[#52607A] leading-relaxed">
-              초1~2 매일 2시간 프로그램, <strong>초3~4 방과후 1인당 연 50만 원 이내 수강료 지원</strong>(90쪽), 초5 비숙박형 현장체험학습 지원(83쪽), <strong>초6 전환기 교육과정</strong> 자료·연수(49쪽)가 제공됩니다.
-            </p>
+          <div class="flex flex-wrap gap-1.5" id="elemGradeFilter">
+            <button data-grade="all" class="pill-btn active px-3 py-1 rounded-full border border-[#C6DFBF] bg-white text-xs font-bold text-[#3F6B31]">초등 전체</button>
+            <button data-grade="1-2" class="pill-btn px-3 py-1 rounded-full border border-[#C6DFBF] bg-white text-xs font-bold text-[#3F6B31]">1~2학년</button>
+            <button data-grade="3-4" class="pill-btn px-3 py-1 rounded-full border border-[#C6DFBF] bg-white text-xs font-bold text-[#3F6B31]">3~4학년</button>
+            <button data-grade="5-6" class="pill-btn px-3 py-1 rounded-full border border-[#C6DFBF] bg-white text-xs font-bold text-[#3F6B31]">5~6학년</button>
           </div>
         </div>
+        <div id="elemGradeCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
       </div>
 
       <!-- Interactive Mandatory/Recommended Hours Checklist -->
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 class="text-lg font-extrabold text-[#1A2B49]">필수·권장 교육과정 시수 및 의무교육 체크리스트</h3>
-            <p class="text-xs text-[#52607A] mt-0.5">교육과정 편성 시 체크박스로 반영 여부를 관리해 보세요. (브라우저에 자동 저장)</p>
+            <h3 class="text-lg font-extrabold text-[#172540]">필수·권장 교육과정 시수 및 의무교육 체크리스트</h3>
+            <p class="text-xs text-[#51607A] mt-0.5">교육과정 편성 시 체크박스로 반영 여부를 관리해 보세요. (자동 저장)</p>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="hoursCheckProgress" class="px-3 py-1 rounded-full bg-[#EEF6EC] text-[#3F6B31] text-xs font-bold tabular-nums">반영 0 / 0</span>
-          </div>
+          <span id="hoursCheckProgress" class="px-3 py-1 rounded-full bg-[#EEF6EC] text-[#3F6B31] text-xs font-bold tabular-nums">반영 0 / 0</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b-2 border-[#EAE4D8] text-xs font-bold text-[#52607A] bg-[#FBF9F5]">
+              <tr class="border-b-2 border-[#E8E2D5] text-xs font-bold text-[#51607A] bg-[#F8F6F1]">
                 <th class="py-3 px-3 w-12 text-center">반영</th>
                 <th class="py-3 px-3">교육 영역</th>
                 <th class="py-3 px-3">적용 대상</th>
@@ -382,7 +401,7 @@
                 <th class="py-3 px-3 text-right">과제</th>
               </tr>
             </thead>
-            <tbody id="hoursTableBody" class="divide-y divide-[#EAE4D8]"></tbody>
+            <tbody id="hoursTableBody" class="divide-y divide-[#E8E2D5]"></tbody>
           </table>
         </div>
       </div>
@@ -390,8 +409,8 @@
       <!-- School-level Matching Tasks -->
       <div>
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold text-[#1A2B49]" id="curriculumTasksHeading">초등학교 관련 주요업무 과제</h3>
-          <span id="curriculumTasksCount" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4F0E8] text-[#1A2B49] tabular-nums">0건</span>
+          <h3 class="text-lg font-extrabold text-[#172540]" id="curriculumTasksHeading">초등학교 관련 주요업무 과제</h3>
+          <span id="curriculumTasksCount" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F2EEE6] text-[#172540] tabular-nums">0건</span>
         </div>
         <div id="curriculumCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -399,91 +418,95 @@
 
     <!-- ==================== TAB 3: 71 TASKS EXPLORER ==================== -->
     <section id="view-explorer" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-4">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
-            <h2 class="text-2xl font-extrabold text-[#1A2B49]">71대 세부실천과제 탐색</h2>
-            <p class="text-sm text-[#52607A] mt-0.5">5대 정책방향 · 15개 실천과제 · 71개 세부실천과제 전체를 조건별로 쉽고 빠르게 찾아봅니다.</p>
+            <h2 class="text-2xl font-extrabold text-[#172540]">71대 세부실천과제 탐색</h2>
+            <p class="text-sm text-[#51607A] mt-0.5">5대 정책방향 · 15개 실천과제 · 71개 세부실천과제 전체를 조건별로 쉽고 빠르게 찾아봅니다.</p>
           </div>
-          <button id="resetExplorerBtn" class="self-start md:self-auto px-3.5 py-2 rounded-xl border border-[#EAE4D8] text-xs font-semibold text-[#52607A] hover:bg-[#F4F0E8] transition">
+          <button id="resetExplorerBtn" class="self-start md:self-auto px-3.5 py-2 rounded-xl border border-[#E8E2D5] text-xs font-semibold text-[#51607A] hover:bg-[#F2EEE6] transition">
             필터 초기화
           </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-5 relative">
-            <i data-lucide="search" class="w-4 h-4 text-[#52607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="searchInput" type="text" placeholder="키워드, 과제번호(예: 2-2-2), 부서명 검색..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm focus:bg-white transition" />
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] text-sm focus:bg-white transition" />
           </div>
           <div class="md:col-span-3">
-            <select id="deptFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm font-medium text-[#1A2B49]" aria-label="담당부서 필터">
+            <select id="deptFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] text-sm font-medium text-[#172540]" aria-label="담당부서 필터">
               <option value="all">담당부서: 전체</option>
             </select>
           </div>
           <div class="md:col-span-4 flex flex-wrap gap-1.5 items-center" id="badgeFilterGroup">
-            <button data-badge="all" class="pill-btn active px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체</button>
-            <button data-badge="elem" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#5C8D4A]">초등 연계</button>
-            <button data-badge="신규" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#DC2626]">신규</button>
-            <button data-badge="중점" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#C2410C]">중점</button>
-            <button data-badge="확대" class="pill-btn px-3 py-2 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#1D4ED8]">확대</button>
+            <button data-badge="all" class="pill-btn active px-3 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체</button>
+            <button data-badge="elem" class="pill-btn px-3 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#5C8D4A]">초등 연계</button>
+            <button data-badge="신규" class="pill-btn px-3 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#DC2626]">신규</button>
+            <button data-badge="중점" class="pill-btn px-3 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#C2410C]">중점</button>
+            <button data-badge="확대" class="pill-btn px-3 py-2 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#1D4ED8]">확대</button>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-2 pt-1" id="directionFilterGroup">
-          <button data-dir="all" class="pill-btn active px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체 (71)</button>
-          <button data-dir="01" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">01 미래형 전인교육 (14)</button>
-          <button data-dir="02" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">02 책임교육 (14)</button>
-          <button data-dir="03" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">03 민주시민교육 (13)</button>
-          <button data-dir="04" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">04 교육복지 (14)</button>
-          <button data-dir="05" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#EAE4D8] text-xs font-bold text-[#52607A]">05 안전·평화 공동체 (16)</button>
+          <button data-dir="all" class="pill-btn active px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (71)</button>
+          <button data-dir="01" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">01 미래형 전인교육 (14)</button>
+          <button data-dir="02" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">02 책임교육 (14)</button>
+          <button data-dir="03" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">03 민주시민교육 (13)</button>
+          <button data-dir="04" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">04 교육복지 (14)</button>
+          <button data-dir="05" class="pill-btn px-3.5 py-1.5 rounded-full border border-[#E8E2D5] text-xs font-bold text-[#51607A]">05 안전·평화 공동체 (16)</button>
         </div>
       </div>
 
       <div class="flex items-center justify-between">
-        <span id="explorerResultCount" class="text-sm font-bold text-[#1A2B49] tabular-nums">검색 결과 71건</span>
-        <span class="text-xs text-[#52607A]">카드를 클릭하면 목표·세부내용·용어풀이를 볼 수 있습니다</span>
+        <span id="explorerResultCount" class="text-sm font-bold text-[#172540] tabular-nums">검색 결과 71건</span>
+        <span class="text-xs text-[#51607A]">카드를 클릭하면 목표·세부내용을 볼 수 있습니다</span>
       </div>
 
       <div id="explorerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 4: WORK-PLAN BUILDER ==================== -->
+    <!-- ==================== TAB 4: WORK-PLAN BUILDER (LIST & KANBAN) ==================== -->
     <section id="view-planner" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
         <div>
           <span class="text-xs font-bold text-[#4A7BB7]">내년도 학교·학년 업무계획 수립</span>
-          <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">나만의 2027 업무계획서 빌더</h2>
-          <p class="text-sm text-[#52607A] mt-1">질문 답변이나 과제 탐색에서 담은 사업을 우리 학교 부서·시기에 맞춰 정리하고 내보내세요.</p>
+          <h2 class="text-2xl font-extrabold text-[#172540] mt-0.5">나만의 2027 업무계획서 빌더</h2>
+          <p class="text-sm text-[#51607A] mt-1">리스트 또는 칸반 보드로 진행 상태를 관리하고 CSV·인쇄용으로 바로 출력하세요.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="addCustomPlanBtn" class="px-4 py-2.5 rounded-xl bg-[#F4F0E8] text-[#1A2B49] text-sm font-bold hover:bg-[#EAE4D8] transition flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i> 직접 항목 추가
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] p-1">
+            <button id="viewModeListBtn" class="pill-btn active px-3 py-1.5 rounded-lg text-xs font-bold">리스트</button>
+            <button id="viewModeKanbanBtn" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#51607A]">칸반 보드</button>
+          </div>
+          <button id="addCustomPlanBtn" class="px-4 py-2 rounded-xl bg-[#F2EEE6] text-[#172540] text-sm font-bold hover:bg-[#E8E2D5] transition flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> 직접 추가
           </button>
-          <button id="exportCsvBtn" class="px-4 py-2.5 rounded-xl bg-[#5C8D4A] text-white text-sm font-bold hover:bg-[#4B773B] transition flex items-center gap-1.5">
-            <i data-lucide="download" class="w-4 h-4"></i> CSV 내보내기
+          <button id="exportCsvBtn" class="px-4 py-2 rounded-xl bg-[#5C8D4A] text-white text-sm font-bold hover:bg-[#4B773B] transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i> CSV
           </button>
-          <button id="printPlanBtn" class="px-4 py-2.5 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center gap-1.5">
-            <i data-lucide="printer" class="w-4 h-4"></i> 인쇄 · PDF 저장
+          <button id="printPlanBtn" class="px-4 py-2 rounded-xl bg-[#172540] text-white text-sm font-bold hover:bg-[#24385E] transition flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> 인쇄
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
-        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
-          <div class="text-xs text-[#52607A] font-medium">담긴 과제</div>
-          <div id="planStatTotal" class="text-2xl font-extrabold text-[#1A2B49] tabular-nums mt-0.5">0건</div>
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4">
+          <div class="text-xs text-[#51607A] font-medium">담긴 과제</div>
+          <div id="planStatTotal" class="text-2xl font-extrabold text-[#172540] tabular-nums mt-0.5">0건</div>
         </div>
-        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
-          <div class="text-xs text-[#52607A] font-medium">신학기 준비 (1~2월)</div>
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4">
+          <div class="text-xs text-[#51607A] font-medium">신학기 준비 (1~2월)</div>
           <div id="planStatPrep" class="text-2xl font-extrabold text-[#E87D44] tabular-nums mt-0.5">0건</div>
         </div>
-        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
-          <div class="text-xs text-[#52607A] font-medium">추진중</div>
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4">
+          <div class="text-xs text-[#51607A] font-medium">추진중</div>
           <div id="planStatDoing" class="text-2xl font-extrabold text-[#4A7BB7] tabular-nums mt-0.5">0건</div>
         </div>
-        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-4">
-          <div class="text-xs text-[#52607A] font-medium">완료</div>
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-4">
+          <div class="text-xs text-[#51607A] font-medium">완료</div>
           <div id="planStatDone" class="text-2xl font-extrabold text-[#5C8D4A] tabular-nums mt-0.5">0건</div>
         </div>
       </div>
@@ -493,12 +516,12 @@
 
     <!-- ==================== TAB 5: GLOSSARY, STATS & ORG CHART ==================== -->
     <section id="view-glossary" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
             <span class="text-xs font-bold text-[#734F8A]">2027. 1. 1. 조직개편 기준 (p.124~125)</span>
-            <h2 class="text-2xl font-extrabold text-[#1A2B49] mt-0.5">서울특별시교육청 본청 조직도</h2>
-            <p class="text-sm text-[#52607A] mt-1">1실 3국 8담당관 1추진단 1지원단 18과 · <strong>신설 3과(교권정책과·시민교육과·세계청년대회지원단)</strong></p>
+            <h2 class="text-2xl font-extrabold text-[#172540] mt-0.5">서울특별시교육청 본청 조직도</h2>
+            <p class="text-sm text-[#51607A] mt-1">1실 3국 8담당관 1추진단 1지원단 18과 · <strong>신설 3과(교권정책과·시민교육과·세계청년대회지원단)</strong></p>
           </div>
           <div class="text-xs px-3.5 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] font-bold">
             신설 과는 주황색 배지로 표시됩니다
@@ -507,115 +530,108 @@
         <div id="orgChartGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
 
-      <!-- Charts Section (Moved neatly here so landing stays calm) -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-[#1A2B49]">학교급별 학생 수 분포 (p.8)</h3>
-              <p class="text-xs text-[#52607A]">'26. 4. 1. 교육통계 기준 총 780,466명</p>
-            </div>
+        <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base font-extrabold text-[#172540]">학교급별 학생 수 분포 (p.8)</h3>
+            <p class="text-xs text-[#51607A]">'26. 4. 1. 교육통계 기준 총 780,466명</p>
           </div>
-          <div class="h-72 relative">
-            <canvas id="studentChart"></canvas>
-          </div>
+          <div class="h-72 relative"><canvas id="studentChart"></canvas></div>
         </div>
-        <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-[#1A2B49]">5대 정책방향별 세부실천과제 수</h3>
-              <p class="text-xs text-[#52607A]">총 71개 세부실천과제 구성</p>
-            </div>
+        <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base font-extrabold text-[#172540]">5대 정책방향별 세부실천과제 수</h3>
+            <p class="text-xs text-[#51607A]">총 71개 세부실천과제 구성</p>
           </div>
-          <div class="h-72 relative">
-            <canvas id="policyChart"></canvas>
-          </div>
+          <div class="h-72 relative"><canvas id="policyChart"></canvas></div>
         </div>
       </div>
 
-      <!-- Policy Glossary 57 -->
-      <div class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-4">
+      <div class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h3 class="text-xl font-extrabold text-[#1A2B49]">2027 서울교육 정책 용어 사전 (57선, p.121~123)</h3>
-            <p class="text-xs text-[#52607A] mt-0.5">문서에 등장하는 주요 정책·시스템 용어를 쉽게 찾아보세요.</p>
+            <h3 class="text-xl font-extrabold text-[#172540]">2027 서울교육 정책 용어 사전 (57선, p.121~123)</h3>
+            <p class="text-xs text-[#51607A] mt-0.5">문서에 등장하는 주요 정책·시스템 용어를 쉽게 찾아보세요.</p>
           </div>
           <div class="relative w-full md:w-72">
-            <i data-lucide="search" class="w-4 h-4 text-[#52607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="glossarySearch" type="text" placeholder="용어 또는 뜻 검색..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5] text-sm" />
+            <i data-lucide="search" class="w-4 h-4 text-[#51607A] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="glossarySearch" type="text" placeholder="용어 또는 뜻 검색..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1] text-sm" />
           </div>
         </div>
         <div class="flex flex-wrap gap-1.5" id="glossaryGroupFilter">
-          <button data-g="all" class="pill-btn active px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">전체 (57)</button>
-          <button data-g="A-Z" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">A–Z</button>
-          <button data-g="ㄱ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄱ</button>
-          <button data-g="ㄴ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄴ</button>
-          <button data-g="ㄷ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㄷ</button>
-          <button data-g="ㅁ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅁ</button>
-          <button data-g="ㅅ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅅ</button>
-          <button data-g="ㅇ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅇ</button>
-          <button data-g="ㅈ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅈ</button>
-          <button data-g="ㅊ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅊ</button>
-          <button data-g="ㅋ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅋ</button>
-          <button data-g="ㅌ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅌ</button>
-          <button data-g="ㅎ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#EAE4D8] text-xs font-bold text-[#52607A]">ㅎ</button>
+          <button data-g="all" class="pill-btn active px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">전체 (57)</button>
+          <button data-g="A-Z" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">A–Z</button>
+          <button data-g="ㄱ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄱ</button>
+          <button data-g="ㄴ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄴ</button>
+          <button data-g="ㄷ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㄷ</button>
+          <button data-g="ㅁ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅁ</button>
+          <button data-g="ㅅ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅅ</button>
+          <button data-g="ㅇ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅇ</button>
+          <button data-g="ㅈ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅈ</button>
+          <button data-g="ㅊ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅊ</button>
+          <button data-g="ㅋ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅋ</button>
+          <button data-g="ㅌ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅌ</button>
+          <button data-g="ㅎ" class="pill-btn px-3 py-1.5 rounded-xl border border-[#E8E2D5] text-xs font-bold text-[#51607A]">ㅎ</button>
         </div>
         <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[#EAE4D8] bg-white py-5 mt-10 no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#52607A]">
+  <footer class="border-t border-[#E8E2D5] bg-white py-5 mt-10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#51607A]">
       <div>근거 자료: 서울특별시교육청 『2027 서울교육 주요업무(안) 우선시행본』 (발간등록번호 서울교육 2027-1)</div>
       <div>모든 수치·과제·용어는 첨부 PDF 원문 128쪽 기준입니다.</div>
     </div>
   </footer>
 
-  <!-- Task Detail Modal -->
+  <!-- Draggable Task Detail Modal -->
   <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div id="taskModalDialog" class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-[#EAE4D8] overflow-hidden">
-      <div id="taskModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#EAE4D8] flex items-start justify-between gap-4 bg-[#FBF9F5] cursor-move select-none">
+    <div id="taskModalDialog" class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-[#E8E2D5] overflow-hidden">
+      <div id="taskModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#E8E2D5] flex items-start justify-between gap-4 bg-[#F8F6F1] cursor-move select-none">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1" id="modalMeta"></div>
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-[#1A2B49]"></h3>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-[#172540]"></h3>
         </div>
-        <button id="closeModalBtn" class="p-2 rounded-xl hover:bg-[#EAE4D8] text-[#52607A]" aria-label="창 닫기">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="hidden sm:inline-block text-[11px] text-[#8C97AB] font-medium mr-1">드래그 이동</span>
+          <button id="closeModalBtn" class="p-2 rounded-xl hover:bg-[#E8E2D5] text-[#51607A]" aria-label="창 닫기">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
       <div id="modalBody" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
-      <div class="px-6 py-4 border-t border-[#EAE4D8] bg-[#FBF9F5] flex flex-wrap items-center justify-between gap-3">
-        <span id="modalDept" class="text-xs font-semibold text-[#52607A]"></span>
-        <button id="modalAddPlanBtn" class="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-sm font-bold hover:bg-[#263C63] transition flex items-center gap-1.5">
+      <div class="px-6 py-4 border-t border-[#E8E2D5] bg-[#F8F6F1] flex flex-wrap items-center justify-between gap-3">
+        <span id="modalDept" class="text-xs font-semibold text-[#51607A]"></span>
+        <button id="modalAddPlanBtn" class="px-4 py-2 rounded-xl bg-[#172540] text-white text-sm font-bold hover:bg-[#24385E] transition flex items-center gap-1.5">
           <i data-lucide="plus-circle" class="w-4 h-4"></i> 내 업무계획서에 담기
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Custom Plan Item Modal -->
+  <!-- Draggable Custom Plan Item Modal -->
   <div id="customPlanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
-    <div id="customModalDialog" class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-[#EAE4D8] overflow-hidden">
-      <div id="customModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#EAE4D8] flex items-center justify-between bg-[#FBF9F5] cursor-move select-none">
-        <h3 id="customModalTitle" class="text-lg font-extrabold text-[#1A2B49]">새 업무계획 항목 추가</h3>
-        <button id="closeCustomModalBtn" class="p-1.5 rounded-xl hover:bg-[#EAE4D8] text-[#52607A]" aria-label="창 닫기">
+    <div id="customModalDialog" class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-[#E8E2D5] overflow-hidden">
+      <div id="customModalHeader" title="드래그하여 창을 이동할 수 있습니다" class="px-6 py-4 border-b border-[#E8E2D5] flex items-center justify-between bg-[#F8F6F1] cursor-move select-none">
+        <h3 id="customModalTitle" class="text-lg font-extrabold text-[#172540]">새 업무계획 항목 추가</h3>
+        <button id="closeCustomModalBtn" class="p-1.5 rounded-xl hover:bg-[#E8E2D5] text-[#51607A]" aria-label="창 닫기">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="customPlanForm" class="p-6 space-y-4 text-sm">
         <div>
-          <label class="block text-xs font-bold text-[#1A2B49] mb-1">과제 · 사업명</label>
-          <input id="customTitle" type="text" required placeholder="예: 초4 학교자율시간 인성차차 29차시 운영" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]" />
+          <label class="block text-xs font-bold text-[#172540] mb-1">과제 · 사업명</label>
+          <input id="customTitle" type="text" required placeholder="예: 초4 학교자율시간 인성차차 29차시 운영" class="w-full px-3.5 py-2 rounded-xl border border-[#E8E2D5]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-[#1A2B49] mb-1">학교 내 담당부서</label>
-            <input id="customDept" type="text" value="교육과정부" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]" />
+            <label class="block text-xs font-bold text-[#172540] mb-1">학교 내 담당부서</label>
+            <input id="customDept" type="text" value="교육과정부" class="w-full px-3.5 py-2 rounded-xl border border-[#E8E2D5]" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#1A2B49] mb-1">추진 시기</label>
-            <select id="customPeriod" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]">
+            <label class="block text-xs font-bold text-[#172540] mb-1">추진 시기</label>
+            <select id="customPeriod" class="w-full px-3.5 py-2 rounded-xl border border-[#E8E2D5]">
               <option value="신학기 준비(1~2월)">신학기 준비(1~2월)</option>
               <option value="1학기(3~7월)">1학기(3~7월)</option>
               <option value="2학기(8~12월)">2학기(8~12월)</option>
@@ -624,19 +640,19 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-[#1A2B49] mb-1">세부 실행 메모</label>
-          <textarea id="customMemo" rows="2" placeholder="학년 협의회, 예산, 학사일정 반영 사항 등" class="w-full px-3.5 py-2 rounded-xl border border-[#EAE4D8]"></textarea>
+          <label class="block text-xs font-bold text-[#172540] mb-1">세부 실행 메모</label>
+          <textarea id="customMemo" rows="2" placeholder="학년 협의회, 예산, 학사일정 반영 사항 등" class="w-full px-3.5 py-2 rounded-xl border border-[#E8E2D5]"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelCustomBtn" class="px-4 py-2 rounded-xl border border-[#EAE4D8] text-sm font-semibold text-[#52607A]">취소</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#1A2B49] text-white text-sm font-bold">저장</button>
+          <button type="button" id="cancelCustomBtn" class="px-4 py-2 rounded-xl border border-[#E8E2D5] text-sm font-semibold text-[#51607A]">취소</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#172540] text-white text-sm font-bold">저장</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#1A2B49] text-white text-sm font-semibold shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#172540] text-white text-sm font-semibold shadow-lg"></div>
 
   <script>
     const POLICY_DIRECTIONS = [
@@ -1369,6 +1385,7 @@
 
 
 
+
     // Additional grounded document facts for NotebookLM-style Q&A (100% from PDF)
     const DOC_FACTS = [
       {
@@ -1415,19 +1432,100 @@
       }
     ];
 
+    const TIMELINE_DATA = [
+      {
+        id: '1-2', label: '1~2월 · 신학기 준비', color: '#E87D44',
+        title: '신학기 교육과정 편성 및 업무 준비기',
+        items: [
+          { text: '초 3~6학년군 학교자율시간 편성·운영 및 「인성차차4·6」 반영 (49·34쪽)', code: '2-2-2' },
+          { text: '전 학년 사회정서교육 연간 17차시 이상 교과·창체 시수 배정 (105쪽)', code: '5-2-2' },
+          { text: '학교 안 교원학습공동체 직무연수 계획 수립 및 학교장 사전승인 (98쪽)', code: '5-1-2' }
+        ]
+      },
+      {
+        id: '3-4', label: '3~4월 · 1학기 시작', color: '#5C8D4A',
+        title: '학기 초 진단·기초소양 주간 및 시범 운영',
+        items: [
+          { text: '학기 초 「AI·디지털 기초소양 교육 주간」 운영 및 초5 진단검사 대비 (26쪽)', code: '1-1-1' },
+          { text: '초1 입학 초기 적응 활동 및 초1·2 기초학력 협력강사 우선 배치 (44·49쪽)', code: '2-1-1' },
+          { text: '「서울생태환경교육관 생생」 시범 운영 개시 (2027. 3~6월, 66쪽)', code: '3-2-1' }
+        ]
+      },
+      {
+        id: '5-6', label: '5~6월 · 체험·생태', color: '#4A7BB7',
+        title: '평화·생태전환 집중 운영 및 농촌유학 모집',
+        items: [
+          { text: '평화·통일교육주간(5월 넷째 주) 연계 행사 및 통일교육버스 운영 (64쪽)', code: '3-1-3' },
+          { text: '서울형 학교조직진단도구(SODI) 고도화 운영 개시 (2027. 5월, 69쪽)', code: '3-3-1' },
+          { text: '생태전환교육 행동의 달(6월) 한마당 및 2학기 농촌유학 모집 (66·67쪽)', code: '3-2-2' }
+        ]
+      },
+      {
+        id: '7-9', label: '7~9월 · 방학·2학기', color: '#C65884',
+        title: '진로·방학 배움터 및 2학기 교육과정 운영',
+        items: [
+          { text: '서울진로직업박람회(7월) 및 「서울생태환경교육관 생생」 정규 운영 (52·66쪽)', code: '2-2-5' },
+          { text: '방학 중 스포츠·중식 결합 초등 「방학 든든 배움터」 운영 (90쪽)', code: '4-3-1' },
+          { text: '2학기 학교폭력 예방·지능정보서비스 과의존 예방 의무교육 실시 (31·106쪽)', code: '1-1-6' }
+        ]
+      },
+      {
+        id: '10-12', label: '10~12월 · 전환기·마무리', color: '#734F8A',
+        title: '학교급 전환기 운영 및 차년도 계획 환류',
+        items: [
+          { text: '초6 전환기 교육과정 운영 및 중등 학교급전환기 지역 현장설명회 (49·50쪽)', code: '2-2-2' },
+          { text: '2028년 1학기 농촌유학 학생·학부모 모집 (2027. 11월, 67쪽)', code: '3-2-2' },
+          { text: '교육공동체 참여 기반 학교평가 및 차년도 교육과정 환류 (69쪽)', code: '3-3-1' }
+        ]
+      }
+    ];
+
+    const ELEM_GRADE_CARDS = [
+      {
+        grade: '1-2', color: '#E87D44', title: '초 1~2학년 · 출발선 & 기초 다지기',
+        points: [
+          '전환기 학년(초1·2) 학급당 20명 이하 편성 학교 비율 51% 확대 (86쪽)',
+          '초1·2 기초학력 협력강사 우선 배치 및 입학 초기 적응 활동 지원 (44·49쪽)',
+          '2028년 초1·2 신설 교과 「건강한 생활」(144차시) 대비 교원 연수 (36·49쪽)',
+          '놀이·체험 중심 방과후 매일 2시간(희망 학생 전원) 운영 (90쪽)'
+        ]
+      },
+      {
+        grade: '3-4', color: '#5C8D4A', title: '초 3~4학년 · 자율시간 & 방과후 지원',
+        points: [
+          '3~6학년군 학교자율시간 최소 1학기 이상 필수 편성·운영 (49쪽)',
+          '인성교육 도움자료 「인성차차4」(4학년, 29차시) 보급·활용 (34쪽)',
+          '초 3~4학년 방과후 프로그램 수강료 1인당 연 50만 원 이내 지원 (90쪽)',
+          '초4 청소년 미디어 이용습관 진단조사 및 사회정서 인정도서 활용 (31·105쪽)'
+        ]
+      },
+      {
+        grade: '5-6', color: '#4A7BB7', title: '초 5~6학년 · 디지털·체험 & 전환기',
+        points: [
+          '초5 AI·디지털 기초소양 진단검사 시행 및 맞춤형 학습 지원 (26쪽)',
+          '초5 비숙박형 현장체험학습 참여 지원(11,336명) 단계적 확대 (83쪽)',
+          '인성교육 도움자료 「인성차차6」(6학년, 32차시) 보급·활용 (34쪽)',
+          '초6 전환기 교육과정 교수·학습 자료 보급 및 교원 연수 (49쪽)'
+        ]
+      }
+    ];
+
     const STORAGE_KEY = 'seoul_edu_2027_planner_v2';
     const HOURS_CHECK_KEY = 'seoul_edu_2027_hours_check_v1';
 
     const DEFAULT_PLANNER = [
       { id: 'init-1', code: '2-2-2', title: '초 3~6학년군 학교자율시간 편성·운영 및 초1·초6 전환기 교육과정 반영', dept: '교육과정부', period: '신학기 준비(1~2월)', owner: '교육과정부장', status: '계획중', memo: '학년군별 최소 1학기 이상 편성, 「인성차차4」(29차시)·「인성차차6」(32차시) 연계 검토' },
       { id: 'init-2', code: '5-2-2', title: '교육과정 기반 사회정서교육 연간 17차시 이상 편성·운영', dept: '생활인성부 / 학년부', period: '신학기 준비(1~2월)', owner: '담당 교사', status: '계획중', memo: '전 학년 교과·창체 시수 배정 및 초3~6 인정도서 활용 확인' },
-      { id: 'init-3', code: '2-1-1', title: '초1·2 협력강사 배치 및 문해력·수리력 진단검사(초1~6) 운영', dept: '연구부 / 기초학력팀', period: '1학기(3~7월)', owner: '기초학력 담당', status: '계획중', memo: '학교 밖 서울학습진단성장센터(15개소) 심층진단 연계 확인' },
+      { id: 'init-3', code: '2-1-1', title: '초1·2 협력강사 배치 및 문해력·수리력 진단검사(초1~6) 운영', dept: '연구부 / 기초학력팀', period: '1학기(3~7월)', owner: '기초학력 담당', status: '추진중', memo: '학교 밖 서울학습진단성장센터(15개소) 심층진단 연계 확인' },
       { id: 'init-4', code: '1-1-1', title: '학기 초 「AI·디지털 기초소양 교육 주간」(연 2회) 및 초5 진단검사', dept: '정보미래부', period: '1학기(3~7월)', owner: '정보부장', status: '추진중', memo: '학기 초 주간 학사일정 반영, 초5 진단검사 일정 확인' }
     ];
 
     const state = {
       activeTab: 'home',
       curriculumLevel: 'elem',
+      elemGrade: 'all',
+      timelineId: '1-2',
+      plannerView: 'list',
       explorer: { direction: 'all', badge: 'all', dept: 'all', query: '' },
       glossary: { group: 'all', query: '' },
       planner: [],
@@ -1436,20 +1534,15 @@
       currentModalCode: null
     };
 
-    // Safe localStorage helpers
     function loadStorage() {
       try {
         const rawPlan = localStorage.getItem(STORAGE_KEY);
         state.planner = rawPlan ? JSON.parse(rawPlan) : [...DEFAULT_PLANNER];
-      } catch (e) {
-        state.planner = [...DEFAULT_PLANNER];
-      }
+      } catch (e) { state.planner = [...DEFAULT_PLANNER]; }
       try {
         const rawHours = localStorage.getItem(HOURS_CHECK_KEY);
         state.hoursChecked = rawHours ? JSON.parse(rawHours) : {};
-      } catch (e) {
-        state.hoursChecked = {};
-      }
+      } catch (e) { state.hoursChecked = {}; }
     }
 
     function savePlanner() {
@@ -1516,6 +1609,46 @@
       switchTab('explorer');
     }
 
+    // ==================== TIMELINE ROADMAP ====================
+    function renderTimeline() {
+      const tabsEl = document.getElementById('timelineTabs');
+      const detailEl = document.getElementById('timelineDetailCard');
+      tabsEl.innerHTML = TIMELINE_DATA.map(t => {
+        const active = state.timelineId === t.id;
+        return `
+          <button type="button" onclick="selectTimeline('${t.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${active ? 'text-white shadow-sm' : 'bg-[#F8F6F1] text-[#172540] border-[#E8E2D5] hover:bg-[#F2EEE6]'}"
+            style="${active ? `background-color:${t.color};border-color:${t.color}` : ''}">
+            ${escapeHtml(t.label)}
+          </button>
+        `;
+      }).join('');
+
+      const activeItem = TIMELINE_DATA.find(t => t.id === state.timelineId) || TIMELINE_DATA[0];
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-extrabold text-sm sm:text-base text-[#172540]">${escapeHtml(activeItem.title)}</h4>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full text-white" style="background-color:${activeItem.color}">${escapeHtml(activeItem.label)}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          ${activeItem.items.map(it => `
+            <div class="bg-white rounded-xl border border-[#E8E2D5] p-3.5 flex flex-col justify-between gap-2">
+              <p class="text-xs text-[#172540] font-medium leading-relaxed">${escapeHtml(it.text)}</p>
+              <div class="flex items-center justify-between pt-1">
+                <button onclick="openTaskModal('${it.code}')" class="text-[11px] font-bold text-[#2F66B0] hover:underline">${it.code} 상세 →</button>
+                <button onclick="addTaskToPlanner('${it.code}')" class="text-[11px] font-bold text-[#5C8D4A] hover:underline">+ 계획 담기</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectTimeline(id) {
+      state.timelineId = id;
+      renderTimeline();
+    }
+
     // ==================== NOTEBOOKLM-STYLE SMART Q&A ENGINE ====================
     const SYNONYMS = {
       '시수': ['차시', '시간', '의무', '권장', '필수', '사회정서', '보건', '독도', '생태', '통일'],
@@ -1557,55 +1690,31 @@
       const items = [];
       DOC_FACTS.forEach(f => {
         items.push({
-          kind: 'fact',
-          title: f.title,
-          ref: f.ref,
-          code: f.code,
-          page: f.page,
-          dept: '문서 핵심 안내',
-          badges: [],
-          levels: f.levels,
-          body: f.text,
+          id: f.id, kind: 'fact', title: f.title, ref: f.ref, code: f.code, page: f.page,
+          dept: '문서 핵심 안내', badges: [], levels: f.levels, body: f.text,
           searchHay: (f.title + ' ' + f.keywords.join(' ') + ' ' + f.text).toLowerCase()
         });
       });
       MANDATORY_HOURS.forEach(h => {
         items.push({
-          kind: 'hour',
-          title: `${h.name} (${h.hours})`,
-          ref: `${h.code} · 시수 기준`,
-          code: h.code,
-          page: TASKS.find(t => t.code === h.code)?.page || '',
-          dept: h.dept,
-          badges: ['필수/권장'],
-          levels: h.levels,
+          kind: 'hour', title: `${h.name} (${h.hours})`, ref: `${h.code} · 시수 기준`,
+          code: h.code, page: TASKS.find(t => t.code === h.code)?.page || '',
+          dept: h.dept, badges: ['필수/권장'], levels: h.levels,
           body: `대상: ${h.target} · 기준: ${h.hours} · 내용: ${h.desc}`,
           searchHay: `${h.name} ${h.target} ${h.hours} ${h.desc} ${h.dept} 시수 차시 시간`.toLowerCase()
         });
       });
       TASKS.forEach(t => {
         items.push({
-          kind: 'task',
-          title: `[${t.code}] ${t.title}`,
-          ref: `${t.code} · ${t.page}쪽`,
-          code: t.code,
-          page: t.page,
-          dept: t.dept,
-          badges: t.badges,
-          levels: t.levels,
+          kind: 'task', title: `[${t.code}] ${t.title}`, ref: `${t.code} · ${t.page}쪽`,
+          code: t.code, page: t.page, dept: t.dept, badges: t.badges, levels: t.levels,
           body: t.goals.join(' / '),
           searchHay: `${t.code} ${t.title} ${t.unit} ${t.dept} ${t.goals.join(' ')} ${t.badges.join(' ')}`.toLowerCase()
         });
         t.subs.forEach(s => {
           items.push({
-            kind: 'sub',
-            title: `${t.title} — ${s.title}`,
-            ref: `${t.code} · ${t.page}쪽`,
-            code: t.code,
-            page: t.page,
-            dept: t.dept,
-            badges: s.badge ? [s.badge] : t.badges,
-            levels: t.levels,
+            kind: 'sub', title: `${t.title} — ${s.title}`, ref: `${t.code} · ${t.page}쪽`,
+            code: t.code, page: t.page, dept: t.dept, badges: s.badge ? [s.badge] : t.badges, levels: t.levels,
             body: s.detail,
             searchHay: `${t.code} ${t.title} ${s.title} ${s.detail} ${t.dept} ${s.badge || ''}`.toLowerCase()
           });
@@ -1613,15 +1722,9 @@
       });
       GLOSSARY.forEach(g => {
         items.push({
-          kind: 'glossary',
-          title: `용어: ${g.term}`,
-          ref: g.ref,
-          code: g.ref.split('·')[0].trim(),
-          page: '',
-          dept: '정책 용어집',
-          badges: [],
-          levels: ['all'],
-          body: g.desc,
+          kind: 'glossary', title: `용어: ${g.term}`, ref: g.ref,
+          code: g.ref.split('·')[0].trim(), page: '', dept: '정책 용어집',
+          badges: [], levels: ['all'], body: g.desc,
           searchHay: `${g.term} ${g.desc} 용어`.toLowerCase()
         });
       });
@@ -1640,9 +1743,51 @@
       return safe;
     }
 
+    function updateLiveSuggest(raw) {
+      const box = document.getElementById('liveSuggestBox');
+      const q = raw.trim().toLowerCase();
+      if (q.length < 2) {
+        box.classList.add('hidden');
+        return;
+      }
+      const matches = [];
+      const seen = new Set();
+      for (const item of CORPUS) {
+        if (item.searchHay.includes(q)) {
+          if (seen.has(item.title)) continue;
+          seen.add(item.title);
+          matches.push(item);
+          if (matches.length >= 4) break;
+        }
+      }
+      if (matches.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <button type="button" onclick="selectLiveSuggest('${escapeHtml(m.code || '')}', '${escapeHtml(m.title.replace(/'/g, ''))}')"
+          class="w-full text-left px-3 py-2 rounded-xl hover:bg-[#F8F6F1] flex items-center justify-between gap-2 transition">
+          <div class="truncate">
+            <span class="text-xs font-bold text-[#172540]">${escapeHtml(m.title)}</span>
+            <span class="block text-[11px] text-[#51607A] truncate">${escapeHtml(m.body)}</span>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] shrink-0">${escapeHtml(m.ref)}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function selectLiveSuggest(code, title) {
+      document.getElementById('liveSuggestBox').classList.add('hidden');
+      if (code) openTaskModal(code);
+      else askFromChip(title);
+    }
+
     function runNotebookQA(rawQuery) {
       const q = rawQuery.trim();
       if (!q) return;
+      document.getElementById('liveSuggestBox').classList.add('hidden');
+
       const { baseTokens, allTokens } = tokenizeKorean(q);
       const lowerQ = q.toLowerCase();
       const wantsElem = lowerQ.includes('초등') || lowerQ.includes('초1') || lowerQ.includes('초2') || lowerQ.includes('초3') || lowerQ.includes('초4') || lowerQ.includes('초5') || lowerQ.includes('초6');
@@ -1669,7 +1814,6 @@
         return { ...item, score };
       }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 
-      // Deduplicate by code+body similarity and pick top 5 sources
       const sources = [];
       const seenTitles = new Set();
       for (const item of scored) {
@@ -1679,36 +1823,23 @@
         if (sources.length >= 5) break;
       }
 
-      // Synthesize a structured NotebookLM-style answer
       let synthesis = '';
       let bullets = [];
       let followUps = [];
 
       if (sources.length === 0) {
         synthesis = `문서 128쪽 전체에서 「${escapeHtml(q)}」와 직접 일치하는 항목을 찾지 못했습니다. 다른 키워드(예: 학교자율시간, 사회정서교육, 기초학력, SEM119, 조직개편)로 다시 질문해 보세요.`;
-        followUps = [
-          '초등 학교자율시간 편성 기준은?',
-          '필수·권장 교육과정 시수 정리해줘',
-          '2027년 초등 신규 사업 알려줘'
-        ];
+        followUps = ['초등 학교자율시간 편성 기준은?', '필수·권장 교육과정 시수 정리해줘', '2027년 초등 신규 사업 알려줘'];
       } else {
         const top = sources[0];
         if (wantsHours && sources.some(s => s.kind === 'hour')) {
           const hourItems = sources.filter(s => s.kind === 'hour');
           synthesis = `『2027 서울교육 주요업무(안)』에 명시된 주요 교육과정 필수·권장 시수 및 의무교육 기준을 정리했습니다.`;
-          bullets = hourItems.map(h => ({
-            text: `${h.title}: ${h.body}`,
-            code: h.code,
-            ref: h.ref
-          }));
+          bullets = hourItems.map(h => ({ text: `${h.title}: ${h.body}`, code: h.code, ref: h.ref }));
           followUps = ['초등 학교자율시간 편성 기준은?', '교권보호 SEM119 지원 내용은?', '학교업무 경감 지원 내용은?'];
         } else {
           synthesis = `문서에서 확인된 핵심 답변입니다. ${top.body}`;
-          bullets = sources.slice(0, 4).map(s => ({
-            text: `${s.title} — ${s.body}`,
-            code: s.code,
-            ref: s.ref
-          }));
+          bullets = sources.slice(0, 4).map(s => ({ text: `${s.title} — ${s.body}`, code: s.code, ref: s.ref }));
           followUps = [
             wantsElem ? '초등 관련 신규·중점 과제 더 보기' : '초등학교 기준 적용 내용 알려줘',
             '관련 담당부서와 조직개편 내용 보기',
@@ -1717,16 +1848,21 @@
         }
       }
 
-      state.qaThread.unshift({
-        id: 'qa-' + Date.now(),
-        query: q,
-        tokens: baseTokens,
-        synthesis,
-        bullets,
-        sources,
-        followUps
-      });
+      state.qaThread.unshift({ id: 'qa-' + Date.now(), query: q, tokens: baseTokens, synthesis, bullets, sources, followUps });
       renderQaThread();
+    }
+
+    function copyQaAnswer(entryId) {
+      const entry = state.qaThread.find(e => e.id === entryId);
+      if (!entry) return;
+      const lines = [`[질문] ${entry.query}`, '', `[핵심 답변] ${entry.synthesis}`];
+      entry.bullets.forEach(b => lines.push(`- ${b.text} (${b.ref})`));
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('답변과 출처를 클립보드에 복사했습니다.'));
+      } else {
+        showToast('복사 기능을 지원하지 않는 환경입니다.');
+      }
     }
 
     function renderQaThread() {
@@ -1738,32 +1874,40 @@
       }
       container.classList.remove('hidden');
       list.innerHTML = state.qaThread.map(entry => `
-        <article class="bg-white rounded-3xl border border-[#EAE4D8] p-6 shadow-sm space-y-5">
-          <div class="flex items-start gap-3 pb-4 border-b border-[#EAE4D8]">
-            <div class="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#3B6FB6] flex items-center justify-center shrink-0">
-              <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+        <article class="bg-white rounded-3xl border border-[#E8E2D5] p-6 shadow-sm space-y-5 fade-in-up">
+          <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#E8E2D5]">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-2xl bg-[#EFF6FF] text-[#2F66B0] flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-[#2F66B0]">내 질문</div>
+                <div class="text-base font-extrabold text-[#172540] mt-0.5">${escapeHtml(entry.query)}</div>
+              </div>
             </div>
-            <div class="flex-1">
-              <div class="text-xs font-bold text-[#3B6FB6]">내 질문</div>
-              <div class="text-base font-extrabold text-[#1A2B49] mt-0.5">${escapeHtml(entry.query)}</div>
-            </div>
+            <button type="button" onclick="copyQaAnswer('${entry.id}')" class="px-3 py-1.5 rounded-xl bg-[#F8F6F1] border border-[#E8E2D5] text-xs font-bold text-[#172540] hover:bg-[#F2EEE6] transition flex items-center gap-1 shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> 답변 복사
+            </button>
           </div>
 
           <div class="space-y-3">
-            <div class="flex items-center gap-2 text-xs font-bold text-[#5C8D4A]">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 근거 기반 핵심 요약
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-[#5C8D4A]">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> 문서 근거 기반 핵심 요약
+              </div>
+              ${entry.sources.length ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF6EC] text-[#3F6B31]">근거 ${entry.sources.length}건 확인됨</span>` : ''}
             </div>
-            <p class="text-sm sm:text-base text-[#1A2B49] leading-relaxed font-medium">
+            <p class="text-sm sm:text-base text-[#172540] leading-relaxed font-medium">
               ${highlightText(entry.synthesis, entry.tokens)}
             </p>
             ${entry.bullets.length ? `
               <ul class="space-y-2 pt-1">
                 ${entry.bullets.map(b => `
-                  <li class="flex items-start gap-2.5 text-sm text-[#374151] bg-[#FBF9F5] rounded-xl p-3 border border-[#EAE4D8]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#3B6FB6] mt-2 shrink-0"></span>
+                  <li class="flex items-start gap-2.5 text-sm text-[#374151] bg-[#F8F6F1] rounded-2xl p-3.5 border border-[#E8E2D5]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2F66B0] mt-2 shrink-0"></span>
                     <div class="flex-1 leading-relaxed">
                       ${highlightText(b.text, entry.tokens)}
-                      ${b.code ? `<button type="button" onclick="openTaskModal('${b.code}')" class="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold hover:bg-[#DBEAFE] transition">${escapeHtml(b.ref)} 보기</button>` : `<span class="ml-1.5 inline-block px-2 py-0.5 rounded-md bg-[#F4F0E8] text-[#52607A] text-[11px] font-bold">${escapeHtml(b.ref)}</span>`}
+                      ${b.code ? `<button type="button" onclick="openTaskModal('${b.code}')" class="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold hover:bg-[#DBEAFE] transition">${escapeHtml(b.ref)} 보기</button>` : `<span class="ml-1.5 inline-block px-2 py-0.5 rounded-md bg-[#F2EEE6] text-[#51607A] text-[11px] font-bold">${escapeHtml(b.ref)}</span>`}
                     </div>
                   </li>
                 `).join('')}
@@ -1772,24 +1916,24 @@
           </div>
 
           ${entry.sources.length ? `
-            <div class="pt-3 border-t border-[#EAE4D8] space-y-2.5">
-              <div class="text-xs font-bold text-[#52607A] flex items-center gap-1.5">
+            <div class="pt-3 border-t border-[#E8E2D5] space-y-2.5">
+              <div class="text-xs font-bold text-[#51607A] flex items-center gap-1.5">
                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i> 근거 원문 카드 (${entry.sources.length}건)
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 ${entry.sources.map(s => `
-                  <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-3.5 flex flex-col justify-between gap-2">
+                  <div class="rounded-2xl border border-[#E8E2D5] bg-[#F8F6F1] p-3.5 flex flex-col justify-between gap-2">
                     <div>
                       <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-[#EAE4D8] text-[#1A2B49]">${escapeHtml(s.ref)}</span>
-                        <span class="text-[11px] text-[#52607A] truncate max-w-[160px]">${escapeHtml(s.dept)}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-[#E8E2D5] text-[#172540]">${escapeHtml(s.ref)}</span>
+                        <span class="text-[11px] text-[#51607A] truncate max-w-[160px]">${escapeHtml(s.dept)}</span>
                       </div>
-                      <div class="text-xs font-bold text-[#1A2B49] mb-1">${escapeHtml(s.title)}</div>
-                      <p class="text-xs text-[#52607A] leading-relaxed line-clamp-3">${highlightText(s.body, entry.tokens)}</p>
+                      <div class="text-xs font-bold text-[#172540] mb-1">${escapeHtml(s.title)}</div>
+                      <p class="text-xs text-[#51607A] leading-relaxed line-clamp-3">${highlightText(s.body, entry.tokens)}</p>
                     </div>
                     ${s.code ? `
-                      <div class="flex items-center justify-between pt-2 border-t border-[#EAE4D8]/80">
-                        <button type="button" onclick="openTaskModal('${s.code}')" class="text-xs font-bold text-[#3B6FB6] hover:underline">상세 보기</button>
+                      <div class="flex items-center justify-between pt-2 border-t border-[#E8E2D5]">
+                        <button type="button" onclick="openTaskModal('${s.code}')" class="text-xs font-bold text-[#2F66B0] hover:underline">상세 보기</button>
                         <button type="button" onclick="addTaskToPlanner('${s.code}')" class="text-xs font-bold text-[#5C8D4A] hover:underline">+ 업무계획에 담기</button>
                       </div>
                     ` : ''}
@@ -1800,9 +1944,9 @@
           ` : ''}
 
           <div class="pt-2 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-[#52607A]">이어서 물어보기:</span>
+            <span class="text-xs font-semibold text-[#51607A]">이어서 물어보기:</span>
             ${entry.followUps.map(fq => `
-              <button type="button" onclick="askFromChip('${escapeHtml(fq)}')" class="px-3 py-1 rounded-full bg-[#F4F0E8] hover:bg-[#EAE4D8] text-xs font-semibold text-[#1A2B49] transition">
+              <button type="button" onclick="askFromChip('${escapeHtml(fq)}')" class="px-3 py-1 rounded-full bg-[#F2EEE6] hover:bg-[#E8E2D5] text-xs font-semibold text-[#172540] transition">
                 ${escapeHtml(fq)}
               </button>
             `).join('')}
@@ -1822,10 +1966,29 @@
     // ==================== CURRICULUM TAB ====================
     const LEVEL_LABELS = { elem: '초등학교', all: '전체 학교급', kinder: '유치원', mid: '중학교', high: '고등학교', special: '특수학교' };
 
+    function renderElemGradeCards() {
+      const container = document.getElementById('elemGradeCards');
+      const g = state.elemGrade;
+      const cards = g === 'all' ? ELEM_GRADE_CARDS : ELEM_GRADE_CARDS.filter(c => c.grade === g);
+      container.className = cards.length === 1 ? 'grid grid-cols-1 gap-4 text-sm' : 'grid grid-cols-1 md:grid-cols-3 gap-4 text-sm';
+      container.innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl p-4 border border-[#E2EDE0] space-y-2">
+          <div class="font-extrabold text-[#172540] flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color:${c.color}"></span>
+            ${escapeHtml(c.title)}
+          </div>
+          <ul class="space-y-1.5 text-xs text-[#51607A] leading-relaxed">
+            ${c.points.map(pt => `<li class="flex items-start gap-1.5"><span class="text-[#5C8D4A] mt-0.5">•</span><span>${escapeHtml(pt)}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
     function renderCurriculum() {
       const lvl = state.curriculumLevel;
       const box = document.getElementById('elemCheckpointsBox');
       box.classList.toggle('hidden', lvl !== 'elem' && lvl !== 'all');
+      renderElemGradeCards();
 
       const filteredHours = MANDATORY_HOURS.filter(h => lvl === 'all' || h.levels.includes(lvl));
       const checkedCount = filteredHours.filter(h => state.hoursChecked[h.name]).length;
@@ -1835,19 +1998,19 @@
       tbody.innerHTML = filteredHours.map(h => {
         const isChecked = !!state.hoursChecked[h.name];
         return `
-          <tr class="hover:bg-[#FBF9F5] transition ${isChecked ? 'bg-[#F7FBF6]' : ''}">
+          <tr class="hover:bg-[#F8F6F1] transition ${isChecked ? 'bg-[#F7FBF6]' : ''}">
             <td class="py-3 px-3 text-center">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHourCheck('${escapeHtml(h.name)}')"
                 class="w-4 h-4 rounded accent-[#5C8D4A] cursor-pointer" aria-label="${escapeHtml(h.name)} 반영 여부" />
             </td>
-            <td class="py-3 px-3 font-bold text-[#1A2B49]">${escapeHtml(h.name)}</td>
-            <td class="py-3 px-3 text-xs text-[#52607A]">${escapeHtml(h.target)}</td>
+            <td class="py-3 px-3 font-bold text-[#172540]">${escapeHtml(h.name)}</td>
+            <td class="py-3 px-3 text-xs text-[#51607A]">${escapeHtml(h.target)}</td>
             <td class="py-3 px-3">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#EEF6EC] text-[#3F6B31] font-bold text-xs">${escapeHtml(h.hours)}</span>
             </td>
-            <td class="py-3 px-3 text-xs text-[#52607A] leading-relaxed">${escapeHtml(h.desc)}</td>
+            <td class="py-3 px-3 text-xs text-[#51607A] leading-relaxed">${escapeHtml(h.desc)}</td>
             <td class="py-3 px-3 text-right">
-              <button onclick="openTaskModal('${h.code}')" class="text-xs font-bold text-[#3B6FB6] hover:underline whitespace-nowrap">${h.code} →</button>
+              <button onclick="openTaskModal('${h.code}')" class="text-xs font-bold text-[#2F66B0] hover:underline whitespace-nowrap">${h.code} →</button>
             </td>
           </tr>
         `;
@@ -1856,9 +2019,7 @@
       const matchingTasks = TASKS.filter(t => lvl === 'all' ? (t.badges.includes('신규') || t.badges.includes('중점')) : t.levels.includes(lvl));
       document.getElementById('curriculumTasksHeading').textContent = `${LEVEL_LABELS[lvl]} 관련 주요업무 과제`;
       document.getElementById('curriculumTasksCount').textContent = `${matchingTasks.length}건`;
-
-      const grid = document.getElementById('curriculumCardsGrid');
-      grid.innerHTML = matchingTasks.map(t => renderTaskCard(t)).join('');
+      document.getElementById('curriculumCardsGrid').innerHTML = matchingTasks.map(t => renderTaskCard(t)).join('');
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1873,23 +2034,23 @@
       const d = getDirInfo(t.dir);
       const inPlan = state.planner.some(p => p.code === t.code);
       return `
-        <article class="card-friendly bg-white rounded-2xl border border-[#EAE4D8] p-5 flex flex-col justify-between">
+        <article class="bento-card bg-white rounded-2xl border border-[#E8E2D5] p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg text-white" style="background-color:${d.color}">${t.code}</span>
               <div class="flex flex-wrap gap-1">
                 ${t.badges.map(badgeHtml).join('')}
-                <span class="text-[11px] font-medium text-[#52607A] px-2 py-0.5 rounded-full bg-[#F4F0E8] tabular-nums">${t.page}쪽</span>
+                <span class="text-[11px] font-medium text-[#51607A] px-2 py-0.5 rounded-full bg-[#F2EEE6] tabular-nums">${t.page}쪽</span>
               </div>
             </div>
-            <h4 class="text-base font-extrabold text-[#1A2B49] leading-snug cursor-pointer hover:text-[#3B6FB6]" onclick="openTaskModal('${t.code}')">${escapeHtml(t.title)}</h4>
-            <p class="text-xs text-[#52607A] mt-2 leading-relaxed line-clamp-2">${escapeHtml(t.goals[0] || '')}</p>
+            <h4 class="text-base font-extrabold text-[#172540] leading-snug cursor-pointer hover:text-[#2F66B0]" onclick="openTaskModal('${t.code}')">${escapeHtml(t.title)}</h4>
+            <p class="text-xs text-[#51607A] mt-2 leading-relaxed line-clamp-2">${escapeHtml(t.goals[0] || '')}</p>
           </div>
-          <div class="pt-4 mt-4 border-t border-[#EAE4D8] flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-[#52607A] truncate">${escapeHtml(t.dept)}</span>
+          <div class="pt-4 mt-4 border-t border-[#E8E2D5] flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-[#51607A] truncate">${escapeHtml(t.dept)}</span>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="openTaskModal('${t.code}')" class="px-2.5 py-1.5 rounded-lg bg-[#F4F0E8] text-[#1A2B49] text-xs font-bold hover:bg-[#EAE4D8] transition">상세</button>
-              <button onclick="addTaskToPlanner('${t.code}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${inPlan ? 'bg-[#EEF6EC] text-[#5C8D4A]' : 'bg-[#1A2B49] text-white hover:bg-[#263C63]'}">
+              <button onclick="openTaskModal('${t.code}')" class="px-2.5 py-1.5 rounded-lg bg-[#F2EEE6] text-[#172540] text-xs font-bold hover:bg-[#E8E2D5] transition">상세</button>
+              <button onclick="addTaskToPlanner('${t.code}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${inPlan ? 'bg-[#EEF6EC] text-[#5C8D4A]' : 'bg-[#172540] text-white hover:bg-[#24385E]'}">
                 ${inPlan ? '담김 ✓' : '+ 담기'}
               </button>
             </div>
@@ -1931,446 +2092,13 @@
       });
       document.getElementById('explorerResultCount').textContent = `검색 결과 ${filtered.length}건`;
       const grid = document.getElementById('explorerGrid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl border border-[#EAE4D8] p-10 text-center">
-            <p class="text-base font-bold text-[#1A2B49]">조건에 맞는 세부실천과제가 없습니다.</p>
-            <p class="text-xs text-[#52607A] mt-1">검색어를 줄이거나 필터 초기화를 눌러보세요.</p>
-          </div>
-        `;
-      } else {
-        grid.innerHTML = filtered.map(t => renderTaskCard(t)).join('');
-      }
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="col-span-full bg-white rounded-3xl border border-[#E8E2D5] p-10 text-center"><p class="text-base font-bold text-[#172540]">조건에 맞는 세부실천과제가 없습니다.</p><p class="text-xs text-[#51607A] mt-1">검색어를 줄이거나 필터 초기화를 눌러보세요.</p></div>`
+        : filtered.map(t => renderTaskCard(t)).join('');
       if (window.lucide) lucide.createIcons();
     }
 
-    // ==================== MODAL ====================
-    function openTaskModal(code) {
-      const task = TASKS.find(t => t.code === code);
-      if (!task) return;
-      state.currentModalCode = code;
-      const d = getDirInfo(task.dir);
-      document.getElementById('modalMeta').innerHTML = `
-        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg text-white" style="background-color:${d.color}">${task.code}</span>
-        <span class="text-xs font-bold text-[#52607A]">${escapeHtml(task.unit)}</span>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-[#F4F0E8] text-[#1A2B49] font-semibold">${task.page}쪽</span>
-        ${task.pledge !== '-' ? `<span class="text-xs px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-semibold">공약 ${escapeHtml(task.pledge)}</span>` : ''}
-        ${task.badges.map(badgeHtml).join('')}
-      `;
-      document.getElementById('modalTitle').textContent = task.title;
-      document.getElementById('modalDept').textContent = `담당부서: ${task.dept}`;
-
-      const body = document.getElementById('modalBody');
-      body.innerHTML = `
-        <div class="bg-[#FBF9F5] rounded-2xl p-4 border border-[#EAE4D8]">
-          <div class="text-xs font-bold text-[#52607A] mb-2">과제 목표</div>
-          <ul class="space-y-1.5">
-            ${task.goals.map(g => `<li class="flex items-start gap-2 text-[#1A2B49] font-medium"><span class="text-[#3B6FB6] mt-0.5">●</span><span>${escapeHtml(g)}</span></li>`).join('')}
-          </ul>
-        </div>
-        <div class="space-y-3">
-          <div class="text-xs font-bold text-[#52607A]">2027년 추진과제 및 세부 내용</div>
-          ${task.subs.map(s => `
-            <div class="rounded-2xl border border-[#EAE4D8] p-4 bg-white">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="font-extrabold text-[#1A2B49]">${escapeHtml(s.title)}</span>
-                ${s.badge ? badgeHtml(s.badge) : ''}
-              </div>
-              <p class="text-xs sm:text-sm text-[#52607A] leading-relaxed">${escapeHtml(s.detail)}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-
-      const dialog = document.getElementById('taskModalDialog');
-      if (dialog && dialog.resetPosition) dialog.resetPosition();
-      const modal = document.getElementById('taskModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeTaskModal() {
-      const modal = document.getElementById('taskModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      state.currentModalCode = null;
-    }
-
-    // ==================== PLANNER ====================
-    function updatePlannerBadge() {
-      document.getElementById('plannerCountBadge').textContent = state.planner.length;
-    }
-
-    function addTaskToPlanner(code) {
-      const task = TASKS.find(t => t.code === code);
-      if (!task) return;
-      if (state.planner.some(p => p.code === code)) {
-        showToast('이미 업무계획서에 담긴 과제입니다.');
-        return;
-      }
-      state.planner.unshift({
-        id: 'plan-' + Date.now(),
-        code: task.code,
-        title: task.title,
-        dept: '교육과정부 / 담당부서',
-        period: '1학기(3~7월)',
-        owner: '담당 교사',
-        status: '계획중',
-        memo: task.goals[0] || ''
-      });
-      savePlanner();
-      renderPlanner();
-      renderExplorer();
-      renderCurriculum();
-      showToast(`[${task.code}] 과제를 내 업무계획서에 담았습니다.`);
-    }
-
-    function renderPlanner() {
-      updatePlannerBadge();
-      const total = state.planner.length;
-      const prep = state.planner.filter(p => p.period.includes('신학기')).length;
-      const doing = state.planner.filter(p => p.status === '추진중').length;
-      const done = state.planner.filter(p => p.status === '완료').length;
-
-      document.getElementById('planStatTotal').textContent = total + '건';
-      document.getElementById('planStatPrep').textContent = prep + '건';
-      document.getElementById('planStatDoing').textContent = doing + '건';
-      document.getElementById('planStatDone').textContent = done + '건';
-
-      const list = document.getElementById('plannerList');
-      if (total === 0) {
-        list.innerHTML = `
-          <div class="bg-white rounded-3xl border border-[#EAE4D8] p-10 text-center">
-            <p class="text-base font-bold text-[#1A2B49]">아직 담긴 업무계획 항목이 없습니다.</p>
-            <p class="text-xs text-[#52607A] mt-1">질문·검색이나 71대 과제에서 '+ 담기'를 눌러 시작해 보세요.</p>
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = state.planner.map((item, idx) => `
-        <div class="bg-white rounded-2xl border border-[#EAE4D8] p-5 shadow-sm print-break space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#1A2B49] text-white text-xs font-extrabold">${escapeHtml(item.code || '자체')}</span>
-              <h4 class="font-extrabold text-base text-[#1A2B49]">${escapeHtml(item.title)}</h4>
-            </div>
-            <button onclick="removePlanItem(${idx})" class="self-end sm:self-auto text-xs font-semibold text-[#DC2626] hover:underline no-print">삭제</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div>
-              <label class="block font-bold text-[#52607A] mb-1">학교 내 담당부서</label>
-              <input type="text" value="${escapeHtml(item.dept)}" onchange="updatePlanField(${idx}, 'dept', this.value)"
-                class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]" />
-            </div>
-            <div>
-              <label class="block font-bold text-[#52607A] mb-1">추진 시기</label>
-              <select onchange="updatePlanField(${idx}, 'period', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]">
-                ${['신학기 준비(1~2월)', '1학기(3~7월)', '2학기(8~12월)', '연중 상시'].map(p => `<option value="${p}" ${item.period === p ? 'selected' : ''}>${p}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block font-bold text-[#52607A] mb-1">진행 상태</label>
-              <select onchange="updatePlanField(${idx}, 'status', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]">
-                ${['계획중', '추진중', '완료'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-          <div class="text-xs">
-            <label class="block font-bold text-[#52607A] mb-1">실행 메모</label>
-            <input type="text" value="${escapeHtml(item.memo)}" onchange="updatePlanField(${idx}, 'memo', this.value)"
-              placeholder="학년 협의·예산·연수 등 세부 실행 계획" class="w-full px-3 py-2 rounded-xl border border-[#EAE4D8] bg-[#FBF9F5]" />
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function updatePlanField(idx, field, value) {
-      if (!state.planner[idx]) return;
-      state.planner[idx][field] = value;
-      savePlanner();
-      renderPlanner();
-    }
-
-    function removePlanItem(idx) {
-      state.planner.splice(idx, 1);
-      savePlanner();
-      renderPlanner();
-      renderExplorer();
-      renderCurriculum();
-      showToast('업무계획 항목을 삭제했습니다.');
-    }
-
-    function exportPlannerCsv() {
-      const rows = [['과제번호', '사업명', '학교담당부서', '추진시기', '진행상태', '실행메모']];
-      state.planner.forEach(p => {
-        rows.push([p.code || '자체', p.title, p.dept, p.period, p.status, p.memo]);
-      });
-      const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '2027_서울교육_업무계획서.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('업무계획서를 CSV 파일로 저장했습니다.');
-    }
-
-    // ==================== GLOSSARY, ORG CHART & CHARTS ====================
-    function renderOrgChart() {
-      const grid = document.getElementById('orgChartGrid');
-      grid.innerHTML = ORG_CHART.map(grp => `
-        <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-4 space-y-2.5">
-          <div class="flex items-center justify-between pb-2 border-b border-[#EAE4D8]">
-            <h4 class="font-extrabold text-sm text-[#1A2B49]">${escapeHtml(grp.group)}</h4>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background-color:${grp.color}">${escapeHtml(grp.subtitle)}</span>
-          </div>
-          <div class="space-y-2">
-            ${grp.depts.map(d => `
-              <div class="p-2.5 rounded-xl bg-white border ${d.isNew ? 'border-[#FED7AA] bg-[#FFFDF9]' : 'border-[#EAE4D8]'}">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-xs font-bold text-[#1A2B49]">${escapeHtml(d.name)}</span>
-                  ${d.isNew ? '<span class="badge-focus text-[10px] font-extrabold px-1.5 py-0.2 rounded-full shrink-0">신설</span>' : ''}
-                </div>
-                <div class="text-[11px] text-[#52607A] mt-1 leading-snug">${escapeHtml(d.teams)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderGlossary() {
-      const { group, query } = state.glossary;
-      const q = query.trim().toLowerCase();
-      const filtered = GLOSSARY.filter(g => {
-        if (group !== 'all' && g.group !== group) return false;
-        if (q && !(g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))) return false;
-        return true;
-      });
-      const grid = document.getElementById('glossaryGrid');
-      grid.innerHTML = filtered.map(g => {
-        const refCode = g.ref.split('·')[0].trim();
-        return `
-          <div class="rounded-2xl border border-[#EAE4D8] bg-[#FBF9F5] p-4 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-[#EAE4D8] text-[#734F8A]">${escapeHtml(g.group)}</span>
-                <button onclick="openTaskModal('${escapeHtml(refCode)}')" class="text-[11px] font-bold text-[#3B6FB6] hover:underline">${escapeHtml(g.ref)} →</button>
-              </div>
-              <h4 class="font-extrabold text-sm text-[#1A2B49]">${escapeHtml(g.term)}</h4>
-              <p class="text-xs text-[#52607A] mt-1.5 leading-relaxed">${escapeHtml(g.desc)}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderCharts() {
-      if (typeof Chart === 'undefined') return;
-      const sCtx = document.getElementById('studentChart');
-      if (sCtx) {
-        new Chart(sCtx, {
-          type: 'doughnut',
-          data: {
-            labels: ['초등학교 (322,736명)', '고등학교 (197,359명)', '중학교 (193,744명)', '유치원 (58,791명)', '특수·기타 (7,836명)'],
-            datasets: [{
-              data: [322736, 197359, 193744, 58791, 7836],
-              backgroundColor: ['#5C8D4A', '#4A7BB7', '#E87D44', '#C65884', '#734F8A'],
-              borderWidth: 2,
-              borderColor: '#FFFFFF'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { position: 'right', labels: { font: { family: 'Noto Sans KR', size: 11 }, boxWidth: 12 } }
-            }
-          }
-        });
-      }
-      const pCtx = document.getElementById('policyChart');
-      if (pCtx) {
-        new Chart(pCtx, {
-          type: 'bar',
-          data: {
-            labels: POLICY_DIRECTIONS.map(d => d.id + ' ' + d.name.slice(0, 6) + '..'),
-            datasets: [{
-              label: '세부실천과제 수',
-              data: POLICY_DIRECTIONS.map(d => d.count),
-              backgroundColor: POLICY_DIRECTIONS.map(d => d.color),
-              borderRadius: 8
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              y: { beginAtZero: true, ticks: { stepSize: 4, font: { family: 'Noto Sans KR' } } },
-              x: { ticks: { font: { family: 'Noto Sans KR', size: 11 } } }
-            }
-          }
-        });
-      }
-    }
-
-    // ==================== EVENT BINDING & INIT ====================
-    document.addEventListener('DOMContentLoaded', () => {
-      loadStorage();
-      CORPUS = buildSearchCorpus();
-      populateDeptFilter();
-      renderCurriculum();
-      renderExplorer();
-      renderPlanner();
-      renderOrgChart();
-      renderGlossary();
-
-      // Nav tabs
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          switchTab(btn.dataset.tab);
-          if (window.innerWidth < 768) document.getElementById('mainNav').classList.add('hidden');
-        });
-      });
-
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('mainNav').classList.toggle('hidden');
-      });
-
-      // Home Q&A Form
-      const qaInput = document.getElementById('qaInput');
-      const qaClearBtn = document.getElementById('qaClearBtn');
-      qaInput.addEventListener('input', () => {
-        qaClearBtn.classList.toggle('hidden', !qaInput.value.trim());
-      });
-      qaClearBtn.addEventListener('click', () => {
-        qaInput.value = '';
-        qaClearBtn.classList.add('hidden');
-        qaInput.focus();
-      });
-      document.getElementById('qaForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (qaInput.value.trim()) runNotebookQA(qaInput.value);
-      });
-      document.getElementById('quickSearchBtn').addEventListener('click', () => {
-        const q = qaInput.value.trim();
-        state.explorer.query = q;
-        document.getElementById('searchInput').value = q;
-        renderExplorer();
-        switchTab('explorer');
-      });
-      document.querySelectorAll('.qa-chip').forEach(chip => {
-        chip.addEventListener('click', () => askFromChip(chip.dataset.q));
-      });
-      document.getElementById('clearQaThreadBtn').addEventListener('click', () => {
-        state.qaThread = [];
-        renderQaThread();
-      });
-
-      // Curriculum level filter
-      document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.curriculumLevel = btn.dataset.level;
-          document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-          renderCurriculum();
-        });
-      });
-
-      // Explorer filters
-      document.getElementById('searchInput').addEventListener('input', e => {
-        state.explorer.query = e.target.value;
-        renderExplorer();
-      });
-      document.getElementById('deptFilter').addEventListener('change', e => {
-        state.explorer.dept = e.target.value;
-        renderExplorer();
-      });
-      document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.explorer.badge = btn.dataset.badge;
-          document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-          renderExplorer();
-        });
-      });
-      document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.explorer.direction = btn.dataset.dir;
-          document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-          renderExplorer();
-        });
-      });
-      document.getElementById('resetExplorerBtn').addEventListener('click', () => {
-        state.explorer = { direction: 'all', badge: 'all', dept: 'all', query: '' };
-        document.getElementById('searchInput').value = '';
-        document.getElementById('deptFilter').value = 'all';
-        document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.badge === 'all'));
-        document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === 'all'));
-        renderExplorer();
-      });
-
-      // Modal events
-      document.getElementById('closeModalBtn').addEventListener('click', closeTaskModal);
-      document.getElementById('taskModal').addEventListener('click', e => { if (e.target.id === 'taskModal') closeTaskModal(); });
-      document.getElementById('modalAddPlanBtn').addEventListener('click', () => {
-        if (state.currentModalCode) addTaskToPlanner(state.currentModalCode);
-      });
-
-      // Custom plan modal
-      const customModal = document.getElementById('customPlanModal');
-      document.getElementById('addCustomPlanBtn').addEventListener('click', () => {
-        const cd = document.getElementById('customModalDialog');
-        if (cd && cd.resetPosition) cd.resetPosition();
-        customModal.classList.remove('hidden');
-        customModal.classList.add('flex');
-      });
-      const closeCustom = () => {
-        customModal.classList.add('hidden');
-        customModal.classList.remove('flex');
-      };
-      document.getElementById('closeCustomModalBtn').addEventListener('click', closeCustom);
-      document.getElementById('cancelCustomBtn').addEventListener('click', closeCustom);
-      document.getElementById('customPlanForm').addEventListener('submit', e => {
-        e.preventDefault();
-        state.planner.unshift({
-          id: 'custom-' + Date.now(),
-          code: '자체',
-          title: document.getElementById('customTitle').value.trim(),
-          dept: document.getElementById('customDept').value.trim() || '교육과정부',
-          period: document.getElementById('customPeriod').value,
-          owner: '담당 교사',
-          status: '계획중',
-          memo: document.getElementById('customMemo').value.trim()
-        });
-        savePlanner();
-        renderPlanner();
-        document.getElementById('customPlanForm').reset();
-        closeCustom();
-        showToast('새 업무계획 항목을 추가했습니다.');
-      });
-
-      document.getElementById('exportCsvBtn').addEventListener('click', exportPlannerCsv);
-      document.getElementById('printPlanBtn').addEventListener('click', () => window.print());
-
-      // Glossary filters
-      document.getElementById('glossarySearch').addEventListener('input', e => {
-        state.glossary.query = e.target.value;
-        renderGlossary();
-      });
-      document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.glossary.group = btn.dataset.g;
-          document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
-          renderGlossary();
-        });
-      });
-
-
+    // ==================== DRAGGABLE MODALS ====================
     function makeModalDraggable(dialogId, headerId) {
       const dialog = document.getElementById(dialogId);
       const header = document.getElementById(headerId);
@@ -2410,12 +2138,478 @@
       header.addEventListener('pointercancel', stopDrag);
     }
 
+    function openTaskModal(code) {
+      const task = TASKS.find(t => t.code === code);
+      if (!task) return;
+      state.currentModalCode = code;
+      const d = getDirInfo(task.dir);
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg text-white" style="background-color:${d.color}">${task.code}</span>
+        <span class="text-xs font-bold text-[#51607A]">${escapeHtml(task.unit)}</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-[#F2EEE6] text-[#172540] font-semibold">${task.page}쪽</span>
+        ${task.pledge !== '-' ? `<span class="text-xs px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] font-semibold">공약 ${escapeHtml(task.pledge)}</span>` : ''}
+        ${task.badges.map(badgeHtml).join('')}
+      `;
+      document.getElementById('modalTitle').textContent = task.title;
+      document.getElementById('modalDept').textContent = `담당부서: ${task.dept}`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="bg-[#F8F6F1] rounded-2xl p-4 border border-[#E8E2D5]">
+          <div class="text-xs font-bold text-[#51607A] mb-2">과제 목표</div>
+          <ul class="space-y-1.5">
+            ${task.goals.map(g => `<li class="flex items-start gap-2 text-[#172540] font-medium"><span class="text-[#2F66B0] mt-0.5">●</span><span>${escapeHtml(g)}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-[#51607A]">2027년 추진과제 및 세부 내용</div>
+          ${task.subs.map(s => `
+            <div class="rounded-2xl border border-[#E8E2D5] p-4 bg-white">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-extrabold text-[#172540]">${escapeHtml(s.title)}</span>
+                ${s.badge ? badgeHtml(s.badge) : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-[#51607A] leading-relaxed">${escapeHtml(s.detail)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const dialog = document.getElementById('taskModalDialog');
+      if (dialog && dialog.resetPosition) dialog.resetPosition();
+      const modal = document.getElementById('taskModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTaskModal() {
+      const modal = document.getElementById('taskModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.currentModalCode = null;
+    }
+
+    // ==================== PLANNER (LIST & KANBAN) ====================
+    function updatePlannerBadge() {
+      document.getElementById('plannerCountBadge').textContent = state.planner.length;
+    }
+
+    function addTaskToPlanner(code) {
+      const task = TASKS.find(t => t.code === code);
+      if (!task) return;
+      if (state.planner.some(p => p.code === code)) {
+        showToast('이미 업무계획서에 담긴 과제입니다.');
+        return;
+      }
+      state.planner.unshift({
+        id: 'plan-' + Date.now(), code: task.code, title: task.title,
+        dept: '교육과정부 / 담당부서', period: '1학기(3~7월)',
+        owner: '담당 교사', status: '계획중', memo: task.goals[0] || ''
+      });
+      savePlanner();
+      renderPlanner();
+      renderExplorer();
+      renderCurriculum();
+      showToast(`[${task.code}] 과제를 내 업무계획서에 담았습니다.`);
+    }
+
+    function renderPlanner() {
+      updatePlannerBadge();
+      const total = state.planner.length;
+      document.getElementById('planStatTotal').textContent = total + '건';
+      document.getElementById('planStatPrep').textContent = state.planner.filter(p => p.period.includes('신학기')).length + '건';
+      document.getElementById('planStatDoing').textContent = state.planner.filter(p => p.status === '추진중').length + '건';
+      document.getElementById('planStatDone').textContent = state.planner.filter(p => p.status === '완료').length + '건';
+
+      const list = document.getElementById('plannerList');
+      if (total === 0) {
+        list.innerHTML = `<div class="bg-white rounded-3xl border border-[#E8E2D5] p-10 text-center"><p class="text-base font-bold text-[#172540]">아직 담긴 업무계획 항목이 없습니다.</p><p class="text-xs text-[#51607A] mt-1">질문·검색이나 71대 과제에서 '+ 담기'를 눌러 시작해 보세요.</p></div>`;
+        return;
+      }
+
+      if (state.plannerView === 'kanban') {
+        const cols = [
+          { key: '계획중', color: '#E87D44', bg: '#FFF7ED' },
+          { key: '추진중', color: '#4A7BB7', bg: '#EFF6FF' },
+          { key: '완료', color: '#5C8D4A', bg: '#EEF6EC' }
+        ];
+        list.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${cols.map(col => {
+              const items = state.planner.map((p, i) => ({ ...p, idx: i })).filter(p => p.status === col.key);
+              return `
+                <div class="rounded-3xl border border-[#E8E2D5] bg-white p-4 space-y-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-[#E8E2D5]">
+                    <span class="text-sm font-extrabold text-[#172540]">${col.key}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full tabular-nums" style="background-color:${col.bg};color:${col.color}">${items.length}</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${items.length === 0 ? `<p class="text-xs text-[#8C97AB] py-4 text-center">항목 없음</p>` : items.map(item => `
+                      <div class="rounded-2xl border border-[#E8E2D5] bg-[#F8F6F1] p-3.5 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="px-2 py-0.5 rounded-md bg-[#172540] text-white text-[11px] font-bold">${escapeHtml(item.code || '자체')}</span>
+                          <span class="text-[11px] text-[#51607A]">${escapeHtml(item.period)}</span>
+                        </div>
+                        <div class="text-xs font-extrabold text-[#172540] leading-snug">${escapeHtml(item.title)}</div>
+                        <div class="text-[11px] text-[#51607A]">${escapeHtml(item.dept)}</div>
+                        <div class="flex flex-wrap gap-1 pt-1">
+                          ${cols.filter(c => c.key !== col.key).map(target => `
+                            <button onclick="updatePlanField(${item.idx}, 'status', '${target.key}')" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-white border border-[#E8E2D5] hover:bg-[#F2EEE6] text-[#172540]">→ ${target.key}</button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.planner.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-[#E8E2D5] p-5 shadow-sm print-break space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#172540] text-white text-xs font-extrabold">${escapeHtml(item.code || '자체')}</span>
+              <h4 class="font-extrabold text-base text-[#172540]">${escapeHtml(item.title)}</h4>
+            </div>
+            <button onclick="removePlanItem(${idx})" class="self-end sm:self-auto text-xs font-semibold text-[#DC2626] hover:underline no-print">삭제</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-[#51607A] mb-1">학교 내 담당부서</label>
+              <input type="text" value="${escapeHtml(item.dept)}" onchange="updatePlanField(${idx}, 'dept', this.value)"
+                class="w-full px-3 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1]" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#51607A] mb-1">추진 시기</label>
+              <select onchange="updatePlanField(${idx}, 'period', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1]">
+                ${['신학기 준비(1~2월)', '1학기(3~7월)', '2학기(8~12월)', '연중 상시'].map(p => `<option value="${p}" ${item.period === p ? 'selected' : ''}>${p}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#51607A] mb-1">진행 상태</label>
+              <select onchange="updatePlanField(${idx}, 'status', this.value)" class="w-full px-3 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1]">
+                ${['계획중', '추진중', '완료'].map(s => `<option value="${s}" ${item.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="text-xs">
+            <label class="block font-bold text-[#51607A] mb-1">실행 메모</label>
+            <input type="text" value="${escapeHtml(item.memo)}" onchange="updatePlanField(${idx}, 'memo', this.value)"
+              placeholder="학년 협의·예산·연수 등 세부 실행 계획" class="w-full px-3 py-2 rounded-xl border border-[#E8E2D5] bg-[#F8F6F1]" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePlanField(idx, field, value) {
+      if (!state.planner[idx]) return;
+      state.planner[idx][field] = value;
+      savePlanner();
+      renderPlanner();
+    }
+
+    function removePlanItem(idx) {
+      state.planner.splice(idx, 1);
+      savePlanner();
+      renderPlanner();
+      renderExplorer();
+      renderCurriculum();
+      showToast('업무계획 항목을 삭제했습니다.');
+    }
+
+    function exportPlannerCsv() {
+      const rows = [['과제번호', '사업명', '학교담당부서', '추진시기', '진행상태', '실행메모']];
+      state.planner.forEach(p => rows.push([p.code || '자체', p.title, p.dept, p.period, p.status, p.memo]));
+      const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2027_서울교육_업무계획서.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('업무계획서를 CSV 파일로 저장했습니다.');
+    }
+
+    // ==================== GLOSSARY, ORG CHART & CHARTS ====================
+    function renderOrgChart() {
+      document.getElementById('orgChartGrid').innerHTML = ORG_CHART.map(grp => `
+        <div class="rounded-2xl border border-[#E8E2D5] bg-[#F8F6F1] p-4 space-y-2.5">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E8E2D5]">
+            <h4 class="font-extrabold text-sm text-[#172540]">${escapeHtml(grp.group)}</h4>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background-color:${grp.color}">${escapeHtml(grp.subtitle)}</span>
+          </div>
+          <div class="space-y-2">
+            ${grp.depts.map(d => `
+              <div class="p-2.5 rounded-xl bg-white border ${d.isNew ? 'border-[#FED7AA] bg-[#FFFDF9]' : 'border-[#E8E2D5]'}">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-bold text-[#172540]">${escapeHtml(d.name)}</span>
+                  ${d.isNew ? '<span class="badge-focus text-[10px] font-extrabold px-1.5 py-0.2 rounded-full shrink-0">신설</span>' : ''}
+                </div>
+                <div class="text-[11px] text-[#51607A] mt-1 leading-snug">${escapeHtml(d.teams)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGlossary() {
+      const { group, query } = state.glossary;
+      const q = query.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(g => {
+        if (group !== 'all' && g.group !== group) return false;
+        if (q && !(g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('glossaryGrid').innerHTML = filtered.map(g => {
+        const refCode = g.ref.split('·')[0].trim();
+        return `
+          <div class="rounded-2xl border border-[#E8E2D5] bg-[#F8F6F1] p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-[#E8E2D5] text-[#734F8A]">${escapeHtml(g.group)}</span>
+                <button onclick="openTaskModal('${escapeHtml(refCode)}')" class="text-[11px] font-bold text-[#2F66B0] hover:underline">${escapeHtml(g.ref)} →</button>
+              </div>
+              <h4 class="font-extrabold text-sm text-[#172540]">${escapeHtml(g.term)}</h4>
+              <p class="text-xs text-[#51607A] mt-1.5 leading-relaxed">${escapeHtml(g.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const sCtx = document.getElementById('studentChart');
+      if (sCtx) {
+        new Chart(sCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['초등학교 (322,736명)', '고등학교 (197,359명)', '중학교 (193,744명)', '유치원 (58,791명)', '특수·기타 (7,836명)'],
+            datasets: [{
+              data: [322736, 197359, 193744, 58791, 7836],
+              backgroundColor: ['#5C8D4A', '#4A7BB7', '#E87D44', '#C65884', '#734F8A'],
+              borderWidth: 2, borderColor: '#FFFFFF'
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { family: 'Noto Sans KR', size: 11 }, boxWidth: 12 } } } }
+        });
+      }
+      const pCtx = document.getElementById('policyChart');
+      if (pCtx) {
+        new Chart(pCtx, {
+          type: 'bar',
+          data: {
+            labels: POLICY_DIRECTIONS.map(d => d.id + ' ' + d.name.slice(0, 6) + '..'),
+            datasets: [{ label: '세부실천과제 수', data: POLICY_DIRECTIONS.map(d => d.count), backgroundColor: POLICY_DIRECTIONS.map(d => d.color), borderRadius: 8 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 4, font: { family: 'Noto Sans KR' } } }, x: { ticks: { font: { family: 'Noto Sans KR', size: 11 } } } }
+          }
+        });
+      }
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      CORPUS = buildSearchCorpus();
+      populateDeptFilter();
+      renderTimeline();
+      renderCurriculum();
+      renderExplorer();
+      renderPlanner();
+      renderOrgChart();
+      renderGlossary();
+
+      const toggleLargeFont = () => {
+        document.body.classList.toggle('large-text');
+        showToast(document.body.classList.contains('large-text') ? '큰 글씨 모드를 켰습니다.' : '기본 글씨 크기로 돌아갑니다.');
+      };
+      document.getElementById('fontToggleBtn').addEventListener('click', toggleLargeFont);
+      document.getElementById('fontToggleBtnMobile').addEventListener('click', toggleLargeFont);
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+          if (window.innerWidth < 768) document.getElementById('mainNav').classList.add('hidden');
+        });
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mainNav').classList.toggle('hidden');
+      });
+
+      const qaInput = document.getElementById('qaInput');
+      const qaClearBtn = document.getElementById('qaClearBtn');
+      qaInput.addEventListener('input', () => {
+        qaClearBtn.classList.toggle('hidden', !qaInput.value.trim());
+        updateLiveSuggest(qaInput.value);
+      });
+      qaClearBtn.addEventListener('click', () => {
+        qaInput.value = '';
+        qaClearBtn.classList.add('hidden');
+        document.getElementById('liveSuggestBox').classList.add('hidden');
+        qaInput.focus();
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#qaInput') && !e.target.closest('#liveSuggestBox')) {
+          document.getElementById('liveSuggestBox').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('qaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (qaInput.value.trim()) runNotebookQA(qaInput.value);
+      });
+      document.getElementById('quickSearchBtn').addEventListener('click', () => {
+        const q = qaInput.value.trim();
+        state.explorer.query = q;
+        document.getElementById('searchInput').value = q;
+        renderExplorer();
+        switchTab('explorer');
+      });
+      document.querySelectorAll('.qa-chip').forEach(chip => {
+        chip.addEventListener('click', () => askFromChip(chip.dataset.q));
+      });
+      document.getElementById('clearQaThreadBtn').addEventListener('click', () => {
+        state.qaThread = [];
+        renderQaThread();
+      });
+
+      document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.curriculumLevel = btn.dataset.level;
+          document.querySelectorAll('#levelFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderCurriculum();
+        });
+      });
+
+      document.querySelectorAll('#elemGradeFilter .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.elemGrade = btn.dataset.grade;
+          document.querySelectorAll('#elemGradeFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderElemGradeCards();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.explorer.query = e.target.value;
+        renderExplorer();
+      });
+      document.getElementById('deptFilter').addEventListener('change', e => {
+        state.explorer.dept = e.target.value;
+        renderExplorer();
+      });
+      document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.explorer.badge = btn.dataset.badge;
+          document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderExplorer();
+        });
+      });
+      document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.explorer.direction = btn.dataset.dir;
+          document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderExplorer();
+        });
+      });
+      document.getElementById('resetExplorerBtn').addEventListener('click', () => {
+        state.explorer = { direction: 'all', badge: 'all', dept: 'all', query: '' };
+        document.getElementById('searchInput').value = '';
+        document.getElementById('deptFilter').value = 'all';
+        document.querySelectorAll('#badgeFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.badge === 'all'));
+        document.querySelectorAll('#directionFilterGroup .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === 'all'));
+        renderExplorer();
+      });
+
+      document.getElementById('viewModeListBtn').addEventListener('click', () => {
+        state.plannerView = 'list';
+        document.getElementById('viewModeListBtn').classList.add('active');
+        document.getElementById('viewModeKanbanBtn').classList.remove('active');
+        renderPlanner();
+      });
+      document.getElementById('viewModeKanbanBtn').addEventListener('click', () => {
+        state.plannerView = 'kanban';
+        document.getElementById('viewModeKanbanBtn').classList.add('active');
+        document.getElementById('viewModeListBtn').classList.remove('active');
+        renderPlanner();
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeTaskModal);
+      document.getElementById('taskModal').addEventListener('click', e => { if (e.target.id === 'taskModal') closeTaskModal(); });
+      document.getElementById('modalAddPlanBtn').addEventListener('click', () => {
+        if (state.currentModalCode) addTaskToPlanner(state.currentModalCode);
+      });
+
+      const customModal = document.getElementById('customPlanModal');
+      document.getElementById('addCustomPlanBtn').addEventListener('click', () => {
+        const cd = document.getElementById('customModalDialog');
+        if (cd && cd.resetPosition) cd.resetPosition();
+        customModal.classList.remove('hidden');
+        customModal.classList.add('flex');
+      });
+      const closeCustom = () => {
+        customModal.classList.add('hidden');
+        customModal.classList.remove('flex');
+      };
+      document.getElementById('closeCustomModalBtn').addEventListener('click', closeCustom);
+      document.getElementById('cancelCustomBtn').addEventListener('click', closeCustom);
+      document.getElementById('customPlanForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.planner.unshift({
+          id: 'custom-' + Date.now(), code: '자체',
+          title: document.getElementById('customTitle').value.trim(),
+          dept: document.getElementById('customDept').value.trim() || '교육과정부',
+          period: document.getElementById('customPeriod').value,
+          owner: '담당 교사', status: '계획중',
+          memo: document.getElementById('customMemo').value.trim()
+        });
+        savePlanner();
+        renderPlanner();
+        document.getElementById('customPlanForm').reset();
+        closeCustom();
+        showToast('새 업무계획 항목을 추가했습니다.');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', exportPlannerCsv);
+      document.getElementById('printPlanBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('glossarySearch').addEventListener('input', e => {
+        state.glossary.query = e.target.value;
+        renderGlossary();
+      });
+      document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.glossary.group = btn.dataset.g;
+          document.querySelectorAll('#glossaryGroupFilter .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderGlossary();
+        });
+      });
+
       makeModalDraggable('taskModalDialog', 'taskModalHeader');
       makeModalDraggable('customModalDialog', 'customModalHeader');
+
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           closeTaskModal();
           closeCustom();
+          document.getElementById('liveSuggestBox').classList.add('hidden');
+        }
+        if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
+            !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          switchTab('home');
+          setTimeout(() => qaInput.focus(), 40);
         }
       });
 
