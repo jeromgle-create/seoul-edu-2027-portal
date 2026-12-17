@@ -1966,19 +1966,17 @@
             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
             .map(m => (m.name || '').replace(/^models\//, ''))
             .filter(isTextGeminiModel);
-          if (activeModels.length > 0 && (!isTextGeminiModel(model) || !activeModels.includes(model))) {
+          if (activeModels.length > 0) {
             const best = pickBestTextGeminiModel(activeModels);
-            if (best) {
-              model = best;
-              if (modSel) {
-                if (!Array.from(modSel.options).some(o => o.value === best)) {
-                  const opt = document.createElement('option');
-                  opt.value = best;
-                  opt.textContent = `${best} (텍스트 전용 자동 감지)`;
-                  modSel.appendChild(opt);
-                }
-                modSel.value = best;
-              }
+            if (!isTextGeminiModel(model) || !activeModels.includes(model)) {
+              if (best) model = best;
+            }
+            if (modSel) {
+              const sorted = [...activeModels].sort((a, b) => (a === best ? -1 : b === best ? 1 : a.localeCompare(b)));
+              modSel.innerHTML = sorted.slice(0, 12).map(name =>
+                `<option value="${escapeHtml(name)}">${escapeHtml(name)}${name === best ? ' (권장)' : ''}</option>`
+              ).join('');
+              modSel.value = model;
             }
           }
         } else if (key.startsWith('AQ.') && (listRes.status === 401 || listRes.status === 403)) {
@@ -2095,7 +2093,7 @@
       const msg = raw.replace(/AQ\.[A-Za-z0-9._-]+/g, '[API_KEY]').replace(/AIza[A-Za-z0-9._-]+/g, '[API_KEY]');
       const low = msg.toLowerCase();
       if (low.includes('timeout') || low.includes('aborted')) {
-        return '응답 시간 초과(30초): Google 서버 응답이 일시적으로 지연되었습니다. 잠시 후 다시 질문하거나 모델을 gemini-2.0-flash로 바꿔 보세요.';
+        return '응답 시간 초과(30초): Google 서버 응답이 일시적으로 지연되었습니다. 잠시 후 다시 질문해 주세요.';
       }
       if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('load failed')) {
         return '네트워크/보안 차단: 캔버스 미리보기에서는 외부 API가 차단될 수 있으니 배포 사이트(Vercel)에서 확인해 보세요.';
@@ -2110,7 +2108,7 @@
         return '권한/도메인 제한(403): Google Cloud에서 키의 웹사이트 제한 설정을 확인하세요.';
       }
       if (low.includes('404') || low.includes('not found')) {
-        return '모델 미지원(404): AI 설정에서 모델을 gemini-2.0-flash로 변경해 보세요.';
+        return '모델 미지원(404): AI 설정에서 [연결 테스트]를 눌러 사용 가능한 모델로 자동 연결해 보세요.';
       }
       if (low.includes('503') || low.includes('high demand') || low.includes('overloaded')) {
         return '서버 일시 혼잡(503): 현재 해당 모델에 요청이 몰려 있습니다. 잠시 후 다시 질문하거나 다른 모델로 전환해 보세요.';
@@ -2199,25 +2197,27 @@
       const isRetryableStatus = res.status === 503 || res.status === 429;
       const isModelIssue = isRetryableStatus || res.status === 404 || (res.status === 400 && /modalit|not supported by the model|not found/i.test(errText));
 
+      const firstRes = res;
       if (isModelIssue) {
         const fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.0-flash-lite'].filter(m => m !== activeModel);
         for (const fb of fallbacks) {
-          res = await tryNative(fb);
-          if (res.ok) {
+          const fbRes = await tryNative(fb);
+          if (fbRes.ok) {
             state.geminiModel = fb;
             try { localStorage.setItem(GEMINI_MODEL_STORAGE, fb); } catch (e) {}
-            return res.json();
+            return fbRes.json();
           }
         }
         const discovered = await discoverActiveGeminiModel(apiKey);
         if (discovered && discovered !== activeModel) {
-          res = await tryNative(discovered);
-          if (res.ok) {
+          const dRes = await tryNative(discovered);
+          if (dRes.ok) {
             state.geminiModel = discovered;
             try { localStorage.setItem(GEMINI_MODEL_STORAGE, discovered); } catch (e) {}
-            return res.json();
+            return dRes.json();
           }
         }
+        res = firstRes;
       }
 
       // If AQ. key is bound to Vertex AI Express Mode, retry Vertex Express endpoint on 401/403
