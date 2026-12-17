@@ -1712,6 +1712,7 @@
     const GEMINI_KEY_STORAGE = 'seoul_edu_2027_gemini_key_v1';
     const GEMINI_ENC_STORAGE = 'seoul_edu_2027_gemini_enc_v2';
     const GEMINI_MODEL_STORAGE = 'seoul_edu_2027_gemini_model_v1';
+    const GEMINI_MODELS_LIST_STORAGE = 'seoul_edu_2027_gemini_models_v1';
 
     const DEFAULT_PLANNER = [
       { id: 'init-1', code: '2-2-2', title: '초 3~6학년군 학교자율시간 편성·운영 및 초1·초6 전환기 교육과정 반영', dept: '교육과정부', period: '신학기 준비(1~2월)', owner: '교육과정부장', status: '계획중', memo: '학년군별 최소 1학기 이상 편성, 「인성차차4」(29차시)·「인성차차6」(32차시) 연계 검토' },
@@ -1735,6 +1736,7 @@
       qaHistory: [],
       geminiApiKey: '',
       geminiModel: 'gemini-2.5-flash',
+      availableGeminiModels: [],
       currentModalCode: null
     };
 
@@ -1761,6 +1763,11 @@
         state.geminiModel = isTextGeminiModel(savedModel) ? savedModel : 'gemini-2.5-flash';
         if (state.geminiModel !== savedModel) {
           localStorage.setItem(GEMINI_MODEL_STORAGE, state.geminiModel);
+        }
+        const savedList = localStorage.getItem(GEMINI_MODELS_LIST_STORAGE);
+        if (savedList) {
+          const parsed = JSON.parse(savedList);
+          if (Array.isArray(parsed)) state.availableGeminiModels = parsed.filter(isTextGeminiModel);
         }
       } catch (e) { state.geminiApiKey = ''; }
     }
@@ -1831,6 +1838,21 @@
       }
     }
 
+    function populateGeminiModelSelect(selectedModel) {
+      const modSel = document.getElementById('geminiModelSelect');
+      if (!modSel) return;
+      const baseList = (state.availableGeminiModels && state.availableGeminiModels.length > 0)
+        ? state.availableGeminiModels
+        : ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-flash-latest'];
+      const best = pickBestTextGeminiModel(baseList);
+      const sorted = [...baseList].sort((a, b) => (a === best ? -1 : b === best ? 1 : a.localeCompare(b)));
+      modSel.innerHTML = sorted.slice(0, 20).map(name =>
+        `<option value="${escapeHtml(name)}">${escapeHtml(name)}${name === best ? ' (권장)' : ''}</option>`
+      ).join('');
+      const target = selectedModel && sorted.includes(selectedModel) ? selectedModel : (best || sorted[0]);
+      if (target) modSel.value = target;
+    }
+
     function openAiSettings() {
       const aiModal = document.getElementById('aiSettingsModal');
       if (!aiModal) return;
@@ -1851,7 +1873,25 @@
       }
       const visBtn = document.getElementById('toggleKeyVisBtn');
       if (visBtn) visBtn.textContent = '보기';
-      if (modSel) modSel.value = state.geminiModel || 'gemini-2.5-flash';
+      populateGeminiModelSelect(state.geminiModel || 'gemini-2.5-flash');
+      if (state.geminiApiKey && (!state.availableGeminiModels || state.availableGeminiModels.length === 0)) {
+        fetchWithTimeout(
+          'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+          { headers: { 'x-goog-api-key': state.geminiApiKey.trim() } },
+          5000
+        ).then(r => r.ok ? r.json() : null).then(d => {
+          if (!d) return;
+          const list = (d.models || [])
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => (m.name || '').replace(/^models\//, ''))
+            .filter(isTextGeminiModel);
+          if (list.length > 0) {
+            state.availableGeminiModels = list;
+            try { localStorage.setItem(GEMINI_MODELS_LIST_STORAGE, JSON.stringify(list)); } catch (e) {}
+            populateGeminiModelSelect(state.geminiModel);
+          }
+        }).catch(() => {});
+      }
       if (testBox) testBox.classList.add('hidden');
 
       let hasEncrypted = false;
@@ -1971,13 +2011,9 @@
             if (!isTextGeminiModel(model) || !activeModels.includes(model)) {
               if (best) model = best;
             }
-            if (modSel) {
-              const sorted = [...activeModels].sort((a, b) => (a === best ? -1 : b === best ? 1 : a.localeCompare(b)));
-              modSel.innerHTML = sorted.slice(0, 12).map(name =>
-                `<option value="${escapeHtml(name)}">${escapeHtml(name)}${name === best ? ' (권장)' : ''}</option>`
-              ).join('');
-              modSel.value = model;
-            }
+            state.availableGeminiModels = activeModels;
+            try { localStorage.setItem(GEMINI_MODELS_LIST_STORAGE, JSON.stringify(activeModels)); } catch (e) {}
+            populateGeminiModelSelect(model);
           }
         } else if (key.startsWith('AQ.') && (listRes.status === 401 || listRes.status === 403)) {
           const vertexUrl = `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
@@ -2055,6 +2091,8 @@
       } else {
         try {
           localStorage.removeItem(GEMINI_ENC_STORAGE);
+        localStorage.removeItem(GEMINI_MODELS_LIST_STORAGE);
+        state.availableGeminiModels = [];
           localStorage.removeItem(GEMINI_KEY_STORAGE);
           sessionStorage.setItem(GEMINI_KEY_STORAGE, keyToSave);
         } catch (err) {}
