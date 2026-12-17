@@ -1757,7 +1757,11 @@
           localStorage.removeItem(GEMINI_KEY_STORAGE);
         }
         state.geminiApiKey = sessionStorage.getItem(GEMINI_KEY_STORAGE) || '';
-        state.geminiModel = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
+        const savedModel = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
+        state.geminiModel = isTextGeminiModel(savedModel) ? savedModel : 'gemini-2.5-flash';
+        if (state.geminiModel !== savedModel) {
+          localStorage.setItem(GEMINI_MODEL_STORAGE, state.geminiModel);
+        }
       } catch (e) { state.geminiApiKey = ''; }
     }
 
@@ -1950,7 +1954,7 @@
       try {
         // Fast metadata check (~0.3s) instead of waiting for full LLM generation
         const listRes = await fetchWithTimeout(
-          'https://generativelanguage.googleapis.com/v1beta/models?pageSize=50',
+          'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
           { headers: { 'x-goog-api-key': key } },
           5000
         );
@@ -1959,19 +1963,17 @@
           const listData = await listRes.json();
           const activeModels = (listData.models || [])
             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => (m.name || '').replace(/^models\//, ''));
-          if (activeModels.length > 0 && !activeModels.includes(model)) {
-            const best = activeModels.find(n => /2\.5-flash/i.test(n))
-              || activeModels.find(n => /2\.0-flash/i.test(n))
-              || activeModels.find(n => /flash/i.test(n))
-              || activeModels[0];
+            .map(m => (m.name || '').replace(/^models\//, ''))
+            .filter(isTextGeminiModel);
+          if (activeModels.length > 0 && (!isTextGeminiModel(model) || !activeModels.includes(model))) {
+            const best = pickBestTextGeminiModel(activeModels);
             if (best) {
               model = best;
               if (modSel) {
                 if (!Array.from(modSel.options).some(o => o.value === best)) {
                   const opt = document.createElement('option');
                   opt.value = best;
-                  opt.textContent = `${best} (자동 감지됨)`;
+                  opt.textContent = `${best} (텍스트 전용 자동 감지)`;
                   modSel.appendChild(opt);
                 }
                 modSel.value = best;
@@ -2104,6 +2106,9 @@
       if (low.includes('404') || low.includes('not found')) {
         return '모델 미지원(404): AI 설정에서 모델을 gemini-2.0-flash로 변경해 보세요.';
       }
+      if (low.includes('503') || low.includes('high demand') || low.includes('overloaded')) {
+        return '서버 일시 혼잡(503): 현재 해당 모델에 요청이 몰려 있습니다. 잠시 후 다시 질문하거나 다른 모델로 전환해 보세요.';
+      }
       if (low.includes('429') || low.includes('quota') || low.includes('resource_exhausted')) {
         return '무료 할당량 초과(429): 잠시 후 다시 시도하거나 새 API 키를 발급받으세요.';
       }
@@ -2117,22 +2122,43 @@
       return safe;
     }
 
+    function isTextGeminiModel(name) {
+      const n = String(name || '').replace(/^models\//, '').toLowerCase();
+      if (!n.includes('gemini')) return false;
+      if (/(tts|audio|image|imagen|veo|video|embed|embedding|robotics|computer-use|native-audio|live|dialog|aqa|transcribe)/.test(n)) {
+        return false;
+      }
+      return true;
+    }
+
+    function pickBestTextGeminiModel(names) {
+      const valid = (names || []).map(x => String(x || '').replace(/^models\//, '')).filter(isTextGeminiModel);
+      if (valid.length === 0) return null;
+      return valid.find(n => /^gemini-2\.5-flash$/i.test(n))
+        || valid.find(n => /^gemini-2\.0-flash$/i.test(n))
+        || valid.find(n => /^gemini-flash-latest$/i.test(n))
+        || valid.find(n => /2\.5-flash/i.test(n) && !/lite|8b/i.test(n))
+        || valid.find(n => /2\.0-flash/i.test(n) && !/lite|8b/i.test(n))
+        || valid.find(n => /flash/i.test(n) && !/preview|exp|lite|8b/i.test(n))
+        || valid.find(n => /flash/i.test(n))
+        || valid.find(n => !/preview|exp/i.test(n))
+        || valid[0];
+    }
+
     async function discoverActiveGeminiModel(apiKey) {
       try {
-        const listRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-          headers: { 'x-goog-api-key': apiKey }
-        });
+        const listRes = await fetchWithTimeout(
+          'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100',
+          { headers: { 'x-goog-api-key': apiKey } },
+          5000
+        );
         if (!listRes.ok) return null;
         const listData = await listRes.json();
-        const models = (listData.models || []).filter(m =>
-          Array.isArray(m.supportedGenerationMethods) &&
-          m.supportedGenerationMethods.includes('generateContent') &&
-          /gemini/i.test(m.name || '')
-        );
-        const preferred = models.find(m => /flash/i.test(m.name) && !/8b|lite/i.test(m.name))
-          || models.find(m => /flash/i.test(m.name))
-          || models[0];
-        return preferred ? preferred.name.replace(/^models\//, '') : null;
+        const textModels = (listData.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => (m.name || '').replace(/^models\//, ''))
+          .filter(isTextGeminiModel);
+        return pickBestTextGeminiModel(textModels);
       } catch (e) {
         return null;
       }
@@ -2140,6 +2166,12 @@
 
     async function sendGeminiRequest(model, rawKey, payload) {
       const apiKey = (rawKey || '').trim();
+      let activeModel = isTextGeminiModel(model) ? model : 'gemini-2.5-flash';
+      if (activeModel !== model) {
+        state.geminiModel = activeModel;
+        try { localStorage.setItem(GEMINI_MODEL_STORAGE, activeModel); } catch (e) {}
+      }
+
       const tryNative = async (mName) => {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mName)}:generateContent`;
         return fetchWithTimeout(url, {
@@ -2149,12 +2181,20 @@
         }, 12000);
       };
 
-      let res = await tryNative(model);
+      let res = await tryNative(activeModel);
       if (res.ok) return res.json();
 
-      // Auto-fallback on 404 (model ID mismatch)
-      if (res.status === 404) {
-        const fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(m => m !== model);
+      // Peek error if 400 (e.g. non-text modality mismatch) or 404 (model not found)
+      let errText = '';
+      if (res.status === 400 || res.status === 404) {
+        const peek = await res.clone().json().catch(() => ({}));
+        errText = String(peek?.error?.message || '');
+      }
+      const isRetryableStatus = res.status === 503 || res.status === 429;
+      const isModelIssue = isRetryableStatus || res.status === 404 || (res.status === 400 && /modalit|not supported by the model|not found/i.test(errText));
+
+      if (isModelIssue) {
+        const fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-2.0-flash-lite'].filter(m => m !== activeModel);
         for (const fb of fallbacks) {
           res = await tryNative(fb);
           if (res.ok) {
@@ -2164,7 +2204,7 @@
           }
         }
         const discovered = await discoverActiveGeminiModel(apiKey);
-        if (discovered) {
+        if (discovered && discovered !== activeModel) {
           res = await tryNative(discovered);
           if (res.ok) {
             state.geminiModel = discovered;
@@ -2176,12 +2216,12 @@
 
       // If AQ. key is bound to Vertex AI Express Mode, retry Vertex Express endpoint on 401/403
       if (apiKey.startsWith('AQ.') && (res.status === 401 || res.status === 403)) {
-        const vertexUrl = `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const vRes = await fetch(vertexUrl, {
+        const vertexUrl = `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const vRes = await fetchWithTimeout(vertexUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
-        });
+        }, 12000);
         if (vRes.ok) return vRes.json();
         const vErr = await vRes.json().catch(() => ({}));
         throw new Error((vErr?.error?.message || '') + ` (${vRes.status})`);
