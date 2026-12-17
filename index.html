@@ -2253,9 +2253,9 @@ ${contextText || '직접 일치하는 근거가 부족합니다.'}`;
 
       const data = await sendGeminiRequest(state.geminiModel, state.geminiApiKey, {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.3, maxOutputTokens: 900 }
+        generationConfig: { temperature: 0.3, maxOutputTokens: 4096 }
       });
-      const answerText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      const answerText = data?.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('').trim();
       if (!answerText) throw new Error('빈 응답이 반환되었습니다.');
       return answerText;
     }
