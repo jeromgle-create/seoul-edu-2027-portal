@@ -2086,13 +2086,17 @@
     }
 
     function diagnoseGeminiError(err) {
-      const msg = String(err && err.message ? err.message : err || '');
+      const raw = String(err && err.message ? err.message : err || '');
+      const msg = raw.replace(/AQ\.[A-Za-z0-9._-]+/g, '[API_KEY]').replace(/AIza[A-Za-z0-9._-]+/g, '[API_KEY]');
       const low = msg.toLowerCase();
       if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('load failed')) {
         return '네트워크/보안 차단: 캔버스 미리보기에서는 외부 API가 차단될 수 있으니 배포 사이트(Vercel)에서 확인해 보세요.';
       }
-      if (low.includes('api_key_invalid') || low.includes('api key not valid') || low.includes('400')) {
-        return 'API 키 오류(400/401): AQ. 또는 AIza... 전체 키가 빠짐없이 복사되었는지 확인하세요.';
+      if (low.includes('api_key_invalid') || low.includes('api key not valid') || low.includes('401') || low.includes('unauthenticated')) {
+        return 'API 키 인증 오류(401): AQ. 또는 AIza... 전체 키가 빠짐없이 복사되었는지 확인하세요.';
+      }
+      if (low.includes('400') || low.includes('invalid_argument') || low.includes('invalid argument')) {
+        return '요청 형식 오류(400): ' + msg;
       }
       if (low.includes('403') || low.includes('permission') || low.includes('referrer')) {
         return '권한/도메인 제한(403): Google Cloud에서 키의 웹사이트 제한 설정을 확인하세요.';
@@ -2206,7 +2210,7 @@ ${contextText || '직접 일치하는 근거가 부족합니다.'}`;
 
       const data = await sendGeminiRequest(state.geminiModel, state.geminiApiKey, {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: state.geminiModel.includes('2.5-flash') ? { temperature: 0.3, maxOutputTokens: 900, thinkingConfig: { thinkingBudget: 0 } } : { temperature: 0.3, maxOutputTokens: 900 }
+        generationConfig: { temperature: 0.3, maxOutputTokens: 900 }
       });
       const answerText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
       if (!answerText) throw new Error('빈 응답이 반환되었습니다.');
