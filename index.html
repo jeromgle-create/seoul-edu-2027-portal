@@ -1939,7 +1939,8 @@
       const modSel = document.getElementById('geminiModelSelect');
       const typedKey = keyInp ? keyInp.value.trim() : '';
       const key = typedKey || state.geminiApiKey;
-      let model = modSel ? modSel.value : 'gemini-2.5-flash';
+      const requestedModel = modSel ? modSel.value : 'gemini-2.5-flash';
+      let model = requestedModel;
       if (!testBox) return;
       if (!key) {
         testBox.className = 'rounded-xl p-3 text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
@@ -2004,7 +2005,9 @@
         } catch (err) {}
         updateAiStatusUI();
         testBox.className = 'rounded-xl p-3 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700';
-        testBox.textContent = `✅ 연결 성공! (${state.geminiModel}) 아래 '암호화 저장'을 누르면 선택한 보안 방식으로 보호됩니다.`;
+        testBox.textContent = requestedModel !== state.geminiModel
+          ? `✅ 연결 성공! 선택하신 ${requestedModel}은(는) 현재 이 API 키에서 지원되지 않아, 사용 가능한 ${state.geminiModel}(으)로 자동 전환되었습니다.`
+          : `✅ 연결 성공! (${state.geminiModel}) 아래 '암호화 저장'을 누르면 선택한 보안 방식으로 보호됩니다.`;
       } catch (err) {
         testBox.className = 'rounded-xl p-3 text-xs font-semibold bg-red-50 border border-red-200 text-red-700';
         testBox.textContent = err && err.name === 'AbortError'
